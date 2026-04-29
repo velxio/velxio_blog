@@ -1,0 +1,66 @@
+---
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import IconCalendar from "@/assets/icons/IconCalendar.svg";
+import { SITE } from "@/config";
+import { getLocaleFromPath } from "@/utils/i18n";
+import { t } from "@/i18n/ui";
+import { LOCALE_META } from "@/i18n/config";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+type Props = {
+  class?: string;
+  size?: "sm" | "lg";
+  pubDatetime: string | Date;
+  timezone?: string;
+  modDatetime?: string | Date | null;
+};
+
+const {
+  pubDatetime,
+  modDatetime,
+  size = "sm",
+  class: className = "",
+  timezone: postTimezone,
+} = Astro.props;
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const strings = t(locale);
+const htmlLang = LOCALE_META[locale].htmlLang;
+
+const isModified = modDatetime && modDatetime > pubDatetime;
+const dt = dayjs(isModified ? modDatetime : pubDatetime).tz(
+  postTimezone || SITE.timezone
+);
+
+// Locale-aware date formatting (e.g., "29 abr 2026", "Apr 29, 2026", "2026年4月29日")
+const dateFormatter = new Intl.DateTimeFormat(htmlLang, {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+const date = dateFormatter.format(dt.toDate());
+---
+
+<div class:list={["flex items-center gap-x-2 opacity-80", className]}>
+  <IconCalendar
+    class:list={[
+      "inline-block size-6 min-w-5.5",
+      { "scale-90": size === "sm" },
+    ]}
+  />
+  {
+    isModified && (
+      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
+        {strings.updatedLabel}
+      </span>
+    )
+  }
+  <time
+    class:list={["text-sm", { "sm:text-base": size === "lg" }]}
+    datetime={dt.toISOString()}>{date}</time
+  >
+</div>

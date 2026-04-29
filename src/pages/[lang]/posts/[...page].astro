@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { SITE } from "@/config";
+import { NON_DEFAULT_LOCALES, type Locale } from "@/i18n/config";
+import { t } from "@/i18n/ui";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return NON_DEFAULT_LOCALES.flatMap(lang =>
+    paginate(getSortedPosts(posts, lang), {
+      params: { lang },
+      pageSize: SITE.postPerPage,
+    })
+  );
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const locale = Astro.params.lang as Locale;
+const strings = t(locale);
+---
+
+<Layout title={`${strings.pageTitlePosts} | ${SITE.title}`}>
+  <Header />
+  <Main pageTitle={strings.pageTitlePosts} pageDesc={strings.pageDescPosts}>
+    <ul>
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

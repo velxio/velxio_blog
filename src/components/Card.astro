@@ -1,0 +1,132 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { slugifyStr } from "@/utils/slugify";
+import { getPath } from "@/utils/getPath";
+import { SITE } from "@/config";
+import Datetime from "./Datetime.astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+  /**
+   * Visual layout of the card:
+   *   - "row"   → image left, text right on ≥sm; stacked on mobile (default,
+   *               used in flat listings: home, posts index, tags, archives).
+   *   - "stack" → image always on top, text below — for grid containers
+   *               (related posts, featured grid).
+   */
+  layout?: "row" | "stack";
+  /**
+   * Whether to show the description below the title. Defaults to true on
+   * "row", false on "stack" (related-posts grid stays compact).
+   */
+  showDescription?: boolean;
+} & CollectionEntry<"blog">;
+
+const {
+  variant: Heading = "h2",
+  layout = "row",
+  showDescription,
+  id,
+  data,
+  filePath,
+} = Astro.props;
+
+const { title, description, ogImage, ...rest } = data;
+const showDesc = showDescription ?? layout === "row";
+const href = getPath(id, filePath);
+
+// Resolve the card image:
+//   1. Explicit local asset in frontmatter (Astro image() schema).
+//   2. Explicit remote URL string in frontmatter.
+//   3. Fall back to the dynamic OG image generated for the post.
+let imageAsset: typeof ogImage extends string ? null : typeof ogImage = null;
+let imageRemote: string | null = null;
+if (typeof ogImage === "string") {
+  imageRemote = ogImage;
+} else if (ogImage && typeof ogImage === "object" && "src" in ogImage) {
+  imageAsset = ogImage;
+} else if (SITE.dynamicOgImage) {
+  imageRemote = `${href}/index.png`;
+}
+const hasImage = Boolean(imageAsset || imageRemote);
+---
+
+<li class:list={[layout === "row" ? "my-6" : ""]}>
+  <a
+    href={href}
+    class:list={[
+      "group block focus-visible:outline-none",
+      "rounded-lg border border-transparent",
+      "hover:border-border focus-visible:border-accent",
+      "transition-colors",
+    ]}
+  >
+    <article
+      class:list={[
+        "flex gap-4 p-2",
+        layout === "row" ? "flex-col sm:flex-row" : "flex-col",
+      ]}
+    >
+      {
+        hasImage && (
+          <div
+            class:list={[
+              "relative flex-none overflow-hidden rounded-md bg-muted",
+              "aspect-video",
+              layout === "row" ? "w-full sm:w-56" : "w-full",
+            ]}
+          >
+            {imageAsset ? (
+              <Image
+                src={imageAsset}
+                alt=""
+                widths={[320, 480, 640]}
+                sizes={
+                  layout === "row"
+                    ? "(min-width: 640px) 224px, 100vw"
+                    : "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                }
+                class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            ) : (
+              <img
+                src={imageRemote}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="630"
+                class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            )}
+          </div>
+        )
+      }
+      <div class="flex min-w-0 flex-1 flex-col">
+        <Heading
+          style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}
+          class:list={[
+            "text-lg font-medium text-accent decoration-dashed underline-offset-4 group-hover:underline",
+            layout === "row" ? "" : "line-clamp-2",
+          ]}
+        >
+          {title}
+        </Heading>
+        <Datetime {...rest} class="mt-1" />
+        {
+          showDesc && (
+            <p
+              class:list={[
+                "mt-2 text-foreground/85",
+                layout === "row" ? "" : "line-clamp-3 text-sm",
+              ]}
+            >
+              {description}
+            </p>
+          )
+        }
+      </div>
+    </article>
+  </a>
+</li>

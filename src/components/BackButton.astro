@@ -1,0 +1,42 @@
+---
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import LinkButton from "./LinkButton.astro";
+import { SITE } from "@/config";
+import { getLocaleFromPath, localizedPath } from "@/utils/i18n";
+import { t } from "@/i18n/ui";
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const strings = t(locale);
+const fallbackHome = localizedPath("/", locale);
+---
+
+{
+  SITE.showBackButton && (
+    <div class="app-layout flex items-center justify-start">
+      <LinkButton
+        id="back-button"
+        href={fallbackHome}
+        class="focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"
+      >
+        <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+        <span>{strings.goBack}</span>
+      </LinkButton>
+    </div>
+  )
+}
+
+<script>
+  function updateGoBackUrl() {
+    const backButton: HTMLAnchorElement | null =
+      document.querySelector("#back-button");
+
+    const backUrl = sessionStorage.getItem("backUrl");
+
+    if (backUrl && backButton) {
+      backButton.href = backUrl;
+    }
+  }
+
+  document.addEventListener("astro:page-load", updateGoBackUrl);
+  updateGoBackUrl();
+</script>

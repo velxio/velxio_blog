@@ -1,0 +1,110 @@
+---
+import IconLanguage from "@/assets/icons/IconLanguage.svg";
+import {
+  LOCALES,
+  LOCALE_META,
+  type Locale,
+} from "@/i18n/config";
+import { getLocaleFromPath, localizedPath, stripLocaleFromPath } from "@/utils/i18n";
+import { t } from "@/i18n/ui";
+
+type Props = {
+  /**
+   * Optional: per-translation URL overrides (used on post detail pages
+   * because slugs differ per language). Maps locale → href.
+   */
+  alternates?: Partial<Record<Locale, string>>;
+};
+
+const { alternates } = Astro.props;
+
+const currentLocale = getLocaleFromPath(Astro.url.pathname);
+const basePath = stripLocaleFromPath(Astro.url.pathname);
+const strings = t(currentLocale);
+
+const links = LOCALES.map(loc => ({
+  locale: loc,
+  meta: LOCALE_META[loc],
+  href: alternates?.[loc] ?? localizedPath(basePath, loc),
+  current: loc === currentLocale,
+}));
+---
+
+<div class="relative" data-language-switcher>
+  <button
+    type="button"
+    id="language-btn"
+    class="focus-outline relative flex items-center gap-1 p-3 sm:p-1 hover:[&>svg]:stroke-accent"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-label={strings.changeLanguage}
+    title={strings.changeLanguage}
+  >
+    <IconLanguage class="inline-block size-6 sm:size-5" />
+    <span class="text-sm sm:text-xs uppercase">{currentLocale}</span>
+  </button>
+  <ul
+    id="language-menu"
+    role="listbox"
+    aria-label={strings.changeLanguage}
+    class:list={[
+      "absolute end-0 z-20 mt-2 hidden min-w-44",
+      "rounded border border-border bg-background py-2 shadow-lg",
+    ]}
+  >
+    {
+      links.map(({ locale, meta, href, current }) => (
+        <li role="option" aria-selected={current ? "true" : "false"}>
+          <a
+            href={href}
+            hreflang={meta.htmlLang}
+            lang={meta.htmlLang}
+            class:list={[
+              "flex items-center justify-between px-4 py-2 text-sm hover:text-accent",
+              { "text-accent font-semibold": current },
+            ]}
+          >
+            <span>{meta.nativeName}</span>
+            <span class="ms-3 text-xs uppercase opacity-60">{locale}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  function initLanguageSwitcher() {
+    document
+      .querySelectorAll<HTMLElement>("[data-language-switcher]")
+      .forEach(root => {
+        const btn = root.querySelector<HTMLButtonElement>("#language-btn");
+        const menu = root.querySelector<HTMLUListElement>("#language-menu");
+        if (!btn || !menu) return;
+
+        function close() {
+          menu!.classList.add("hidden");
+          btn!.setAttribute("aria-expanded", "false");
+        }
+
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const open = btn.getAttribute("aria-expanded") === "true";
+          if (open) {
+            close();
+          } else {
+            menu.classList.remove("hidden");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+        document.addEventListener("click", e => {
+          if (!root.contains(e.target as Node)) close();
+        });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") close();
+        });
+      });
+  }
+  initLanguageSwitcher();
+  document.addEventListener("astro:after-swap", initLanguageSwitcher);
+</script>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPathsOptions } from "astro";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import getUniqueTags from "@/utils/getUniqueTags";
+import getPostsByTag from "@/utils/getPostsByTag";
+import { SITE } from "@/config";
+import { NON_DEFAULT_LOCALES, type Locale } from "@/i18n/config";
+import { t } from "@/i18n/ui";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = await getCollection("blog");
+  return NON_DEFAULT_LOCALES.flatMap(lang => {
+    const tags = getUniqueTags(posts, lang);
+    return tags.flatMap(({ tag, tagName }) => {
+      const tagPosts = getPostsByTag(posts, tag, lang);
+      return paginate(tagPosts, {
+        params: { lang, tag },
+        props: { tagName },
+        pageSize: SITE.postPerPage,
+      });
+    });
+  });
+}
+
+const params = Astro.params;
+const { tag } = params;
+const { page, tagName } = Astro.props;
+const locale = Astro.params.lang as Locale;
+const strings = t(locale);
+---
+
+<Layout title={`${strings.tagPrefix} ${tagName} | ${SITE.title}`}>
+  <Header />
+  <Main
+    pageTitle={[strings.tagPrefix, `${tagName}`]}
+    titleTransition={tag}
+    pageDesc={strings.tagPageDesc(tagName)}
+  >
+    <h1 slot="title" transition:name={tag}>{`${strings.tagPrefix}${tag}`}</h1>
+    <ul>
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

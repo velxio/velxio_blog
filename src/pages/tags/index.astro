@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Tag from "@/components/Tag.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import getUniqueTags from "@/utils/getUniqueTags";
+import { SITE } from "@/config";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { t } from "@/i18n/ui";
+
+const posts = await getCollection("blog");
+const tags = getUniqueTags(posts, DEFAULT_LOCALE);
+const strings = t(DEFAULT_LOCALE);
+---
+
+<Layout title={`${strings.pageTitleTags} | ${SITE.title}`}>
+  <Header />
+  <Main pageTitle={strings.pageTitleTags} pageDesc={strings.pageDescTags}>
+    <ul class="flex flex-wrap gap-6">
+      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} />)}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

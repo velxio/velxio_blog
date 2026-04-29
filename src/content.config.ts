@@ -1,0 +1,38 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+import { SITE } from "@/config";
+import { LOCALES } from "@/i18n/config";
+
+export const BLOG_PATH = "src/data/blog";
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: `./${BLOG_PATH}` }),
+  schema: ({ image }) =>
+    z.object({
+      author: z.string().default(SITE.author),
+      pubDatetime: z.date(),
+      modDatetime: z.date().optional().nullable(),
+      title: z.string(),
+      featured: z.boolean().optional(),
+      draft: z.boolean().optional(),
+      tags: z.array(z.string()).default(["others"]),
+      ogImage: image().or(z.string()).optional(),
+      description: z.string(),
+      canonicalURL: z.string().optional(),
+      hideEditPost: z.boolean().optional(),
+      timezone: z.string().optional(),
+      /**
+       * Optional override; usually inferred from the folder name.
+       * Useful for type-checking and explicit intent.
+       */
+      language: z.enum(LOCALES).optional(),
+      /**
+       * Stable identifier shared across all language variants of the same
+       * article. Used to link translations together (language switcher,
+       * hreflang tags, etc.).
+       */
+      translationKey: z.string(),
+    }),
+});
+
+export const collections = { blog };

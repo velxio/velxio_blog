@@ -1,0 +1,152 @@
+---
+import { LOCALES, LOCALE_META } from "@/i18n/config";
+import { UI } from "@/i18n/ui";
+
+// Build a JSON map of all locales' UI strings needed by the inline script.
+// Keeping the payload tiny: only what the banner uses.
+const bannerStrings = Object.fromEntries(
+  LOCALES.map(loc => [
+    loc,
+    {
+      message: UI[loc].suggestionMessage("__NATIVE__"),
+      accept: UI[loc].suggestionAccept,
+      dismiss: UI[loc].suggestionDismiss,
+      nativeName: LOCALE_META[loc].nativeName,
+    },
+  ])
+);
+---
+
+<div
+  id="lang-suggest"
+  hidden
+  role="region"
+  aria-live="polite"
+  class:list={[
+    "border-b border-border bg-muted/60 backdrop-blur",
+    "px-4 py-3 text-sm",
+  ]}
+>
+  <div class="mx-auto flex max-w-app flex-wrap items-center gap-3">
+    <span id="lang-suggest-msg" class="flex-1"></span>
+    <a
+      id="lang-suggest-accept"
+      href="#"
+      class="font-medium text-accent underline decoration-dashed underline-offset-4"
+    ></a>
+    <button
+      type="button"
+      id="lang-suggest-dismiss"
+      class="opacity-70 hover:opacity-100"
+    ></button>
+  </div>
+</div>
+
+<script
+  is:inline
+  define:vars={{
+    locales: [...LOCALES],
+    defaultLocale: "en",
+    strings: bannerStrings,
+  }}
+>
+  (function () {
+    const STORAGE_KEY = "velxio:lang-suggest-dismissed";
+
+    function getCurrentLocale() {
+      const segs = window.location.pathname.split("/").filter(Boolean);
+      const first = (segs[0] || "").toLowerCase();
+      if (locales.includes(first) && first !== defaultLocale) return first;
+      return defaultLocale;
+    }
+
+    function pickPreferred() {
+      const navLangs = (
+        navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ""]
+      ).map(l => l.toLowerCase());
+
+      for (const tag of navLangs) {
+        // Exact match: "pt-br", "zh-cn"
+        if (locales.includes(tag)) return tag;
+        // Base language match: "es-AR" → "es"
+        const base = tag.split("-")[0];
+        if (locales.includes(base)) return base;
+      }
+      return null;
+    }
+
+    function localizedPath(path, locale) {
+      if (!path.startsWith("/")) path = "/" + path;
+      if (locale === defaultLocale) return path;
+      return path === "/" ? "/" + locale : "/" + locale + path;
+    }
+
+    function stripLocaleFromPath(pathname) {
+      const segs = pathname.split("/").filter(Boolean);
+      if (segs.length === 0) return "/";
+      const first = segs[0].toLowerCase();
+      if (locales.includes(first) && first !== defaultLocale) {
+        const rest = segs.slice(1);
+        return rest.length === 0 ? "/" : "/" + rest.join("/");
+      }
+      return "/" + segs.join("/");
+    }
+
+    function init() {
+      const banner = document.getElementById("lang-suggest");
+      if (!banner) return;
+      // Already dismissed in a previous visit?
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === "1") return;
+      } catch (e) {
+        // ignore
+      }
+
+      const current = getCurrentLocale();
+      const preferred = pickPreferred();
+      if (!preferred || preferred === current) return;
+
+      const s = strings[preferred];
+      if (!s) return;
+
+      const msg = banner.querySelector("#lang-suggest-msg");
+      const accept = banner.querySelector("#lang-suggest-accept");
+      const dismiss = banner.querySelector("#lang-suggest-dismiss");
+      if (!msg || !accept || !dismiss) return;
+
+      msg.textContent = s.message.replace("__NATIVE__", s.nativeName);
+      accept.textContent = s.accept + " " + s.nativeName + " →";
+      accept.setAttribute(
+        "href",
+        localizedPath(stripLocaleFromPath(window.location.pathname), preferred)
+      );
+      accept.setAttribute("hreflang", preferred);
+      dismiss.textContent = s.dismiss;
+
+      function close() {
+        banner.setAttribute("hidden", "");
+        try {
+          localStorage.setItem(STORAGE_KEY, "1");
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      dismiss.addEventListener("click", close);
+      accept.addEventListener("click", () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, "1");
+        } catch (e) {
+          // ignore
+        }
+      });
+
+      banner.removeAttribute("hidden");
+    }
+
+    init();
+    document.addEventListener("astro:after-swap", init);
+  })();
+</script>

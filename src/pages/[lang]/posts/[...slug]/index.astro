@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PostDetails from "@/layouts/PostDetails.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
+import { getLocaleFromFilePath } from "@/utils/i18n";
+import { NON_DEFAULT_LOCALES, type Locale } from "@/i18n/config";
+
+type Props = {
+  post: CollectionEntry<"blog">;
+};
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts
+    .filter(p => {
+      const loc = getLocaleFromFilePath(p.filePath);
+      return (NON_DEFAULT_LOCALES as readonly string[]).includes(loc);
+    })
+    .map(post => ({
+      params: {
+        lang: getLocaleFromFilePath(post.filePath),
+        slug: getPath(post.id, post.filePath, false),
+      },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const locale = Astro.params.lang as Locale;
+
+const allPosts = await getCollection("blog");
+const sortedPosts = getSortedPosts(allPosts, locale);
+---
+
+<PostDetails post={post} posts={sortedPosts} allPosts={allPosts} />
