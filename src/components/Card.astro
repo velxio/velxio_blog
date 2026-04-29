@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { slugifyStr } from "@/utils/slugify";
 import { getPath } from "@/utils/getPath";
@@ -40,12 +41,12 @@ const href = getPath(id, filePath);
 //   1. Explicit local asset in frontmatter (Astro image() schema).
 //   2. Explicit remote URL string in frontmatter.
 //   3. Fall back to the dynamic OG image generated for the post.
-let imageAsset: typeof ogImage extends string ? null : typeof ogImage = null;
-let imageRemote: string | null = null;
+let imageAsset: ImageMetadata | undefined;
+let imageRemote: string | undefined;
 if (typeof ogImage === "string") {
   imageRemote = ogImage;
 } else if (ogImage && typeof ogImage === "object" && "src" in ogImage) {
-  imageAsset = ogImage;
+  imageAsset = ogImage as ImageMetadata;
 } else if (SITE.dynamicOgImage) {
   imageRemote = `${href}/index.png`;
 }
