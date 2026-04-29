@@ -25,7 +25,6 @@ Benvenuto sul blog ufficiale di **Velxio**! Questo è il primo articolo di uno s
 Questo sito è stato costruito con tre priorità in mente: **velocità, SEO e semplicità**.
 
 - **[Astro](https://astro.build/)** come framework: genera HTML statico e consegna praticamente zero JavaScript al client.
-- **[AstroPaper](https://github.com/satnaing/astro-paper)** come tema di base: minimale, accessibile, Lighthouse 100.
 - **Markdown** per gli articoli: ogni post è un file `.md` versionato in Git.
 - **[Pagefind](https://pagefind.app/)** per la ricerca: 100% statica, senza server.
 - **9 lingue** supportate: inglese, spagnolo, portoghese (Brasile), italiano, francese, cinese semplificato, tedesco, giapponese e russo.

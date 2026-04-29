@@ -7,7 +7,7 @@ Velxio はソフトウェア開発、エンジニアリング、テクノロジ�
 
 ## このブログについて
 
-このサイトは [Astro](https://astro.build/) と [AstroPaper](https://github.com/satnaing/astro-paper) テーマで構築されており、以下を優先しています：
+このサイトは [Astro](https://astro.build/) で構築されており、以下を優先しています：
 
 - **速度**：静的 HTML、クライアント側 JavaScript はほぼゼロ。
 - **SEO**：メタデータ、サイトマップ、RSS、動的 Open Graph 画像。

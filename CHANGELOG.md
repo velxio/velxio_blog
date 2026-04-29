@@ -9,9 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] – 2026-04-29
 
-Initial version of the Velxio blog. Built on top of
-[AstroPaper](https://github.com/satnaing/astro-paper) with deep i18n
-support and a Gemini-based auto-translation pipeline.
+Initial version of the Velxio blog. Multilingual Astro 5 site with a
+Gemini-based auto-translation pipeline.
 
 ### Added
 
@@ -41,13 +40,6 @@ support and a Gemini-based auto-translation pipeline.
 
 ### Changed
 
-- Replaced AstroPaper's text-only listing cards with image cards
-  supporting two layouts (`row` for full-width listings, `stack`
-  for the related-posts grid).
-- Updated `src/content.config.ts` to require a `translationKey`
-  field on every post.
-
-### Removed
-
-- AstroPaper's bundled example posts and demo content.
-- `AstroPaper-lighthouse-score.svg` (upstream branding asset).
+- Image cards on listing pages with two layouts (`row` for full-width
+  listings, `stack` for the related-posts grid).
+- `src/content.config.ts` requires a `translationKey` field on every post.

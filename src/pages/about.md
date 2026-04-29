@@ -7,7 +7,7 @@ Velxio is a space dedicated to software development, engineering and technology.
 
 ## About this blog
 
-This site is built with [Astro](https://astro.build/) and the [AstroPaper](https://github.com/satnaing/astro-paper) theme, prioritizing:
+This site is built with [Astro](https://astro.build/), prioritizing:
 
 - **Speed**: static HTML, virtually no client-side JavaScript.
 - **SEO**: metadata, sitemap, RSS and dynamic Open Graph images.

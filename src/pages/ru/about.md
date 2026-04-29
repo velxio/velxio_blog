@@ -7,7 +7,7 @@ Velxio — пространство, посвящённое разработке
 
 ## Об этом блоге
 
-Сайт построен на [Astro](https://astro.build/) и теме [AstroPaper](https://github.com/satnaing/astro-paper), с приоритетом на:
+Сайт построен на [Astro](https://astro.build/), с приоритетом на:
 
 - **Скорость**: статический HTML, почти без клиентского JavaScript.
 - **SEO**: метаданные, карта сайта, RSS и динамические изображения Open Graph.

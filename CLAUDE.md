@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A multilingual blog built on **Astro 5** + the **AstroPaper** theme, customized for `velxio.dev`. Posts are Markdown files. Default locale is English; 8 other locales (`es`, `pt-br`, `it`, `fr`, `zh-cn`, `de`, `ja`, `ru`) are mounted under `/<locale>/`. The project ships static HTML with near-zero client-side JS — keep it that way.
+A multilingual blog built on **Astro 5** for `velxio.dev`. Posts are Markdown files. Default locale is English; 8 other locales (`es`, `pt-br`, `it`, `fr`, `zh-cn`, `de`, `ja`, `ru`) are mounted under `/<locale>/`. The project ships static HTML with near-zero client-side JS — keep it that way.
 
 ## Commands
 
@@ -57,7 +57,7 @@ When adding a new page type:
 
 `src/content.config.ts` defines a single `blog` collection. Posts live at `src/data/blog/<locale>/<slug>.md`. The locale is **inferred from the folder name**, not the frontmatter — `getLocaleFromFilePath()` reads it from `post.filePath`.
 
-Required frontmatter beyond AstroPaper defaults:
+Required frontmatter on every post:
 - `translationKey: <stable-id>` — links the same article across all 9 locales. Used by `PostDetails.astro` to build hreflang alternates and the language switcher's per-translation URLs.
 
 Filtering by locale flows through three helpers, all of which take an optional `locale` parameter:
@@ -163,5 +163,5 @@ npm run translate
 ## Conventions
 
 - Code style: Prettier + `prettier-plugin-astro` + `prettier-plugin-tailwindcss`. ESLint config at `eslint.config.js`.
-- Commits follow Conventional Commits (`cz.yaml` is set up for Commitizen) — this is inherited from upstream AstroPaper, not strictly enforced here, but match the style if committing.
+- Commits follow Conventional Commits where reasonable; not strictly enforced.
 - TypeScript path alias: `@/*` → `src/*` (see `tsconfig.json`).

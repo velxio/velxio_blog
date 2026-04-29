@@ -25,7 +25,6 @@ description: Lanzamos el blog de Velxio — un espacio dedicado al desarrollo de
 Este sitio se ha construido con tres prioridades en mente: **velocidad, SEO y simplicidad**.
 
 - **[Astro](https://astro.build/)** como framework: genera HTML estático y casi nada de JavaScript para el cliente.
-- **[AstroPaper](https://github.com/satnaing/astro-paper)** como tema base: minimalista, accesible y con un 100 en Lighthouse.
 - **Markdown** para los artículos: cada publicación es un archivo `.md` versionado en Git.
 - **[Pagefind](https://pagefind.app/)** para la búsqueda: 100 % estático, sin servidor.
 - **9 idiomas** soportados de serie: inglés, español, portugués (Brasil), italiano, francés, chino simplificado, alemán, japonés y ruso.

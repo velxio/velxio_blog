@@ -25,7 +25,6 @@ description: 我们正式上线 Velxio 博客 —— 一个专注于软件开发
 本站在构建时优先考虑了三件事：**速度、SEO 与简洁性**。
 
 - **[Astro](https://astro.build/)** 作为框架：输出静态 HTML，向客户端发送几乎为零的 JavaScript。
-- **[AstroPaper](https://github.com/satnaing/astro-paper)** 作为基础主题：极简、可访问、Lighthouse 满分。
 - **Markdown** 写作：每篇文章都是一个可在 Git 中追踪版本的 `.md` 文件。
 - **[Pagefind](https://pagefind.app/)** 提供搜索：100% 静态，无需服务器。
 - 原生支持 **9 种语言**：英语、西班牙语、葡萄牙语（巴西）、意大利语、法语、简体中文、德语、日语和俄语。

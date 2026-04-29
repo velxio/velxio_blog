@@ -25,7 +25,6 @@ description: Velxio ブログを開設しました。ソフトウェア開発、
 このサイトは **速度、SEO、シンプルさ** の 3 点を優先して構築されました。
 
 - フレームワークに **[Astro](https://astro.build/)** を採用：静的な HTML を配信し、クライアント側の JavaScript はほぼゼロ。
-- ベーステーマに **[AstroPaper](https://github.com/satnaing/astro-paper)**：ミニマル、アクセシブル、Lighthouse 100 点。
 - 記事は **Markdown**：各投稿は Git で管理できる `.md` ファイル。
 - 検索は **[Pagefind](https://pagefind.app/)**：完全に静的、サーバー不要。
 - **9 言語** に標準対応：英語、スペイン語、ポルトガル語（ブラジル）、イタリア語、フランス語、中国語（簡体字）、ドイツ語、日本語、ロシア語。
