@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "lastRunAt": "2026-05-09T22:33:50.732321Z",
+  "items": [
+    {
+      "slug": "blink-led",
+      "status": "done",
+      "publishedAt": "2026-05-09T22:33:50.732321Z",
+      "postPath": "src/data/blog/en/example-blink-led.md"
+    },
+    {
+      "slug": "traffic-light",
+      "status": "done",
+      "publishedAt": "2026-05-09T22:33:50.732321Z",
+      "postPath": "src/data/blog/en/example-traffic-light.md"
+    },
+    {
+      "slug": "button-led",
+      "status": "pending"
+    },
+    {
+      "slug": "fade-led",
+      "status": "pending"
+    },
+    {
+      "slug": "serial-hello",
+      "status": "pending"
+    },
+    {
+      "slug": "rgb-led",
+      "status": "pending"
+    },
+    {
+      "slug": "simon-says",
+      "status": "pending"
+    },
+    {
+      "slug": "tft-display",
+      "status": "pending"
+    },
+    {
+      "slug": "lcd-hello",
+      "status": "pending"
+    },
+    {
+      "slug": "serial-echo",
+      "status": "pending"
+    },
+    {
+      "slug": "serial-led-control",
+      "status": "pending"
+    },
+    {
+      "slug": "i2c-scanner",
+      "status": "pending"
+    },
+    {
+      "slug": "i2c-rtc-read",
+      "status": "pending"
+    },
+    {
+      "slug": "i2c-eeprom-rw",
+      "status": "pending"
+    },
+    {
+      "slug": "spi-loopback",
+      "status": "pending"
+    },
+    {
+      "slug": "multi-protocol",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-serial-echo",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-serial-led-control",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-i2c-scanner",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-i2c-rtc-read",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-i2c-eeprom-rw",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-spi-loopback",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-adc-read",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-multi-protocol",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-blink-led",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-serial-echo",
+      "status": "pending"
+    },
+    {
+      "slug": "pi-to-arduino-led-control",
+      "status": "pending"
+    },
+    {
+      "slug": "dual-pico-serial1-passthrough",
+      "status": "pending"
+    },
+    {
+      "slug": "dual-pico-bidirectional-handshake",
+      "status": "pending"
+    },
+    {
+      "slug": "dual-pico-digital-mirror",
+      "status": "pending"
+    },
+    {
+      "slug": "nano-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "nano-serial",
+      "status": "pending"
+    },
+    {
+      "slug": "nano-button-led",
+      "status": "pending"
+    },
+    {
+      "slug": "nano-fade",
+      "status": "pending"
+    },
+    {
+      "slug": "mega-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "mega-serial",
+      "status": "pending"
+    },
+    {
+      "slug": "mega-led-chase",
+      "status": "pending"
+    },
+    {
+      "slug": "mega-serial-control",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-serial",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-rgb",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-button",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-serial-echo",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-7segment",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-7segment",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-7segment",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-potentiometer",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-rgb-cycle",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-button-led",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-rgb",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-dht22",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-hcsr04",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-pir",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-servo",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-photoresistor",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-ntc",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-dht22",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-hcsr04",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-pir",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-servo",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-ntc",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-joystick",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-dht22",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-hcsr04",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-mpu6050",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-pir",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-servo",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-joystick",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-dht22",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-hcsr04",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-pir",
+      "status": "pending"
+    },
+    {
+      "slug": "c3-servo",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32c3-wifi-scan",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32c3-wifi-connect",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32c3-http-server",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32c3-ble-advertise",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-wifi-scan",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-wifi-connect",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-http-server",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-ble-advertise",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-bmp280",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-oled",
+      "status": "pending"
+    },
+    {
+      "slug": "attiny85-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "attiny85-button-led",
+      "status": "pending"
+    },
+    {
+      "slug": "attiny85-pwm-fade",
+      "status": "pending"
+    },
+    {
+      "slug": "attiny85-ntc-sensor",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32cam-webcam-demo",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32cam-lcd-preview",
+      "status": "pending"
+    },
+    {
+      "slug": "voltage-divider",
+      "status": "pending"
+    },
+    {
+      "slug": "rc-low-pass-filter",
+      "status": "pending"
+    },
+    {
+      "slug": "wheatstone-bridge",
+      "status": "pending"
+    },
+    {
+      "slug": "ntc-temperature",
+      "status": "pending"
+    },
+    {
+      "slug": "led-current-limiting",
+      "status": "pending"
+    },
+    {
+      "slug": "parallel-resistors",
+      "status": "pending"
+    },
+    {
+      "slug": "pot-adc-reader",
+      "status": "pending"
+    },
+    {
+      "slug": "photoresistor-light",
+      "status": "pending"
+    },
+    {
+      "slug": "multi-led-bar",
+      "status": "pending"
+    },
+    {
+      "slug": "capacitor-charge-curve",
+      "status": "pending"
+    },
+    {
+      "slug": "npn-led-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "pnp-high-side-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "mosfet-pwm-led",
+      "status": "pending"
+    },
+    {
+      "slug": "diode-rectifier",
+      "status": "pending"
+    },
+    {
+      "slug": "zener-regulator",
+      "status": "pending"
+    },
+    {
+      "slug": "schottky-reverse-protection",
+      "status": "pending"
+    },
+    {
+      "slug": "bjt-common-emitter",
+      "status": "pending"
+    },
+    {
+      "slug": "darlington-high-current",
+      "status": "pending"
+    },
+    {
+      "slug": "opamp-inverting",
+      "status": "pending"
+    },
+    {
+      "slug": "opamp-voltage-follower",
+      "status": "pending"
+    },
+    {
+      "slug": "opamp-comparator",
+      "status": "pending"
+    },
+    {
+      "slug": "opamp-difference",
+      "status": "pending"
+    },
+    {
+      "slug": "opamp-schmitt-trigger",
+      "status": "pending"
+    },
+    {
+      "slug": "and-gate-alarm",
+      "status": "pending"
+    },
+    {
+      "slug": "xor-toggle-detector",
+      "status": "pending"
+    },
+    {
+      "slug": "nand-sr-latch",
+      "status": "pending"
+    },
+    {
+      "slug": "full-adder",
+      "status": "pending"
+    },
+    {
+      "slug": "binary-counter-leds",
+      "status": "pending"
+    },
+    {
+      "slug": "logic-probe",
+      "status": "pending"
+    },
+    {
+      "slug": "relay-led-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "optocoupler-signal",
+      "status": "pending"
+    },
+    {
+      "slug": "l293d-motor-control",
+      "status": "pending"
+    },
+    {
+      "slug": "l293d-speed-pwm",
+      "status": "pending"
+    },
+    {
+      "slug": "power-supply-7805",
+      "status": "pending"
+    },
+    {
+      "slug": "lm317-adjustable-psu",
+      "status": "pending"
+    },
+    {
+      "slug": "battery-voltage-monitor",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-dual-adc",
+      "status": "pending"
+    },
+    {
+      "slug": "mega-multi-led",
+      "status": "pending"
+    },
+    {
+      "slug": "nano-sensor-station",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-pwm-led-rgb",
+      "status": "pending"
+    },
+    {
+      "slug": "an-voltage-divider",
+      "status": "pending"
+    },
+    {
+      "slug": "an-series-resistors",
+      "status": "pending"
+    },
+    {
+      "slug": "an-parallel-resistors",
+      "status": "pending"
+    },
+    {
+      "slug": "an-rc-low-pass",
+      "status": "pending"
+    },
+    {
+      "slug": "an-rc-high-pass",
+      "status": "pending"
+    },
+    {
+      "slug": "an-rl-low-pass",
+      "status": "pending"
+    },
+    {
+      "slug": "an-rlc-series-resonance",
+      "status": "pending"
+    },
+    {
+      "slug": "an-half-wave-rectifier",
+      "status": "pending"
+    },
+    {
+      "slug": "an-bridge-rectifier",
+      "status": "pending"
+    },
+    {
+      "slug": "an-smoothed-rectifier",
+      "status": "pending"
+    },
+    {
+      "slug": "an-zener-regulator",
+      "status": "pending"
+    },
+    {
+      "slug": "an-diode-clipper",
+      "status": "pending"
+    },
+    {
+      "slug": "an-diode-clamper",
+      "status": "pending"
+    },
+    {
+      "slug": "an-voltage-doubler",
+      "status": "pending"
+    },
+    {
+      "slug": "an-bjt-common-emitter",
+      "status": "pending"
+    },
+    {
+      "slug": "an-bjt-emitter-follower",
+      "status": "pending"
+    },
+    {
+      "slug": "an-bjt-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "an-darlington",
+      "status": "pending"
+    },
+    {
+      "slug": "an-current-mirror",
+      "status": "pending"
+    },
+    {
+      "slug": "an-bjt-diff-pair",
+      "status": "pending"
+    },
+    {
+      "slug": "an-mosfet-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "an-mosfet-common-source",
+      "status": "pending"
+    },
+    {
+      "slug": "an-mosfet-pmos-highside",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-inverting",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-non-inverting",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-follower",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-summing",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-integrator",
+      "status": "pending"
+    },
+    {
+      "slug": "an-opamp-comparator",
+      "status": "pending"
+    },
+    {
+      "slug": "an-schmitt-trigger",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-aqi-esp",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-auto-night-light-using-ldr-esp32-plus-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-battery-monitor-with-blynk-iot",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-bluetooth-based-wireless-led-control-system",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-blynk-based-iot-relay-control-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-blynk-controlled-dc-brushless-fan",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-clap-toggle-switch-using-esp32-and-digital-sound-sensor-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-dc-motor-speed-control-web-slider",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-dht11-web-server-using-esp32-and-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-dimmer-led-using-potentiometer-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-dual-ir-entry-exit-detector-with-telegram-alerts",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-eeprom-simulation-using-micropython-on-esp32-wokwi",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-esp32-ble-led-control",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-esp32-hotspot-access-point-setup-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-esp32-ir-sensor-telegram-alert-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-esp32-oled-smart-ui-eyes-animation-time-and-weather-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-flask-server-based-led-control-using-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-iot-atmospheric-monitoring-system-using-esp32-wowki-and-blynk",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-iot-based-dsm-smart-metering",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-iot-environment-monitoring-with-anomaly-detection",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-iot-relay-control-web-server-raspberry-pi-pico-2w",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-iot-smart-irrigation-system",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-joystick-controlled-servo",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-joystick-direction-display-with-oled",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-micropython-watch",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-mq4-gas-leak-detection-system-using-esp32-and-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-mq7-co-gas-detection-esp32",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-mq-135-gas-sensor-with-esp32-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-ntp-synchronized-digital-clock-using-esp32-and-max7219",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-ota-update-pico2w",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-password-lock-system-using-esp32",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-pico-2-w-dht11-http-csv-logger",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-pico-w-async-led-control-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-pico-w-web-servo-controller",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-pir-motion-detector-using-raspberry-pi-pico-2w-and-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-potentiometer-visualizer",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-pulse-monitor",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-raspberry-pi-pico-2-w-thingsboard-iot",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-rgb-color-mixer-using-potentiometers-esp32-plus-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-servo-motor-control-with-raspberry-pi-pico-2-w-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-single-digit-seven-segment-display-with-raspberry-pi-pico-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-smart-home-automation-system",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-smart-indoor-security-system",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-smart-iot-gas-monitoring-system",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-stepper-motor-control-using-esp32-and-a4988-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-temperature-based-led-indicator-micropython-esp32",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-ultrasonic-led-distance-indicator-esp32-micropython",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-websocket-led-control-using-raspberry-pi-pico-w",
+      "status": "pending"
+    },
+    {
+      "slug": "100d-wi-fi-controlled-4wd-robot-car",
+      "status": "pending"
+    },
+    {
+      "slug": "picow-wifi-async-led",
+      "status": "pending"
+    },
+    {
+      "slug": "picow-wifi-relay-web-server",
+      "status": "pending"
+    },
+    {
+      "slug": "picow-wifi-servo-web",
+      "status": "pending"
+    },
+    {
+      "slug": "picow-wifi-websocket-led",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-1in54-uno-hello",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-2in13-pico-clock",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-2in9-esp32-weather",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-4in2-pico-image",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-7in5-esp32-dashboard",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-2in9-bwr-esp32-alert",
+      "status": "pending"
+    },
+    {
+      "slug": "epaper-5in65-7c-esp32-rainbow",
+      "status": "pending"
+    }
+  ]
+}
