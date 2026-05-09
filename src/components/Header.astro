@@ -1,13 +1,6 @@
 ---
-import IconX from "@/assets/icons/IconX.svg";
-import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
-import IconArchive from "@/assets/icons/IconArchive.svg";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
-import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
-import LinkButton from "./LinkButton.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
-import { SITE } from "@/config";
 import { getLocaleFromPath, localizedPath } from "@/utils/i18n";
 import { t } from "@/i18n/ui";
 import type { Locale } from "@/i18n/config";
@@ -17,189 +10,307 @@ type Props = {
 };
 
 const { alternates } = Astro.props;
-
 const { pathname } = Astro.url;
 const currentLocale = getLocaleFromPath(pathname);
 const strings = t(currentLocale);
 
-const homeHref = localizedPath("/", currentLocale);
-const postsHref = localizedPath("/posts", currentLocale);
-const tagsHref = localizedPath("/tags", currentLocale);
-const aboutHref = localizedPath("/about", currentLocale);
-const archivesHref = localizedPath("/archives", currentLocale);
+// Blog-internal links carry the locale prefix and the "/blog" base via
+// localizedPath().
+const blogHome = localizedPath("/", currentLocale);
 const searchHref = localizedPath("/search", currentLocale);
 
-// Remove trailing slash from current pathname if exists
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+// Velxio main-app links — domain-rooted, NOT prefixed with /blog/. They
+// break out of the blog's base so clicking "Editor" lands you in the
+// React app at velxio.dev/editor.
+const APP_HOME = "/";
+const APP_DOCS = "/docs";
+const APP_EXAMPLES = "/examples";
+const APP_EDITOR = "/editor";
+const APP_ABOUT = "/about";
 
-const isActive = (path: string) => {
-  if (path === currentPath) return true;
-  // Active when current path starts with the given path's section.
-  const cleanPath = path.endsWith("/") && path !== "/" ? path.slice(0, -1) : path;
-  return (
-    currentPath === cleanPath || currentPath.startsWith(cleanPath + "/")
-  );
-};
+const GITHUB_URL = "https://github.com/davidmonterocrespo24/velxio";
+const DISCORD_URL = "https://discord.gg/3mARjJrh4E";
+
+// Active state: "Blog" stays highlighted whenever the current pathname
+// begins with the configured base. We use the runtime pathname (which
+// includes the base) to detect this regardless of dev / build mode.
+const inBlog = pathname.startsWith("/blog");
 ---
 
-<a
-  id="skip-to-content"
-  href="#main-content"
-  class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
->
+<a id="skip-to-content" href="#main-content" class="skip-link">
   {strings.skipToContent}
 </a>
 
-<header
-  class="app-layout flex flex-col items-center justify-between sm:flex-row"
->
-  <div
-    id="top-nav-wrap"
-    class:list={[
-      "py-4 sm:py-6",
-      "border-b border-border",
-      "relative w-full bg-background",
-      "flex items-baseline justify-between sm:items-center",
-    ]}
-  >
-    <div
-      class="absolute flex flex-col items-start gap-0.5 py-1 sm:static sm:my-auto sm:flex-row sm:items-baseline sm:gap-3"
-    >
-      <a
-        href="/"
-        class="text-xs leading-none whitespace-nowrap opacity-60 hover:text-accent hover:opacity-100"
-        aria-label="Back to velxio.dev"
-      >
-        &larr; velxio.dev
-      </a>
-      <a
-        href={homeHref}
-        class="text-xl leading-8 font-semibold whitespace-nowrap sm:text-2xl sm:leading-none"
-      >
-        {SITE.title}
-      </a>
+<header class="app-header">
+  <div class="header-content">
+    <div class="header-left">
+      <div class="header-brand">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#0071e3"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"></path>
+        </svg>
+        <a href={APP_HOME} class="header-brand-link">
+          <span class="header-title">Velxio</span>
+        </a>
+      </div>
+
+      <nav id="header-nav-links" class="header-nav-links">
+        <a href={APP_HOME} class="header-nav-link">Home</a>
+        <a href={APP_DOCS} class="header-nav-link">Documentation</a>
+        <a href={APP_EXAMPLES} class="header-nav-link">Examples</a>
+        <a href={APP_EDITOR} class="header-nav-link">Editor</a>
+        <a href={APP_ABOUT} class="header-nav-link">About</a>
+        <a
+          href={blogHome}
+          class:list={["header-nav-link", { "header-nav-link-active": inBlog }]}
+        >
+          Blog
+        </a>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-nav-link"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+            <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.203 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"></path>
+          </svg>
+          <span class="header-nav-text">GitHub</span>
+        </a>
+        <a
+          href={DISCORD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-nav-link header-nav-discord"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.032.053a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+          </svg>
+          <span class="header-nav-text">Discord</span>
+        </a>
+      </nav>
     </div>
-    <nav
-      id="nav-menu"
-      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
-    >
+
+    <div class="header-right">
+      <a
+        href={searchHref}
+        class="header-icon-btn"
+        title={strings.navSearch}
+        aria-label={strings.navSearch}
+      >
+        <IconSearch />
+      </a>
+      <LanguageSwitcher alternates={alternates} />
       <button
-        id="menu-btn"
-        class="focus-outline self-end p-2 sm:hidden"
-        aria-label={strings.openMenu}
+        id="header-hamburger"
+        class="header-hamburger"
+        aria-label="Toggle menu"
         aria-expanded="false"
-        aria-controls="menu-items"
-        data-open-label={strings.openMenu}
-        data-close-label={strings.closeMenu}
       >
-        <IconX id="close-icon" class="hidden" />
-        <IconMenuDeep id="menu-icon" />
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-      <ul
-        id="menu-items"
-        class:list={[
-          "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
-          "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
-          "hidden",
-          "sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0",
-        ]}
-      >
-        <li class="col-span-2">
-          <a href={postsHref} class:list={{ "active-nav": isActive(postsHref) }}>
-            {strings.navPosts}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a href={tagsHref} class:list={{ "active-nav": isActive(tagsHref) }}>
-            {strings.navTags}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a href={aboutHref} class:list={{ "active-nav": isActive(aboutHref) }}>
-            {strings.navAbout}
-          </a>
-        </li>
-        {
-          SITE.showArchives && (
-            <li class="col-span-2">
-              <LinkButton
-                href={archivesHref}
-                class:list={[
-                  "focus-outline flex justify-center p-3 sm:p-1",
-                  {
-                    "active-nav [&>svg]:stroke-accent": isActive(archivesHref),
-                  },
-                ]}
-                title={strings.navArchives}
-                aria-label={strings.navArchives}
-              >
-                <IconArchive class="hidden sm:inline-block" />
-                <span class="sm:sr-only">{strings.navArchives}</span>
-              </LinkButton>
-            </li>
-          )
-        }
-        <li class="col-span-1 flex items-center justify-center">
-          <LinkButton
-            href={searchHref}
-            class:list={[
-              "focus-outline flex p-3 sm:p-1",
-              { "[&>svg]:stroke-accent": isActive(searchHref) },
-            ]}
-            title={strings.navSearch}
-            aria-label={strings.navSearch}
-          >
-            <IconSearch />
-            <span class="sr-only">{strings.navSearch}</span>
-          </LinkButton>
-        </li>
-        <li class="col-span-1 flex items-center justify-center">
-          <LanguageSwitcher alternates={alternates} />
-        </li>
-        {
-          SITE.lightAndDarkMode && (
-            <li class="col-span-1 flex items-center justify-center">
-              <button
-                id="theme-btn"
-                class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent"
-                title={strings.toggleTheme}
-                aria-label={strings.toggleTheme}
-                aria-live="polite"
-              >
-                <IconMoon class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                <IconSunHigh class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-              </button>
-            </li>
-          )
-        }
-      </ul>
-    </nav>
+    </div>
   </div>
 </header>
 
-<script>
-  function toggleNav() {
-    const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
-    const menuItems = document.querySelector("#menu-items");
-    const menuIcon = document.querySelector("#menu-icon");
-    const closeIcon = document.querySelector("#close-icon");
-
-    if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
-
-    const openLabel = menuBtn.dataset.openLabel ?? "Open Menu";
-    const closeLabel = menuBtn.dataset.closeLabel ?? "Close Menu";
-
-    menuBtn.addEventListener("click", () => {
-      const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
-      menuBtn.setAttribute("aria-label", isOpen ? openLabel : closeLabel);
-      menuItems.classList.toggle("hidden");
-      menuIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
-    });
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.92);
+    color: var(--color-accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: top 0.15s;
+  }
+  .skip-link:focus {
+    top: 8px;
   }
 
-  toggleNav();
-  document.addEventListener("astro:after-swap", toggleNav);
+  /* Velxio AppHeader, ported from velxio/frontend/src/App.css. Keep in
+     sync visually — both files load against the same dark surface. */
+  .app-header {
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 0 16px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    color: #f5f5f7;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-brand-link {
+    text-decoration: none;
+    color: inherit;
+  }
+  .header-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f5f5f7;
+    letter-spacing: -0.2px;
+  }
+  .header-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .header-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    color: #86868b;
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .header-nav-link:hover {
+    color: #f5f5f7;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .header-nav-link-active {
+    color: #f5f5f7;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .header-nav-discord {
+    color: #7289da;
+  }
+  .header-nav-discord:hover {
+    color: #8fa8f5;
+    background: rgba(114, 137, 218, 0.1);
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .header-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: #86868b;
+    border-radius: 50%;
+    transition: color 0.2s, background 0.2s;
+  }
+  .header-icon-btn:hover {
+    color: #f5f5f7;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .header-icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .header-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .header-hamburger span {
+    display: block;
+    height: 2px;
+    background: #9d9d9d;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+  .header-hamburger:hover span {
+    background: #e0e0e0;
+  }
+
+  @media (max-width: 768px) {
+    .app-header {
+      padding: 0 10px;
+    }
+    .header-nav-text {
+      display: none;
+    }
+    .header-nav-links {
+      display: none;
+      position: absolute;
+      top: 44px;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 6px 0;
+      z-index: 200;
+    }
+    .header-nav-links.header-nav-open {
+      display: flex;
+    }
+    .header-nav-link {
+      padding: 10px 16px;
+      border-radius: 0;
+      font-size: 14px;
+    }
+    .header-hamburger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  function setupHamburger() {
+    const btn = document.getElementById("header-hamburger");
+    const nav = document.getElementById("header-nav-links");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("header-nav-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  setupHamburger();
+  document.addEventListener("astro:after-swap", setupHamburger);
 </script>

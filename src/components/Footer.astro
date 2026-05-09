@@ -1,130 +1,127 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
-import { getLocaleFromPath, localizedPath } from "@/utils/i18n";
-import { t } from "@/i18n/ui";
 
 const GITHUB_URL = "https://github.com/davidmonterocrespo24/velxio";
-const DISCORD_URL = "https://discord.gg/velxio";
-const TWITTER_URL = "https://twitter.com/velxio_app";
-
-const currentYear = new Date().getFullYear();
 
 type Props = {
   noMarginTop?: boolean;
 } & HTMLAttributes<"footer">;
 
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
-const locale = getLocaleFromPath(Astro.url.pathname);
-const strings = t(locale);
-
-const blogHome = localizedPath("/", locale);
-const postsHref = localizedPath("/posts", locale);
-const tagsHref = localizedPath("/tags", locale);
-const aboutHref = localizedPath("/about", locale);
-
-// Velxio.dev main app — absolute path so the link breaks out of the
-// blog's `/blog/` base. The browser resolves "/" against the domain root.
-const APP_HOME = "/";
 ---
 
 <footer
-  class:list={[
-    { "mt-16": !noMarginTop },
-    "border-t border-border bg-background",
-    className,
-  ]}
+  class:list={["landing-footer", { "footer-mt": !noMarginTop }, className]}
   {...attrs}
 >
-  <div class="app-layout py-12 sm:py-16">
-    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-      {/* About column */}
-      <div class="lg:col-span-1">
-        <a href={blogHome} class="flex items-center gap-2 text-foreground">
-          <span aria-hidden class="text-accent">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="4"
-                stroke="currentColor"
-                stroke-width="2"></rect>
-              <path
-                d="M8 12h8M12 8v8"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"></path>
-            </svg>
-          </span>
-          <span class="text-lg font-semibold tracking-tight">Velxio</span>
-        </a>
-        <p class="mt-4 text-sm leading-relaxed opacity-75">
-          Free, open-source circuit and microcontroller simulator that runs
-          entirely in your browser. SPICE-accurate analog co-simulation
-          wired to Arduino, ESP32, RP2040, ATtiny85 and Raspberry Pi Pico —
-          for students, makers and embedded engineers learning by doing.
-        </p>
-      </div>
-
-      {/* Blog column */}
-      <div>
-        <h5 class="mb-4 text-sm font-semibold tracking-wide uppercase opacity-60">
-          {strings.navPosts}
-        </h5>
-        <ul class="flex flex-col gap-2 text-sm">
-          <li><a href={postsHref} class="hover:text-accent">{strings.navPosts}</a></li>
-          <li><a href={tagsHref} class="hover:text-accent">{strings.navTags}</a></li>
-          <li><a href={aboutHref} class="hover:text-accent">{strings.navAbout}</a></li>
-        </ul>
-      </div>
-
-      {/* Product column — links to the main velxio.dev app */}
-      <div>
-        <h5 class="mb-4 text-sm font-semibold tracking-wide uppercase opacity-60">
-          Product
-        </h5>
-        <ul class="flex flex-col gap-2 text-sm">
-          <li><a href={APP_HOME} class="hover:text-accent">App</a></li>
-          <li><a href="/editor" class="hover:text-accent">Editor</a></li>
-          <li><a href="/examples" class="hover:text-accent">Examples</a></li>
-          <li><a href="/pricing" class="hover:text-accent">Pricing</a></li>
-        </ul>
-      </div>
-
-      {/* Connect column */}
-      <div>
-        <h5 class="mb-4 text-sm font-semibold tracking-wide uppercase opacity-60">
-          Connect
-        </h5>
-        <ul class="flex flex-col gap-2 text-sm">
-          <li>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
-              Discord
-            </a>
-          </li>
-          <li>
-            <a href={TWITTER_URL} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
-              Twitter / X
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div
-      class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm sm:flex-row"
+  <div class="footer-brand">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      <span class="opacity-70">
-        &copy; {currentYear} Velxio · {strings.allRightsReserved}
-      </span>
-      <Socials />
-    </div>
+      <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+      <rect x="9" y="9" width="6" height="6"></rect>
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path>
+    </svg>
+    <span>Velxio</span>
   </div>
+  <div class="footer-links">
+    <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/docs">Docs</a>
+    <a href="/examples">Examples</a>
+    <a href="/editor">Editor</a>
+    <a href="/about">About</a>
+  </div>
+  <p class="footer-copy">
+    MIT License &middot; Powered by{" "}
+    <a href="https://github.com/wokwi/avr8js" target="_blank" rel="noopener noreferrer">
+      avr8js
+    </a>
+    {" "}&amp;{" "}
+    <a href="https://github.com/wokwi/wokwi-elements" target="_blank" rel="noopener noreferrer">
+      wokwi-elements
+    </a>
+  </p>
 </footer>
+
+<style is:global>
+  /* Velxio landing-footer, ported from velxio/frontend/src/pages/LandingPage.css. */
+  .landing-footer {
+    padding: 40px 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--color-background, #000);
+  }
+  .footer-mt {
+    margin-top: auto;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #86868b;
+    letter-spacing: -0.2px;
+  }
+  .footer-brand svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-accent, #0071e3);
+  }
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+  .footer-links a {
+    color: #6e6e73;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover {
+    color: #f5f5f7;
+  }
+  .footer-copy {
+    font-size: 11.5px;
+    color: #6e6e73;
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-mono, "SF Mono", monospace);
+  }
+  .footer-copy a {
+    color: #6e6e73;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-copy a:hover {
+    color: #86868b;
+  }
+
+  @media (max-width: 768px) {
+    .landing-footer {
+      padding: 28px 16px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .footer-links {
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      text-align: left;
+    }
+  }
+</style>
