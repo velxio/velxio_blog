@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-09T22:59:38.967Z",
+  "lastRunAt": "2026-05-09T23:00:28.923Z",
   "items": [
     {
       "slug": "blink-led",
@@ -40,7 +40,9 @@
     },
     {
       "slug": "simon-says",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-09T23:00:28.923Z",
+      "postPath": "src/data/blog/en/example-simon-says.md"
     },
     {
       "slug": "tft-display",
