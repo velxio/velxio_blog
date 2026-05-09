@@ -14,7 +14,7 @@ tags:
   - game
   - tutorial
 description: "Build a Simon Says memory game with Arduino on Velxio. Learn arrays, debouncing, and game logic with LEDs and buttons."
-ogImage: "/blog/blog-shots/examples/simon-says/circuit.webp"
+ogImage: "/blog-shots/examples/simon-says/circuit.webp"
 ---
 ## Introduction
 

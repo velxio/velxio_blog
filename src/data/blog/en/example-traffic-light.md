@@ -13,7 +13,7 @@ tags:
   - simulation
   - digital-output
 description: "Step-by-step tutorial to build a traffic light circuit with Arduino Uno on Velxio. Includes circuit wiring, code walkthrough, and debugging tips."
-ogImage: "/blog/blog-shots/examples/traffic-light/circuit.webp"
+ogImage: "/blog-shots/examples/traffic-light/circuit.webp"
 ---
 ## Introduction
 
