@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-09T22:58:13.701Z",
+  "lastRunAt": "2026-05-09T22:58:54.069Z",
   "items": [
     {
       "slug": "blink-led",
@@ -28,7 +28,9 @@
     },
     {
       "slug": "serial-hello",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-09T22:58:54.069Z",
+      "postPath": "src/data/blog/en/example-serial-hello.md"
     },
     {
       "slug": "rgb-led",
