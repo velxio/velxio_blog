@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-09T22:58:54.069Z",
+  "lastRunAt": "2026-05-09T22:59:38.967Z",
   "items": [
     {
       "slug": "blink-led",
@@ -34,7 +34,9 @@
     },
     {
       "slug": "rgb-led",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-09T22:59:38.966Z",
+      "postPath": "src/data/blog/en/example-rgb-led.md"
     },
     {
       "slug": "simon-says",
