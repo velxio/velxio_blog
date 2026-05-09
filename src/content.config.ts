@@ -7,7 +7,7 @@ export const BLOG_PATH = "src/data/blog";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `./${BLOG_PATH}` }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       author: z.string().default(SITE.author),
       pubDatetime: z.date(),
@@ -16,7 +16,13 @@ const blog = defineCollection({
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
-      ogImage: image().or(z.string()).optional(),
+      // String only: paths under public/ (e.g. "/blog-shots/.../circuit.webp")
+      // or absolute URLs. The previous `image().or(z.string())` form always
+      // routed through Astro's local-asset pipeline and rejected public/
+      // paths with ImageNotFound at build time. Card.astro renders a string
+      // ogImage as <img src=...>, which is what we want for already-optimized
+      // public assets.
+      ogImage: z.string().optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
