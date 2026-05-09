@@ -111,6 +111,53 @@ const inBlog = pathname.startsWith("/blog");
         <IconSearch />
       </a>
       <LanguageSwitcher alternates={alternates} />
+
+      {/*
+        Auth slot — populated by the inline script below. Server-rendered
+        markup shows the unauthenticated state (Sign in / Sign up). If the
+        client has a valid session cookie, the script swaps it for the
+        avatar + dropdown. We start with the buttons (not a skeleton) so
+        first paint is meaningful for the common case.
+      */}
+      <div id="header-auth" class="header-auth" data-state="anon">
+        <a href="/login" class="header-auth-signin">Sign in</a>
+        <a href="/register" class="header-auth-signup">Sign up</a>
+
+        <div class="header-auth-user" hidden>
+          <button
+            type="button"
+            id="header-auth-user-btn"
+            class="header-auth-user-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span class="header-auth-avatar">
+              <img id="header-auth-avatar-img" alt="" hidden />
+              <span id="header-auth-avatar-fallback"></span>
+            </span>
+            <span id="header-auth-username" class="header-auth-username"></span>
+          </button>
+          <div
+            id="header-auth-menu"
+            class="header-auth-menu"
+            role="menu"
+            hidden
+          >
+            <a id="header-auth-projects-link" href="/" role="menuitem">
+              My projects
+            </a>
+            <button
+              type="button"
+              id="header-auth-signout"
+              class="header-auth-signout"
+              role="menuitem"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+
       <button
         id="header-hamburger"
         class="header-hamburger"
@@ -242,6 +289,106 @@ const inBlog = pathname.startsWith("/blog");
     width: 18px;
     height: 18px;
   }
+  /* Auth controls — match velxio AppHeader's Sign in / Sign up + avatar dropdown. */
+  .header-auth {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  .header-auth-signin {
+    color: #ccc;
+    padding: 4px 10px;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid #555;
+    border-radius: 4px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .header-auth-signin:hover {
+    color: #fff;
+    border-color: #777;
+  }
+  .header-auth-signup {
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 13px;
+    text-decoration: none;
+    background: #0e639c;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .header-auth-signup:hover {
+    background: #1075b6;
+  }
+  .header-auth-user-btn {
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 3px 10px 3px 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ccc;
+    font-size: 13px;
+  }
+  .header-auth-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0e639c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 600;
+    overflow: hidden;
+  }
+  .header-auth-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .header-auth-username {
+    line-height: 1;
+  }
+  .header-auth-menu {
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    min-width: 150px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+  .header-auth-menu a,
+  .header-auth-menu button {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 9px 14px;
+    color: #ccc;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .header-auth-menu a:hover,
+  .header-auth-menu button:hover {
+    background: #2d2d30;
+    color: #fff;
+  }
+  .header-auth-menu a + button {
+    border-top: 1px solid #3c3c3c;
+  }
+
   .header-hamburger {
     display: none;
     flex-direction: column;
@@ -298,10 +445,20 @@ const inBlog = pathname.startsWith("/blog");
     .header-hamburger {
       display: flex;
     }
+    .header-auth-signin,
+    .header-auth-signup {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
   }
 </style>
 
 <script>
+  type VelxioUser = {
+    username: string;
+    avatar_url?: string | null;
+  };
+
   function setupHamburger() {
     const btn = document.getElementById("header-hamburger");
     const nav = document.getElementById("header-nav-links");
@@ -311,6 +468,128 @@ const inBlog = pathname.startsWith("/blog");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+
+  function showAnon(slot: HTMLElement) {
+    slot.dataset.state = "anon";
+    const signin = slot.querySelector<HTMLAnchorElement>(".header-auth-signin");
+    const signup = slot.querySelector<HTMLAnchorElement>(".header-auth-signup");
+    const userBox = slot.querySelector<HTMLElement>(".header-auth-user");
+    if (signin) signin.hidden = false;
+    if (signup) signup.hidden = false;
+    if (userBox) userBox.hidden = true;
+  }
+
+  function showUser(slot: HTMLElement, user: VelxioUser) {
+    slot.dataset.state = "user";
+    const signin = slot.querySelector<HTMLAnchorElement>(".header-auth-signin");
+    const signup = slot.querySelector<HTMLAnchorElement>(".header-auth-signup");
+    const userBox = slot.querySelector<HTMLElement>(".header-auth-user");
+    if (signin) signin.hidden = true;
+    if (signup) signup.hidden = true;
+    if (!userBox) return;
+    userBox.hidden = false;
+
+    const usernameEl = userBox.querySelector<HTMLElement>("#header-auth-username");
+    if (usernameEl) usernameEl.textContent = user.username;
+
+    const projectsLink = userBox.querySelector<HTMLAnchorElement>(
+      "#header-auth-projects-link"
+    );
+    if (projectsLink) projectsLink.href = `/${user.username}`;
+
+    const avatarImg = userBox.querySelector<HTMLImageElement>(
+      "#header-auth-avatar-img"
+    );
+    const avatarFallback = userBox.querySelector<HTMLElement>(
+      "#header-auth-avatar-fallback"
+    );
+    if (user.avatar_url && avatarImg && avatarFallback) {
+      avatarImg.src = user.avatar_url;
+      avatarImg.hidden = false;
+      avatarFallback.textContent = "";
+    } else if (avatarFallback && avatarImg) {
+      avatarImg.hidden = true;
+      avatarFallback.textContent = (user.username[0] || "?").toUpperCase();
+    }
+  }
+
+  function setupAuthDropdown(slot: HTMLElement) {
+    const btn = slot.querySelector<HTMLButtonElement>("#header-auth-user-btn");
+    const menu = slot.querySelector<HTMLElement>("#header-auth-menu");
+    if (!btn || !menu) return;
+
+    const closeMenu = () => {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    };
+
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = !menu.hidden;
+      if (open) {
+        closeMenu();
+      } else {
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!slot.contains(e.target as Node)) closeMenu();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    const signoutBtn = slot.querySelector<HTMLButtonElement>("#header-auth-signout");
+    if (signoutBtn) {
+      signoutBtn.addEventListener("click", async () => {
+        try {
+          await fetch("/api/auth/logout", {
+            method: "POST",
+            credentials: "include",
+          });
+        } catch {
+          // best effort — even if the server call fails, drop the local
+          // state and reload so the React app picks up the cleared cookie.
+        }
+        window.location.reload();
+      });
+    }
+  }
+
+  async function setupAuth() {
+    const slot = document.getElementById("header-auth");
+    if (!slot) return;
+    setupAuthDropdown(slot);
+
+    // Skip auth probe on the dev server: the React backend isn't reachable
+    // from `npm run dev` (port 4321) without a proxy, and the resulting
+    // network errors clutter the console for no benefit.
+    if (window.location.hostname === "localhost" && window.location.port === "4321") {
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/auth/me", { credentials: "include" });
+      if (!res.ok) {
+        showAnon(slot);
+        return;
+      }
+      const user = (await res.json()) as VelxioUser;
+      if (user && user.username) {
+        showUser(slot, user);
+      } else {
+        showAnon(slot);
+      }
+    } catch {
+      showAnon(slot);
+    }
+  }
+
   setupHamburger();
-  document.addEventListener("astro:after-swap", setupHamburger);
+  setupAuth();
+  document.addEventListener("astro:after-swap", () => {
+    setupHamburger();
+    setupAuth();
+  });
 </script>
