@@ -196,6 +196,35 @@ const structuredData = {
 
     <ClientRouter />
 
+    <!-- Locale cookie sync. Writes `velxio_locale` matching the URL's
+         locale so the React app at velxio.dev reads the same preference
+         when the user navigates from /blog/<locale>/ to / or /editor.
+         Idempotent: runs on every page load with the URL as source of
+         truth. Path=/ + Max-Age=1y + SameSite=Lax + Secure (HTTPS only). -->
+    <script is:inline>
+      (function () {
+        var locales = ["en", "es", "pt-br", "it", "fr", "zh-cn", "de", "ja", "ru"];
+        var defaultLocale = "en";
+        var base = "/blog";
+        var path = window.location.pathname;
+        if (path.indexOf(base) === 0) path = path.slice(base.length) || "/";
+        var segs = path.split("/").filter(Boolean);
+        var first = (segs[0] || "").toLowerCase();
+        var locale =
+          locales.indexOf(first) !== -1 && first !== defaultLocale
+            ? first
+            : defaultLocale;
+        var secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie =
+          "velxio_locale=" +
+          encodeURIComponent(locale) +
+          "; Path=/; Max-Age=" +
+          60 * 60 * 24 * 365 +
+          "; SameSite=Lax" +
+          secure;
+      })();
+    </script>
+
     <!-- Theme bootstrap. Velxio.dev is dark-first, so the blog defaults
          to dark when the user has no saved preference and no OS hint. -->
     <script is:inline>

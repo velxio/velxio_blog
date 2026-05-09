@@ -21,12 +21,17 @@ const searchHref = localizedPath("/search", currentLocale);
 
 // Velxio main-app links — domain-rooted, NOT prefixed with /blog/. They
 // break out of the blog's base so clicking "Editor" lands you in the
-// React app at velxio.dev/editor.
-const APP_HOME = "/";
-const APP_DOCS = "/docs";
-const APP_EXAMPLES = "/examples";
-const APP_EDITOR = "/editor";
-const APP_ABOUT = "/about";
+// React app at velxio.dev/editor. They DO carry the active locale though,
+// so a reader on /blog/es/posts/foo who clicks "Editor" lands at /es/editor
+// rather than dropping back to English.
+const appLocalePrefix = currentLocale === "en" ? "" : `/${currentLocale}`;
+const APP_HOME = appLocalePrefix === "" ? "/" : `${appLocalePrefix}/`;
+const APP_DOCS = `${appLocalePrefix}/docs`;
+const APP_EXAMPLES = `${appLocalePrefix}/examples`;
+const APP_EDITOR = `${appLocalePrefix}/editor`;
+const APP_ABOUT = `${appLocalePrefix}/about`;
+const APP_LOGIN = `${appLocalePrefix}/login`;
+const APP_REGISTER = `${appLocalePrefix}/register`;
 
 const GITHUB_URL = "https://github.com/davidmonterocrespo24/velxio";
 const DISCORD_URL = "https://discord.gg/3mARjJrh4E";
@@ -65,16 +70,16 @@ const inBlog = pathname.startsWith("/blog");
       </div>
 
       <nav id="header-nav-links" class="header-nav-links">
-        <a href={APP_HOME} class="header-nav-link">Home</a>
-        <a href={APP_DOCS} class="header-nav-link">Documentation</a>
-        <a href={APP_EXAMPLES} class="header-nav-link">Examples</a>
-        <a href={APP_EDITOR} class="header-nav-link">Editor</a>
-        <a href={APP_ABOUT} class="header-nav-link">About</a>
+        <a href={APP_HOME} class="header-nav-link">{strings.navHome}</a>
+        <a href={APP_DOCS} class="header-nav-link">{strings.navDocumentation}</a>
+        <a href={APP_EXAMPLES} class="header-nav-link">{strings.navExamples}</a>
+        <a href={APP_EDITOR} class="header-nav-link">{strings.navEditor}</a>
+        <a href={APP_ABOUT} class="header-nav-link">{strings.navAbout}</a>
         <a
           href={blogHome}
           class:list={["header-nav-link", { "header-nav-link-active": inBlog }]}
         >
-          Blog
+          {strings.navBlog}
         </a>
         <a
           href={GITHUB_URL}
@@ -120,8 +125,8 @@ const inBlog = pathname.startsWith("/blog");
         first paint is meaningful for the common case.
       */}
       <div id="header-auth" class="header-auth" data-state="anon">
-        <a href="/login" class="header-auth-signin">Sign in</a>
-        <a href="/register" class="header-auth-signup">Sign up</a>
+        <a href={APP_LOGIN} class="header-auth-signin">Sign in</a>
+        <a href={APP_REGISTER} class="header-auth-signup">Sign up</a>
 
         <div class="header-auth-user" hidden>
           <button

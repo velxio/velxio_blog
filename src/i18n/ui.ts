@@ -1,12 +1,22 @@
 import type { Locale } from "./config";
 
 type UIStrings = {
-  // Navigation
+  // Navigation — blog-internal
   navPosts: string;
   navTags: string;
   navAbout: string;
   navArchives: string;
   navSearch: string;
+
+  // Navigation — velxio main app links surfaced in the blog header.
+  // Match the React app's translations in
+  // velxio/frontend/src/i18n/locales/<locale>/common.json#header.nav.*
+  // so both surfaces show the same labels.
+  navHome: string;
+  navDocumentation: string;
+  navExamples: string;
+  navEditor: string;
+  navBlog: string;
 
   // Common buttons / actions
   home: string;
@@ -93,6 +103,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "About",
     navArchives: "Archives",
     navSearch: "Search",
+    navHome: "Home",
+    navDocumentation: "Documentation",
+    navExamples: "Examples",
+    navEditor: "Editor",
+    navBlog: "Blog",
     home: "Home",
     goBack: "Go back",
     skipToContent: "Skip to content",
@@ -155,6 +170,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "Acerca de",
     navArchives: "Archivo",
     navSearch: "Buscar",
+    navHome: "Inicio",
+    navDocumentation: "Documentación",
+    navExamples: "Ejemplos",
+    navEditor: "Editor",
+    navBlog: "Blog",
     home: "Inicio",
     goBack: "Volver",
     skipToContent: "Saltar al contenido",
@@ -218,6 +238,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "Sobre",
     navArchives: "Arquivo",
     navSearch: "Buscar",
+    navHome: "Início",
+    navDocumentation: "Documentação",
+    navExamples: "Exemplos",
+    navEditor: "Editor",
+    navBlog: "Blog",
     home: "Início",
     goBack: "Voltar",
     skipToContent: "Pular para o conteúdo",
@@ -280,6 +305,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "Chi siamo",
     navArchives: "Archivio",
     navSearch: "Cerca",
+    navHome: "Home",
+    navDocumentation: "Documentazione",
+    navExamples: "Esempi",
+    navEditor: "Editor",
+    navBlog: "Blog",
     home: "Home",
     goBack: "Indietro",
     skipToContent: "Vai al contenuto",
@@ -342,6 +372,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "À propos",
     navArchives: "Archives",
     navSearch: "Rechercher",
+    navHome: "Accueil",
+    navDocumentation: "Documentation",
+    navExamples: "Exemples",
+    navEditor: "Éditeur",
+    navBlog: "Blog",
     home: "Accueil",
     goBack: "Retour",
     skipToContent: "Aller au contenu",
@@ -404,6 +439,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "关于",
     navArchives: "归档",
     navSearch: "搜索",
+    navHome: "首页",
+    navDocumentation: "文档",
+    navExamples: "示例",
+    navEditor: "编辑器",
+    navBlog: "博客",
     home: "首页",
     goBack: "返回",
     skipToContent: "跳到主要内容",
@@ -464,6 +504,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "Über",
     navArchives: "Archiv",
     navSearch: "Suche",
+    navHome: "Start",
+    navDocumentation: "Dokumentation",
+    navExamples: "Beispiele",
+    navEditor: "Editor",
+    navBlog: "Blog",
     home: "Startseite",
     goBack: "Zurück",
     skipToContent: "Zum Inhalt springen",
@@ -526,6 +571,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "概要",
     navArchives: "アーカイブ",
     navSearch: "検索",
+    navHome: "ホーム",
+    navDocumentation: "ドキュメント",
+    navExamples: "サンプル",
+    navEditor: "エディタ",
+    navBlog: "ブログ",
     home: "ホーム",
     goBack: "戻る",
     skipToContent: "本文へスキップ",
@@ -588,6 +638,11 @@ export const UI: Record<Locale, UIStrings> = {
     navAbout: "О нас",
     navArchives: "Архив",
     navSearch: "Поиск",
+    navHome: "Главная",
+    navDocumentation: "Документация",
+    navExamples: "Примеры",
+    navEditor: "Редактор",
+    navBlog: "Блог",
     home: "Главная",
     goBack: "Назад",
     skipToContent: "Перейти к содержимому",
