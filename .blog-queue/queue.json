@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-09T22:57:33.382Z",
+  "lastRunAt": "2026-05-09T22:58:13.701Z",
   "items": [
     {
       "slug": "blink-led",
@@ -22,7 +22,9 @@
     },
     {
       "slug": "fade-led",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-09T22:58:13.701Z",
+      "postPath": "src/data/blog/en/example-fade-led.md"
     },
     {
       "slug": "serial-hello",
