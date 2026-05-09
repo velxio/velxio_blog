@@ -14,7 +14,7 @@ tags:
   - velxio
   - tutorial
 description: "A step-by-step tutorial for controlling an RGB LED with Arduino PWM on the Velxio simulator. Includes circuit wiring, code walkthrough, and debugging tips."
-ogImage: "/blog-shots/examples/rgb-led/circuit.webp"
+ogImage: "/blog/blog-shots/examples/rgb-led/circuit.webp"
 ---
 ## Introduction
 

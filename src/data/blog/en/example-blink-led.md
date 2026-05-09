@@ -13,7 +13,7 @@ tags:
   - simulation
   - tutorial
 description: "Step-by-step tutorial for the Arduino blink LED example using Velxio's in-browser simulator. Includes circuit wiring, code walkthrough, and debugging tips."
-ogImage: "/blog-shots/examples/blink-led/circuit.webp"
+ogImage: "/blog/blog-shots/examples/blink-led/circuit.webp"
 ---
 ## Introduction
 

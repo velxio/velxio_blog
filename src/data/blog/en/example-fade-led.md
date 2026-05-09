@@ -13,7 +13,7 @@ tags:
   - tutorial
   - simulation
 description: "Step-by-step guide to fading an LED with PWM on Arduino Uno using the Velxio in-browser simulator. Includes circuit wiring, code walkthrough, and debugging tips."
-ogImage: "/blog-shots/examples/fade-led/circuit.webp"
+ogImage: "/blog/blog-shots/examples/fade-led/circuit.webp"
 ---
 ## Introduction
 
