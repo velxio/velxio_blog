@@ -13,6 +13,7 @@ tags:
   - pull-up
   - beginner
 description: "Step-by-step tutorial for a button-controlled LED circuit on Velxio. Covers wiring, code, pull-up resistors, and debugging tips."
+ogImage: "/blog/blog-shots/examples/button-led/circuit.webp"
 ---
 ## Introduction
 

@@ -12,6 +12,7 @@ tags:
   - beginner
   - hello-world
 description: "A beginner tutorial for Arduino serial communication using Velxio simulator. Includes circuit, code, and debugging tips."
+ogImage: "/blog/blog-shots/examples/serial-hello/circuit.webp"
 ---
 Welcome to the world of serial communication! In this tutorial, we'll build a simple "Serial Hello World" project using the Velxio in-browser simulator. You'll learn how to send messages from an Arduino Uno to your computer's Serial Monitor. This is the foundation for countless projects—from sensor readouts to debugging complex code.
 
