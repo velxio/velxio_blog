@@ -2,6 +2,8 @@ import { BLOG_PATH } from "@/content.config";
 import { slugifyStr } from "./slugify";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 
+const BASE = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+
 /**
  * Get the URL path of a blog post, including its locale prefix
  * (no prefix for the default locale).
@@ -41,7 +43,10 @@ export function getPath(
   }
 
   const localePrefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
-  const basePath = includeBase ? "/posts" : "";
+  const sectionPath = includeBase ? "/posts" : "";
+  // The Astro `base` config (e.g. "/blog") must prefix every public URL but
+  // NOT the slug-only form used by getStaticPaths.
+  const sitePrefix = includeBase ? BASE : "";
 
   // Take only the file name from the id (`en/welcome` → `welcome`).
   const slug = id.split("/").pop() ?? id;
@@ -49,14 +54,14 @@ export function getPath(
   if (pathSegments.length < 1) {
     if (!includeBase) {
       // Used by getStaticPaths to build params.slug — only the slug parts,
-      // never the locale prefix or "/posts".
+      // never the locale prefix, "/posts", or the site base.
       return slug;
     }
-    return `${localePrefix}${basePath}/${slug}`;
+    return `${sitePrefix}${localePrefix}${sectionPath}/${slug}`;
   }
 
   if (!includeBase) {
     return [...pathSegments, slug].join("/");
   }
-  return `${localePrefix}${basePath}/${[...pathSegments, slug].join("/")}`;
+  return `${sitePrefix}${localePrefix}${sectionPath}/${[...pathSegments, slug].join("/")}`;
 }

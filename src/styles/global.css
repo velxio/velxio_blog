@@ -3,25 +3,43 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/*
+ * Light theme — keeps the blog readable in light mode but tones the accent
+ * to velxio's brand blue so links never clash with the rest of the site.
+ */
 :root,
 html[data-theme="light"] {
   --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --muted: #e6e6e6;
-  --border: #ece9e9;
+  --foreground: #1d1d1f;
+  --accent: #0071e3;
+  --muted: #f1f1f3;
+  --border: #e6e6e6;
 }
 
+/*
+ * Dark theme — matches velxio.dev exactly. Tokens are mirrored from
+ * velxio-prod/branding/tokens.css. Keep them in sync if the source of
+ * truth changes.
+ */
 html[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --muted: #343f60;
-  --border: #ab4b08;
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --accent: #0071e3;
+  --muted: #1d1d1f;
+  --border: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
-  --font-app: var(--font-google-sans-code);
+  /*
+   * Velxio uses the Apple SF stack for body text. Google Sans Code is the
+   * mono fallback for inline / block code, where its tabular figures help.
+   */
+  --font-app:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-google-sans-code), "SF Mono", "Fira Code", "Cascadia Code",
+    Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -40,6 +58,8 @@ html[data-theme="dark"] {
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   a,
   button {
@@ -48,6 +68,19 @@ html[data-theme="dark"] {
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+  /* Velxio uses tighter heading tracking. Apply to all headings. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: -0.02em;
+  }
+  pre,
+  code {
+    font-family: var(--font-mono);
   }
 }
 

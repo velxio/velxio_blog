@@ -4,7 +4,7 @@ export const SITE = {
   profile: "https://velxio.dev/",
   desc: "Velxio Blog — software development, engineering and technology articles in 9 languages.",
   title: "Velxio Blog",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "og-image.png",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 6,

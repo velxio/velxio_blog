@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "new": "node scripts/new-post.mjs",
-    "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
+    "check": "astro check",
+    "build": "astro build && pagefind --site dist && cp -r dist/pagefind public/",
+    "build:full": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",

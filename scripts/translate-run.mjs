@@ -1,24 +1,28 @@
 #!/usr/bin/env node
 /**
  * Process ONE translation job from the queue. Run manually from the
- * command line. Each call makes exactly one Gemini request, which keeps
- * us well under the free-tier rate limit.
+ * command line, or wire it into a daily cron — each call hits exactly
+ * one LLM, which keeps us well under any free-tier rate limit.
  *
- * Behaviour:
- *   - Picks the oldest pending or failed job whose `nextAttemptAt` is in
- *     the past.
- *   - Calls Gemini to translate the full markdown.
- *   - Validates the output (frontmatter intact, translationKey unchanged).
- *   - On success: writes the target file, marks the job done.
- *   - On failure: bumps `attempts`, sets `nextAttemptAt = now + 1h`,
- *     leaves the job for the next run, exits non-zero so the shell
- *     surfaces it.
+ * Provider order (controlled by `LLM_ORDER`, default `deepseek,gemini`):
+ *   1. DeepSeek — primary; cheaper for the bulk of traffic.
+ *   2. Gemini   — fallback when DeepSeek 5xx's, times out, or returns
+ *                 invalid frontmatter.
  *
- * Required env:
- *   GEMINI_API_KEY     — your Google AI Studio key.
+ * If a provider has no API key set, it is silently skipped. If every
+ * configured provider fails, the job is marked `failed` with a 1h
+ * backoff and the script exits non-zero.
+ *
+ * Required env (at least ONE):
+ *   DEEPSEEK_API_KEY    — https://platform.deepseek.com/api_keys
+ *   GEMINI_API_KEY      — https://aistudio.google.com/app/apikey
+ *
  * Optional env:
- *   GEMINI_MODEL       — defaults to "gemini-3-flash-preview".
- *   RETRY_BACKOFF_MS   — override the 1-hour retry window (for tests).
+ *   LLM_ORDER           — comma list, e.g. `gemini,deepseek` to flip the order.
+ *   DEEPSEEK_MODEL      — default `deepseek-chat`.
+ *   GEMINI_MODEL        — default `gemini-3-flash-preview`.
+ *   DEEPSEEK_BASE_URL   — default `https://api.deepseek.com`.
+ *   RETRY_BACKOFF_MS    — default 1h.
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -36,15 +40,16 @@ import {
   strictParseFrontmatter,
 } from "./translate/parse.mjs";
 import { buildPrompt } from "./translate/prompt.mjs";
+import { callDeepSeek, DeepSeekError } from "./translate/deepseek.mjs";
 
-const DEFAULT_MODEL = "gemini-3-flash-preview";
+const DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview";
 
 function isoIn(ms) {
   return new Date(Date.now() + ms).toISOString();
 }
 
 /** Strip code fences if the model wrapped its output, normalise trailing newline. */
-function cleanGeminiOutput(text) {
+function cleanModelOutput(text) {
   if (!text) return "";
   let t = text.trim();
   const fenced = /^```(?:markdown|md)?\r?\n([\s\S]*?)\r?\n```$/;
@@ -61,19 +66,74 @@ async function failJob(queue, job, message) {
     Number(process.env.RETRY_BACKOFF_MS) || HOUR_MS
   );
   await saveQueue(queue);
-  console.error(`✗ ${job.translationKey} → ${job.targetLocale}: ${message}`);
+  console.error(`x ${job.translationKey} -> ${job.targetLocale}: ${message}`);
   console.error(`  retry at ${job.nextAttemptAt} (attempt #${job.attempts})`);
 }
 
+/**
+ * Run the user prompt through one provider and validate the output.
+ * Returns the cleaned, validated translation on success. Throws an
+ * error message string on any failure so the caller can fall through
+ * to the next provider.
+ */
+async function tryProvider(name, prompt, sourceKey) {
+  let raw;
+  if (name === "deepseek") {
+    const apiKey = process.env.DEEPSEEK_API_KEY;
+    if (!apiKey) throw new Error("DEEPSEEK_API_KEY not set");
+    raw = await callDeepSeek({ apiKey, prompt });
+  } else if (name === "gemini") {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) throw new Error("GEMINI_API_KEY not set");
+    const model = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model,
+      contents: prompt,
+    });
+    raw = response?.text ?? "";
+  } else {
+    throw new Error(`unknown provider "${name}"`);
+  }
+
+  const cleaned = cleanModelOutput(raw);
+  if (!cleaned) throw new Error(`${name} returned empty response`);
+
+  if (!hasValidFrontmatter(cleaned)) {
+    throw new Error(`${name} output has invalid frontmatter`);
+  }
+  let parsed;
+  try {
+    parsed = strictParseFrontmatter(cleaned);
+  } catch (err) {
+    throw new Error(`${name} YAML parse error: ${err.message}`);
+  }
+  if (parsed?.translationKey !== sourceKey) {
+    throw new Error(
+      `${name} changed translationKey: ${sourceKey} -> ${parsed?.translationKey}`
+    );
+  }
+  return cleaned;
+}
+
 async function main() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const order = (process.env.LLM_ORDER || "deepseek,gemini")
+    .split(",")
+    .map(s => s.trim().toLowerCase())
+    .filter(Boolean);
+
+  const configured = order.filter(name => {
+    if (name === "deepseek") return !!process.env.DEEPSEEK_API_KEY;
+    if (name === "gemini") return !!process.env.GEMINI_API_KEY;
+    return false;
+  });
+
+  if (configured.length === 0) {
     console.error(
-      "GEMINI_API_KEY is not set. Put it in .env or pass it as an env var."
+      "No LLM provider configured. Set DEEPSEEK_API_KEY or GEMINI_API_KEY in the environment."
     );
     process.exit(1);
   }
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
   const queue = await loadQueue();
   const job = pickNextJob(queue);
@@ -83,10 +143,9 @@ async function main() {
   }
 
   console.log(
-    `→ ${job.translationKey} → ${job.targetLocale} (model: ${model})`
+    `-> ${job.translationKey} -> ${job.targetLocale} (providers: ${configured.join(", ")})`
   );
 
-  // ----- 1. Read source file ------------------------------------------------
   let sourceContent;
   try {
     sourceContent = await readFile(job.sourceFile, "utf8");
@@ -104,52 +163,35 @@ async function main() {
     process.exit(1);
   }
 
-  // ----- 2. Call Gemini -----------------------------------------------------
   const prompt = buildPrompt({
     sourceLocale: job.sourceLocale,
     targetLocale: job.targetLocale,
     content: sourceContent,
   });
 
-  const ai = new GoogleGenAI({ apiKey });
-  let response;
-  try {
-    response = await ai.models.generateContent({ model, contents: prompt });
-  } catch (err) {
-    await failJob(queue, job, `Gemini API: ${err.message}`);
-    process.exit(1);
+  let translated = null;
+  let providerUsed = null;
+  const errors = [];
+  for (const name of configured) {
+    try {
+      translated = await tryProvider(name, prompt, sourceKey);
+      providerUsed = name;
+      break;
+    } catch (err) {
+      const detail =
+        err instanceof DeepSeekError && err.status
+          ? `HTTP ${err.status}`
+          : err.message;
+      errors.push(`${name}: ${detail}`);
+      console.warn(`  ! ${name} failed (${detail}), falling through`);
+    }
   }
 
-  const translated = cleanGeminiOutput(response?.text ?? "");
   if (!translated) {
-    await failJob(queue, job, "Gemini returned empty response");
+    await failJob(queue, job, `all providers failed [${errors.join(" | ")}]`);
     process.exit(1);
   }
 
-  // ----- 3. Validate output -------------------------------------------------
-  if (!hasValidFrontmatter(translated)) {
-    await failJob(queue, job, "output has invalid frontmatter");
-    process.exit(1);
-  }
-  // Strict YAML parse — catches unquoted colons in title/description, the
-  // most frequent way the LLM breaks the file.
-  let parsedFm;
-  try {
-    parsedFm = strictParseFrontmatter(translated);
-  } catch (err) {
-    await failJob(queue, job, `YAML parse error: ${err.message}`);
-    process.exit(1);
-  }
-  if (parsedFm?.translationKey !== sourceKey) {
-    await failJob(
-      queue,
-      job,
-      `translationKey changed: ${sourceKey} → ${parsedFm?.translationKey}`
-    );
-    process.exit(1);
-  }
-
-  // ----- 4. Write target file ----------------------------------------------
   await mkdir(dirname(job.targetFile), { recursive: true });
   await writeFile(job.targetFile, translated, "utf8");
 
@@ -157,9 +199,10 @@ async function main() {
   job.attempts = (job.attempts ?? 0) + 1;
   job.lastError = null;
   job.completedAt = new Date().toISOString();
+  job.providerUsed = providerUsed;
   await saveQueue(queue);
 
-  console.log(`✓ ${job.targetFile}`);
+  console.log(`v ${job.targetFile} (via ${providerUsed})`);
 }
 
 main().catch(err => {

@@ -63,12 +63,23 @@ const isActive = (path: string) => {
       "flex items-baseline justify-between sm:items-center",
     ]}
   >
-    <a
-      href={homeHref}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+    <div
+      class="absolute flex flex-col items-start gap-0.5 py-1 sm:static sm:my-auto sm:flex-row sm:items-baseline sm:gap-3"
     >
-      {SITE.title}
-    </a>
+      <a
+        href="/"
+        class="text-xs leading-none whitespace-nowrap opacity-60 hover:text-accent hover:opacity-100"
+        aria-label="Back to velxio.dev"
+      >
+        &larr; velxio.dev
+      </a>
+      <a
+        href={homeHref}
+        class="text-xl leading-8 font-semibold whitespace-nowrap sm:text-2xl sm:leading-none"
+      >
+        {SITE.title}
+      </a>
+    </div>
     <nav
       id="nav-menu"
       class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"

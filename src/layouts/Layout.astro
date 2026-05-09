@@ -15,6 +15,7 @@ import {
   getLocaleFromPath,
   localizedPath,
   stripLocaleFromPath,
+  withBase,
 } from "@/utils/i18n";
 
 type Props = {
@@ -40,7 +41,7 @@ const {
   author = SITE.author,
   profile = SITE.profile,
   description = SITE.desc,
-  ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
+  ogImage = withBase(SITE.ogImage ? `/${SITE.ogImage}` : "/og.png"),
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
   pubDatetime,
   modDatetime,
@@ -69,7 +70,11 @@ const xDefaultHref = new URL(
 ).href;
 
 const rssHref = new URL(
-  currentLocale === DEFAULT_LOCALE ? "rss.xml" : `${currentLocale}/rss.xml`,
+  withBase(
+    currentLocale === DEFAULT_LOCALE
+      ? "/rss.xml"
+      : `/${currentLocale}/rss.xml`
+  ),
   Astro.site ?? Astro.url.origin
 ).href;
 
@@ -100,7 +105,7 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
@@ -115,7 +120,7 @@ const structuredData = {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
     <!-- hreflang alternates for i18n SEO -->
     {
@@ -177,7 +182,8 @@ const structuredData = {
       href={rssHref}
     />
 
-    <meta name="theme-color" content="" />
+    <!-- Velxio brand color (matches frontend favicon + manifest). -->
+    <meta name="theme-color" content="#0071e3" />
 
     {
       PUBLIC_GOOGLE_SITE_VERIFICATION && (
@@ -190,10 +196,11 @@ const structuredData = {
 
     <ClientRouter />
 
-    <!-- Theme bootstrap -->
+    <!-- Theme bootstrap. Velxio.dev is dark-first, so the blog defaults
+         to dark when the user has no saved preference and no OS hint. -->
     <script is:inline>
       (function () {
-        const initialColorScheme = "";
+        const initialColorScheme = "dark";
         const currentTheme = localStorage.getItem("theme");
         function getPreferTheme() {
           if (currentTheme) return currentTheme;

@@ -15,6 +15,11 @@ import { LOCALES, DEFAULT_LOCALE } from "./src/i18n/config";
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
+  // The blog is mounted as a sub-path of velxio.dev (served by velxio-prod's
+  // in-container nginx at `/blog/`). Astro prepends this base to every asset
+  // URL it emits in the built HTML. Internal `<a href>` links must go through
+  // `localizedPath()` from `src/utils/i18n.ts`, which prepends the base too.
+  base: "/blog",
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
     locales: [...LOCALES],

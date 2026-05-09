@@ -25,16 +25,22 @@ npm run new -- "my-slug" --title "My title"
 
 Then edit `src/data/blog/en/my-slug.md` (the English source) and the auto-translation pipeline can fill in the rest.
 
-## Auto-translating with Gemini
+## Auto-translating with DeepSeek + Gemini fallback
 
-Set `GEMINI_API_KEY` in `.env` (see `.env.example`), then:
+The pipeline tries DeepSeek first (cheaper) and falls back to Gemini if
+DeepSeek 5xx's, times out, or returns invalid frontmatter. Set at least
+ONE of `DEEPSEEK_API_KEY` or `GEMINI_API_KEY` in `.env` (see `.env.example`),
+then:
 
 ```bash
 npm run translate:detect    # queue any missing translations
-npm run translate:run       # translate one (post, locale) pair via Gemini
+npm run translate:run       # translate one (post, locale) pair
 ```
 
-Each `translate:run` call makes exactly one Gemini request, so you stay well under the free-tier rate limit. The queue lives at `.translations/queue.json`. See [CLAUDE.md](./CLAUDE.md) for the full pipeline reference.
+Each `translate:run` call hits exactly one LLM, so you stay well under any
+free-tier rate limit. Override the order with `LLM_ORDER=gemini,deepseek`.
+The queue lives at `.translations/queue.json`. See [CLAUDE.md](./CLAUDE.md)
+for the full pipeline reference.
 
 ## Project layout
 
