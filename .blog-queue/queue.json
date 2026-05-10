@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-09T23:00:28.923Z",
+  "lastRunAt": "2026-05-10T05:01:06.853Z",
   "items": [
     {
       "slug": "blink-led",
@@ -46,7 +46,9 @@
     },
     {
       "slug": "tft-display",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-10T05:01:06.853Z",
+      "postPath": "src/data/blog/en/example-tft-display.md"
     },
     {
       "slug": "lcd-hello",
