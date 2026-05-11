@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-10T05:01:06.853Z",
+  "lastRunAt": "2026-05-11T05:00:55.187Z",
   "items": [
     {
       "slug": "blink-led",
@@ -52,7 +52,9 @@
     },
     {
       "slug": "lcd-hello",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-11T05:00:55.187Z",
+      "postPath": "src/data/blog/en/example-lcd-hello.md"
     },
     {
       "slug": "serial-echo",
