@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-11T05:00:55.187Z",
+  "lastRunAt": "2026-05-12T05:00:54.289Z",
   "items": [
     {
       "slug": "blink-led",
@@ -58,7 +58,9 @@
     },
     {
       "slug": "serial-echo",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-12T05:00:54.289Z",
+      "postPath": "src/data/blog/en/example-serial-echo.md"
     },
     {
       "slug": "serial-led-control",
