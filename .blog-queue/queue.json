@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-12T05:00:54.289Z",
+  "lastRunAt": "2026-05-13T05:00:44.608Z",
   "items": [
     {
       "slug": "blink-led",
@@ -64,7 +64,9 @@
     },
     {
       "slug": "serial-led-control",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-13T05:00:44.608Z",
+      "postPath": "src/data/blog/en/example-serial-led-control.md"
     },
     {
       "slug": "i2c-scanner",
@@ -896,6 +898,158 @@
     },
     {
       "slug": "epaper-5in65-7c-esp32-rainbow",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-not-inverter",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-and-two-switches",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-or-any-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-nand-two-switches",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-nor-idle-light",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-xor-difference",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-xnor-equality",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-and3-all-on",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-half-adder",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-full-adder",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-mux-2to1",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-comparator-equal-2bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-majority-voter",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-xor-from-nands",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-aoi-gate",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-buffer-three-inverters",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-and4-all-on",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-comparator-magnitude-1bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-decoder-2to4",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-parity-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-mux-4to1",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-half-subtractor",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-ripple-adder-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-multiplier-2x2",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-comparator-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-priority-encoder-8to3",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-decoder-3to8",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-binary-to-gray-3bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-bcd-validity",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-half-adder-nand-only",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-gray-to-binary-3bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-compressor-4to2",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-popcount-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-hamming-encoder-74",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-adder-subtractor-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-alu-slice-1bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-carry-lookahead-adder-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-bcd-7seg-segment-a",
       "status": "pending"
     }
   ]
