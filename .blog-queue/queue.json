@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-14T05:00:47.744Z",
+  "lastRunAt": "2026-05-15T05:01:02.112Z",
   "items": [
     {
       "slug": "blink-led",
@@ -76,7 +76,9 @@
     },
     {
       "slug": "i2c-rtc-read",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-15T05:01:02.112Z",
+      "postPath": "src/data/blog/en/example-i2c-rtc-read.md"
     },
     {
       "slug": "i2c-eeprom-rw",
@@ -1052,6 +1054,10 @@
     },
     {
       "slug": "digital-bcd-7seg-segment-a",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-doom-raycaster",
       "status": "pending"
     }
   ]
