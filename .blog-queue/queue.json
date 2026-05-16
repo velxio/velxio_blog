@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-15T05:01:02.112Z",
+  "lastRunAt": "2026-05-16T05:01:05.386Z",
   "items": [
     {
       "slug": "blink-led",
@@ -82,7 +82,9 @@
     },
     {
       "slug": "i2c-eeprom-rw",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-16T05:01:05.386Z",
+      "postPath": "src/data/blog/en/example-i2c-eeprom-rw.md"
     },
     {
       "slug": "spi-loopback",
