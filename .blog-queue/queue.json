@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-16T05:01:05.386Z",
+  "lastRunAt": "2026-05-17T05:01:02.910Z",
   "items": [
     {
       "slug": "blink-led",
@@ -88,7 +88,9 @@
     },
     {
       "slug": "spi-loopback",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-17T05:01:02.910Z",
+      "postPath": "src/data/blog/en/example-spi-loopback.md"
     },
     {
       "slug": "multi-protocol",
