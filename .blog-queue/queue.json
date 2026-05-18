@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-17T05:01:02.910Z",
+  "lastRunAt": "2026-05-18T05:01:19.798Z",
   "items": [
     {
       "slug": "blink-led",
@@ -94,7 +94,9 @@
     },
     {
       "slug": "multi-protocol",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-05-18T05:01:19.798Z",
+      "postPath": "src/data/blog/en/example-multi-protocol.md"
     },
     {
       "slug": "pico-blink",
