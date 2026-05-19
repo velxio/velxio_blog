@@ -132,12 +132,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/pt-br/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.054Z",
       "nextAttemptAt": "2026-05-10T06:00:09.054Z",
-      "completedAt": null
+      "completedAt": "2026-05-19T06:00:27.231Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
