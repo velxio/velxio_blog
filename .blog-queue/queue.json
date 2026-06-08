@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-08T04:03:38.162Z",
+  "lastRunAt": "2026-06-08T05:02:25.663Z",
   "items": [
     {
       "slug": "blink-led",
@@ -106,7 +106,9 @@
     },
     {
       "slug": "pico-serial-echo",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-08T05:02:25.663Z",
+      "postPath": "src/data/blog/en/example-pico-serial-echo.md"
     },
     {
       "slug": "pico-serial-led-control",
