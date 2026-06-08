@@ -13,6 +13,7 @@ tags:
   - clock
   - serial
 description: "Step-by-step tutorial for reading time from a DS1307 RTC via I2C on Arduino Uno using Velxio simulator. Includes circuit, code, and debugging tips."
+ogImage: "/blog/blog-shots/examples/i2c-rtc-read/code.webp"
 ---
 ## Introduction
 

@@ -13,6 +13,7 @@ tags:
   - communication
   - tutorial
 description: "A hands-on tutorial for writing and reading data from a virtual I2C EEPROM (0x50) using Arduino's Wire library in the Velxio simulator."
+ogImage: "/blog/blog-shots/examples/i2c-eeprom-rw/code.webp"
 ---
 ## Introduction
 

@@ -14,6 +14,7 @@ tags:
   - communication
   - advanced
 description: "A walkthrough of a multi-protocol Arduino sketch that uses Serial, I2C, and SPI simultaneously, with code explanations and debugging tips."
+ogImage: "/blog/blog-shots/examples/multi-protocol/code.webp"
 ---
 ## Introduction
 

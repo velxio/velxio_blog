@@ -13,6 +13,7 @@ tags:
   - tutorial
   - simulation
 description: "A hands-on tutorial for SPI loopback testing using Velxio's in-browser simulator. Learn the protocol, code walkthrough, and debugging tips."
+ogImage: "/blog/blog-shots/examples/spi-loopback/code.webp"
 ---
 ## Introduction
 

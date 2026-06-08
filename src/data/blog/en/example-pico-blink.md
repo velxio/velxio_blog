@@ -13,6 +13,7 @@ tags:
   - beginner
   - simulation
 description: "A step-by-step guide to the classic Blink example on Raspberry Pi Pico using Velxio. Covers wiring, code, and simulation tips for beginners."
+ogImage: "/blog/blog-shots/examples/pico-blink/code.webp"
 ---
 Welcome to the world of microcontrollers! If you're just starting out, the classic "Blink" example is the perfect first project. In this tutorial, we'll use the **Raspberry Pi Pico** and the **Velxio** in-browser simulator to make the built-in LED on GPIO 25 blink on and off. No hardware needed — just your browser!
 
