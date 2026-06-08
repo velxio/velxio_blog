@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-05-18T05:01:19.798Z",
+  "lastRunAt": "2026-06-08T04:03:38.162Z",
   "items": [
     {
       "slug": "blink-led",
@@ -100,7 +100,9 @@
     },
     {
       "slug": "pico-blink",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-08T04:03:38.162Z",
+      "postPath": "src/data/blog/en/example-pico-blink.md"
     },
     {
       "slug": "pico-serial-echo",
@@ -1064,6 +1066,186 @@
     },
     {
       "slug": "pico-doom-raycaster",
+      "status": "pending"
+    },
+    {
+      "slug": "ky-040-rotary-encoder",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-serial-counter",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-f4-discovery-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-olimex-h405-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-netduino-plus2-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-netduino2-serial",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-blackpill-f401-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-f103cb-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-uno-gpio-mirror",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-uno-serial-link",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-esp32-gpio-sync",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-blackpill-blink",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-blackpill-gpio",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-bmp280",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-oled",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-mpu6050",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-rtc",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-blackpill-oled",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-weather-station",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-7segment",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-rgb",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-button",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-switch",
+      "status": "pending"
+    },
+    {
+      "slug": "stm32-bluepill-stepper",
+      "status": "pending"
+    },
+    {
+      "slug": "uno-stepper-a4988",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-stepper-a4988",
+      "status": "pending"
+    },
+    {
+      "slug": "pico-stepper-a4988",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-doom",
+      "status": "pending"
+    },
+    {
+      "slug": "pi3-blink-led",
+      "status": "pending"
+    },
+    {
+      "slug": "pi3-running-lights",
+      "status": "pending"
+    },
+    {
+      "slug": "pi4-button-led",
+      "status": "pending"
+    },
+    {
+      "slug": "pi4-rgb-color-cycle",
+      "status": "pending"
+    },
+    {
+      "slug": "pi5-pir-motion-alarm",
+      "status": "pending"
+    },
+    {
+      "slug": "pi5-traffic-light",
+      "status": "pending"
+    },
+    {
+      "slug": "mixed-and-transistor-driver",
+      "status": "pending"
+    },
+    {
+      "slug": "digital-ripple-counter-4bit",
+      "status": "pending"
+    },
+    {
+      "slug": "i8080-banner-streamer",
+      "status": "pending"
+    },
+    {
+      "slug": "i8080-button-counter",
+      "status": "pending"
+    },
+    {
+      "slug": "i8080-killbits",
+      "status": "pending"
+    },
+    {
+      "slug": "z80-larson-scanner",
+      "status": "pending"
+    },
+    {
+      "slug": "z80-led-chaser-c",
+      "status": "pending"
+    },
+    {
+      "slug": "z80-larson-no-board",
+      "status": "pending"
+    },
+    {
+      "slug": "galaksija-z80-computer",
+      "status": "pending"
+    },
+    {
+      "slug": "robot-desktop-eyes",
       "status": "pending"
     }
   ]
