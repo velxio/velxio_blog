@@ -146,12 +146,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/it/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.054Z",
       "nextAttemptAt": "2026-05-10T06:00:09.054Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:00:56.823Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
@@ -159,12 +160,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/fr/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.054Z",
       "nextAttemptAt": "2026-05-10T06:00:09.054Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:01:15.258Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
@@ -172,12 +174,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/zh-cn/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.054Z",
       "nextAttemptAt": "2026-05-10T06:00:09.054Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:01:30.807Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
@@ -185,12 +188,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/de/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.055Z",
       "nextAttemptAt": "2026-05-10T06:00:09.055Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:01:49.671Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
@@ -198,12 +202,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/ja/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.055Z",
       "nextAttemptAt": "2026-05-10T06:00:09.055Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:02:09.212Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-button-led",
@@ -211,12 +216,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-button-led.md",
       "targetFile": "src/data/blog/ru/example-button-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.055Z",
       "nextAttemptAt": "2026-05-10T06:00:09.055Z",
-      "completedAt": null
+      "completedAt": "2026-06-08T04:02:27.720Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-fade-led",
