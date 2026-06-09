@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-08T05:02:25.663Z",
+  "lastRunAt": "2026-06-09T05:02:29.583Z",
   "items": [
     {
       "slug": "blink-led",
@@ -112,7 +112,9 @@
     },
     {
       "slug": "pico-serial-led-control",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-09T05:02:29.583Z",
+      "postPath": "src/data/blog/en/example-pico-serial-led-control.md"
     },
     {
       "slug": "pico-i2c-scanner",
