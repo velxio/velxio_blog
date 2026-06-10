@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-09T05:02:29.583Z",
+  "lastRunAt": "2026-06-10T05:02:37.467Z",
   "items": [
     {
       "slug": "blink-led",
@@ -118,7 +118,9 @@
     },
     {
       "slug": "pico-i2c-scanner",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-10T05:02:37.467Z",
+      "postPath": "src/data/blog/en/example-pico-i2c-scanner.md"
     },
     {
       "slug": "pico-i2c-rtc-read",
