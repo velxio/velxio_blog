@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-10T05:02:37.467Z",
+  "lastRunAt": "2026-06-11T05:02:52.334Z",
   "items": [
     {
       "slug": "blink-led",
@@ -124,7 +124,9 @@
     },
     {
       "slug": "pico-i2c-rtc-read",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-11T05:02:52.333Z",
+      "postPath": "src/data/blog/en/example-pico-i2c-rtc-read.md"
     },
     {
       "slug": "pico-i2c-eeprom-rw",
@@ -1252,6 +1254,14 @@
     },
     {
       "slug": "robot-desktop-eyes",
+      "status": "pending"
+    },
+    {
+      "slug": "microsd-card-uno",
+      "status": "pending"
+    },
+    {
+      "slug": "microsd-card-esp32",
       "status": "pending"
     }
   ]
