@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-11T05:02:52.334Z",
+  "lastRunAt": "2026-06-12T05:02:44.538Z",
   "items": [
     {
       "slug": "blink-led",
@@ -130,7 +130,9 @@
     },
     {
       "slug": "pico-i2c-eeprom-rw",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-12T05:02:44.538Z",
+      "postPath": "src/data/blog/en/example-pico-i2c-eeprom-rw.md"
     },
     {
       "slug": "pico-spi-loopback",
