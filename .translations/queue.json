@@ -566,12 +566,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/es/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:00:22.661Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -579,12 +580,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/pt-br/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:00:42.118Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -592,12 +594,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/it/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:01:02.765Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -605,12 +608,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/fr/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:01:22.767Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -618,12 +622,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/zh-cn/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:01:40.154Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -631,12 +636,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/de/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-12T06:02:00.420Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -2222,6 +2228,110 @@
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.266Z",
       "nextAttemptAt": "2026-06-11T06:00:08.266Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/es/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.667Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.667Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/pt-br/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.668Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.668Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/it/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.668Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.668Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/fr/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.668Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.668Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/zh-cn/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.668Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.668Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/de/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.668Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.668Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/ja/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.669Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.669Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-i2c-eeprom-rw",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
+      "targetFile": "src/data/blog/ru/example-pico-i2c-eeprom-rw.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-12T06:00:05.669Z",
+      "nextAttemptAt": "2026-06-12T06:00:05.669Z",
       "completedAt": null
     }
   ]
