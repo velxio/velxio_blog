@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-12T05:02:44.538Z",
+  "lastRunAt": "2026-06-13T05:02:50.291Z",
   "items": [
     {
       "slug": "blink-led",
@@ -136,7 +136,9 @@
     },
     {
       "slug": "pico-spi-loopback",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-13T05:02:50.291Z",
+      "postPath": "src/data/blog/en/example-pico-spi-loopback.md"
     },
     {
       "slug": "pico-adc-read",
@@ -1264,6 +1266,10 @@
     },
     {
       "slug": "microsd-card-esp32",
+      "status": "pending"
+    },
+    {
+      "slug": "esp32-wifi-mqtt",
       "status": "pending"
     }
   ]
