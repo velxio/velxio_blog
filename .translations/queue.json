@@ -650,12 +650,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/ja/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:00:27.937Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-simon-says",
@@ -663,12 +664,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-simon-says.md",
       "targetFile": "src/data/blog/ru/example-simon-says.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.059Z",
       "nextAttemptAt": "2026-05-10T06:00:09.059Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:00:49.883Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -676,12 +678,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/es/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:01:12.006Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -689,12 +692,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/pt-br/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:01:33.868Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -702,12 +706,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/it/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:01:56.786Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -715,12 +720,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/fr/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-13T06:02:19.298Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -2332,6 +2338,110 @@
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.669Z",
       "nextAttemptAt": "2026-06-12T06:00:05.669Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/es/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.796Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.796Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/pt-br/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/it/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/fr/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/zh-cn/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/de/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/ja/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.797Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.797Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-spi-loopback",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
+      "targetFile": "src/data/blog/ru/example-pico-spi-loopback.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-13T06:00:05.798Z",
+      "nextAttemptAt": "2026-06-13T06:00:05.798Z",
       "completedAt": null
     }
   ]
