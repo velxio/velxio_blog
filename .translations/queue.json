@@ -734,12 +734,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/zh-cn/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:00:21.399Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -747,12 +748,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/de/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:00:44.212Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -760,12 +762,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/ja/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:01:07.763Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-tft-display",
@@ -773,12 +776,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-tft-display.md",
       "targetFile": "src/data/blog/ru/example-tft-display.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:01:30.268Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-traffic-light",
@@ -786,12 +790,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-traffic-light.md",
       "targetFile": "src/data/blog/es/example-traffic-light.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.061Z",
       "nextAttemptAt": "2026-05-10T06:00:09.061Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:01:49.885Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-traffic-light",
@@ -799,12 +804,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-traffic-light.md",
       "targetFile": "src/data/blog/pt-br/example-traffic-light.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.061Z",
       "nextAttemptAt": "2026-05-10T06:00:09.061Z",
-      "completedAt": null
+      "completedAt": "2026-06-14T06:02:09.902Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-traffic-light",
@@ -2442,6 +2448,110 @@
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.798Z",
       "nextAttemptAt": "2026-06-13T06:00:05.798Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/es/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.040Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.040Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/pt-br/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/it/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/fr/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/zh-cn/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/de/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/ja/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-pico-adc-read",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
+      "targetFile": "src/data/blog/ru/example-pico-adc-read.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-14T06:00:05.042Z",
+      "nextAttemptAt": "2026-06-14T06:00:05.042Z",
       "completedAt": null
     }
   ]
