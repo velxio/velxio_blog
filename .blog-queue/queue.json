@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-13T05:02:50.291Z",
+  "lastRunAt": "2026-06-14T05:02:33.947Z",
   "items": [
     {
       "slug": "blink-led",
@@ -142,7 +142,9 @@
     },
     {
       "slug": "pico-adc-read",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-14T05:02:33.947Z",
+      "postPath": "src/data/blog/en/example-pico-adc-read.md"
     },
     {
       "slug": "pico-multi-protocol",
