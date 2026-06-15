@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-14T05:02:33.947Z",
+  "lastRunAt": "2026-06-15T05:02:48.738Z",
   "items": [
     {
       "slug": "blink-led",
@@ -148,7 +148,9 @@
     },
     {
       "slug": "pico-multi-protocol",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-15T05:02:48.738Z",
+      "postPath": "src/data/blog/en/example-pico-multi-protocol.md"
     },
     {
       "slug": "esp32-blink-led",
