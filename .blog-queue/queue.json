@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-06-16T03:20:12.639Z",
+  "lastRunAt": "2026-06-16T05:00:34.630Z",
   "items": [
     {
       "slug": "blink-led",
@@ -154,7 +154,9 @@
     },
     {
       "slug": "esp32-blink-led",
-      "status": "pending"
+      "status": "done",
+      "publishedAt": "2026-06-16T05:00:34.630Z",
+      "postPath": "src/data/blog/en/example-esp32-blink-led.md"
     },
     {
       "slug": "esp32-serial-echo",
