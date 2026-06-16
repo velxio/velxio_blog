@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-06-16T10:00:00Z
+pubDatetime: 2026-06-16T03:00:00Z
 title: "Velxio vs Wokwi, Tinkercad, Proteus and Fritzing: an honest comparison"
 translationKey: velxio-vs-wokwi
 featured: true
@@ -16,8 +16,9 @@ tags:
 description: "How Velxio compares to Wokwi, Tinkercad, Proteus and Fritzing — what each tool is genuinely good at, and when an open-source, self-hostable simulator is the right call."
 ---
 
-Velxio is a free, open-source electronics and microcontroller simulator that
-runs in your browser — and that you can also self-host. If you are choosing a
+Velxio is an electronics and microcontroller simulator that runs in your
+browser. Its core is open-source (AGPLv3) and you can self-host it; the hosted
+version at velxio.dev adds a few extras on top. If you are choosing a
 simulator, you are probably weighing it against Wokwi, Tinkercad, Proteus or
 Fritzing. This is an honest comparison: what each tool does well, where it
 falls short, and where Velxio fits.
@@ -42,7 +43,7 @@ self-hostable project on the other.
 
 | Tool | License / cost | Where it runs | Strongest at |
 |---|---|---|---|
-| **Velxio** | Open-source (AGPLv3), free | Browser + self-host (Docker) | Multi-board emulation, real analog (SPICE), AI assistant — fully open |
+| **Velxio** | Open-core: AGPLv3 core + commercial licence | Browser (velxio.dev) + self-host (Docker) | Multi-board emulation, real analog (SPICE), self-hostable core; AI agent on velxio.dev |
 | **Wokwi** | Proprietary, free + paid tiers | Cloud (browser, VS Code) | Language breadth (MicroPython, Rust, Zephyr) and a mature VS Code flow |
 | **Tinkercad** | Proprietary, free | Cloud (browser) | Absolute beginners, classrooms, breadboard basics |
 | **Proteus** | Commercial, paid (one-time) | Windows desktop | Professional mixed-signal simulation and PCB design |
@@ -55,9 +56,11 @@ engines. The differences are about ownership and scope.
 
 **What Velxio adds:**
 
-- **Open-source and self-hostable.** Velxio is AGPLv3. You can read the code,
-  run the [Docker image](https://github.com/davidmonterocrespo24/velxio) on your
-  own server, and keep your projects on your own infrastructure. Wokwi is
+- **Open-core and self-hostable.** Velxio's core is AGPLv3 and dual-licensed
+  (a commercial licence is available for uses that can't meet the AGPL's
+  terms). You can read the code, run the
+  [Docker image](https://github.com/davidmonterocrespo24/velxio) on your own
+  server, and keep your projects on your own infrastructure. Wokwi is fully
   proprietary and cloud-only.
 - **Offline.** Velxio runs locally — useful for classrooms, labs, and travel.
   With Wokwi, offline use is tied to its paid VS Code plan.
@@ -65,7 +68,9 @@ engines. The differences are about ownership and scope.
   analog engine (ngspice compiled to WebAssembly), so a transistor, op-amp or
   RC filter behaves like the real part. This is a different class of simulation
   from digital-only pin logic.
-- **Built-in AI assistant** that helps design and debug circuits and code.
+- **AI agent** that helps design and debug circuits and code. Note this is a
+  proprietary, hosted feature on velxio.dev — it is not part of the
+  open-source, self-hosted image.
 - **Architectures first-class:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
   ESP32 family (Xtensa), RISC-V (ESP32-C3, CH32V003), and a full Raspberry Pi 3
   Linux target.
@@ -80,17 +85,18 @@ engines. The differences are about ownership and scope.
 
 | | Wokwi | Velxio |
 |---|:-:|:-:|
-| Open-source / self-host / offline | No | **Yes (AGPLv3)** |
+| Open-core / self-host / offline | No | **Yes (AGPLv3 core + commercial)** |
 | Real analog (SPICE) | No | **Yes** |
-| Built-in AI assistant | No | **Yes** |
+| AI agent | No | **Yes (hosted on velxio.dev, proprietary)** |
 | Custom chips in C / Rust | Limited | **Yes** |
 | MicroPython / Rust / Zephyr | **Yes** | Arduino C++ / Python |
 | Mature VS Code extension + CI | **Yes** | Not yet |
 | Years of maturity and community | **Yes** | Growing |
 
 **Choose Wokwi** if you need MicroPython, Rust or Zephyr, or its established
-VS Code and CI workflow. **Choose Velxio** if you want open-source code you can
-self-host and run offline, real analog simulation, or an AI assistant built in.
+VS Code and CI workflow. **Choose Velxio** if you want an open-source core you
+can self-host and run offline, real analog simulation, or the hosted AI agent
+on velxio.dev.
 
 ## Velxio vs Tinkercad
 
@@ -115,9 +121,8 @@ and more mature than Velxio, and we will not pretend otherwise. It is also a
 desktop install with a license cost that runs from a few hundred to several
 thousand dollars.
 
-Velxio sits at the other end: web-first, free, open-source, and instant — no
-install, no license, shareable with a link, and self-hostable for a team or a
-school.
+Velxio sits at the other end: web-first, open-core, and instant — free to use,
+no install, shareable with a link, and self-hostable for a team or a school.
 
 **Choose Proteus** for professional PCB work and the deepest analog accuracy.
 **Choose Velxio** for fast, accessible, shareable simulation and emulation
@@ -125,8 +130,8 @@ without a license or an install.
 
 ## Velxio vs Fritzing
 
-Fritzing is a much-loved open-source tool — and, like Velxio, it is open-source,
-a value we share. But it solves a different problem: Fritzing is for drawing
+Fritzing is a much-loved, fully open-source tool — and Velxio's core is
+open-source too (AGPLv3), a value we share. But it solves a different problem: Fritzing is for drawing
 breadboard layouts and schematics and for designing and documenting PCBs. It is
 not really a code simulator.
 
@@ -144,8 +149,26 @@ Velxio** to compile, run and simulate the firmware.
 - **Want MicroPython, Rust or Zephyr, or a mature VS Code + CI flow?** Wokwi.
 - **Need professional PCB design and the deepest analog accuracy?** Proteus.
 - **Documenting a breadboard build or designing a PCB?** Fritzing.
-- **Want an open-source simulator you can self-host and run offline, with real
-  analog and an AI assistant?** Velxio.
+- **Want an open-source core you can self-host and run offline (with real
+  analog), or a hosted version with an AI agent?** Velxio.
+
+## How Velxio is licensed
+
+To be precise about the "open-source" claim above, Velxio is **open-core and
+dual-licensed**:
+
+- The **simulator core** — the in-browser emulator, the boards, the SPICE
+  engine, the editor — is **open-source under AGPLv3**. You can read it, modify
+  it, and self-host it (the Docker image) under the AGPL's terms.
+- A **commercial licence** is available for organisations that can't or don't
+  want to comply with the AGPL (for example, building a closed-source product
+  on top of it).
+- Some features of the **hosted service at velxio.dev are proprietary** — most
+  notably the **AI agent**, which is not part of the open-source image and runs
+  only on velxio.dev.
+
+So "open-source and self-hostable" is true of the core; the AI agent and a few
+hosted extras are not open-source.
 
 ## Try Velxio
 
