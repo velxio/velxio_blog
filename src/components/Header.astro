@@ -30,6 +30,9 @@ const APP_DOCS = `${appLocalePrefix}/docs`;
 const APP_EXAMPLES = `${appLocalePrefix}/examples`;
 const APP_EDITOR = `${appLocalePrefix}/editor`;
 const APP_ABOUT = `${appLocalePrefix}/about`;
+const APP_PRICING = `${appLocalePrefix}/pricing`;
+const APP_CLASSROOM = `${appLocalePrefix}/classroom`;
+const APP_DOWNLOAD = `${appLocalePrefix}/account/desktop-install`;
 const APP_LOGIN = `${appLocalePrefix}/login`;
 const APP_REGISTER = `${appLocalePrefix}/register`;
 
@@ -75,6 +78,9 @@ const inBlog = pathname.startsWith("/blog");
         <a href={APP_EXAMPLES} class="header-nav-link">{strings.navExamples}</a>
         <a href={APP_EDITOR} class="header-nav-link">{strings.navEditor}</a>
         <a href={APP_ABOUT} class="header-nav-link">{strings.navAbout}</a>
+        <a href={APP_PRICING} class="header-nav-link">{strings.navPricing}</a>
+        <a href={APP_CLASSROOM} class="header-nav-link">{strings.navClassroom}</a>
+        <a href={APP_DOWNLOAD} class="header-nav-link">{strings.navDownload}</a>
         <a
           href={blogHome}
           class:list={["header-nav-link", { "header-nav-link-active": inBlog }]}
