@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-06-11T05:02:52Z
-title: "Pico I2C RTC Read: Build a Virtual Clock with DS1307"
+title: "Read a Virtual DS1307 RTC with Raspberry Pi Pico I2C"
 translationKey: example-pico-i2c-rtc-read
 featured: false
 draft: false
@@ -12,46 +12,43 @@ tags:
   - ds1307
   - arduino
   - simulation
-  - tutorial
-description: "Step-by-step tutorial to read time from a virtual DS1307 RTC over I2C on Raspberry Pi Pico using Velxio's in-browser simulator."
-ogImage: "/blog/blog-shots/examples/pico-i2c-rtc-read/code.webp"
+  - velxio
+description: "Step-by-step tutorial to read time from a DS1307 RTC over I2C on a Raspberry Pi Pico using the Velxio in-browser simulator."
+ogImage: "/blog/blog-shots/examples/pico-i2c-rtc-read/circuit.webp"
 ---
 ## Introduction
 
-Have you ever wanted to build a real-time clock project but didn't have the hardware on hand? With Velxio, you can simulate an I2C RTC (DS1307) connected to a Raspberry Pi Pico right in your browser. This tutorial will guide you through reading the current time and date from the virtual RTC and displaying it on the Serial Monitor. No soldering, no waiting for parts – just pure learning.
-
-![Source code for pico-i2c-rtc-read in the Velxio Monaco editor](/blog/blog-shots/examples/pico-i2c-rtc-read/code.webp)
+Ever wanted to add a real-time clock (RTC) to your project but didn't have the hardware handy? With Velxio, you can simulate a complete I2C RTC readout using a Raspberry Pi Pico and a virtual DS1307—all in your browser. In this tutorial, we'll walk through the circuit, the code, and the key concepts so you can confidently use I2C communication in your own projects.
 
 ## Circuit Walkthrough
 
-Let's look at the components and wiring in this simulation.
+Let's start by looking at the circuit. Open the example in Velxio and you'll see the following components:
 
-### Components
+![Circuit diagram of pico-i2c-rtc-read on the Velxio simulator canvas](/blog/blog-shots/examples/pico-i2c-rtc-read/circuit.webp)
 
-| Component | ID | Purpose |
-|-----------|----|---------|
-| Raspberry Pi Pico | `arduino-uno` | The microcontroller that communicates over I2C |
-| Blue LED | `led-i2c` | Visual indicator for SDA line activity |
-| Yellow LED | `led-rtc` | Visual indicator for SCL line activity |
+The circuit is simple: a Raspberry Pi Pico (nano-rp2040) is connected to two LEDs and a virtual DS1307 RTC (not shown as a separate component—the RTC is built into the simulation). The LEDs are used as visual indicators for I2C activity.
 
-### Wiring
+- **LED (blue)**: Connected to pin **D12** (SDA line) via a blue wire. Its anode (A) connects to D12, and its cathode (C) goes to GND.1 through a black wire.
+- **LED (yellow)**: Connected to pin **D10** (SCL line) via an orange wire. Its anode (A) connects to D10, and its cathode (C) goes to GND.1 through a black wire.
 
-The circuit uses two LEDs to show I2C bus activity. Here's how they're connected:
+Both LEDs share the same ground (GND.1). The I2C bus consists of the SDA (data) and SCL (clock) lines. The DS1307 RTC is internally connected to these lines at address **0x68**. The LEDs are not strictly necessary for I2C communication, but they give a visual cue that the lines are toggling.
 
-- **SDA line (blue wire)**: From Pico pin **GP12** to the anode (A) of the blue LED. The cathode (C) of the blue LED goes to **GND**.
-- **SCL line (yellow wire)**: From Pico pin **GP10** to the anode (A) of the yellow LED. The cathode (C) of the yellow LED goes to **GND**.
+To build this circuit yourself, you can use the Velxio component picker:
 
-In a real circuit, you would need pull-up resistors on SDA and SCL, but Velxio's virtual DS1307 handles that internally. The LEDs are just for visual feedback – they'll blink as I2C communication occurs.
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
 
-![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+Search for "Raspberry Pi Pico" and "LED", then wire them as described. The canvas toolbar helps you zoom and arrange components:
+
+![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
 
 ## Code Walkthrough
 
-Now let's dive into the code. Open the code editor in Velxio – you'll see the full sketch.
-
-### Setup
+Now let's dive into the code. The sketch uses the **Wire** library (built-in) to communicate with the DS1307 over I2C. Here's the full code:
 
 ```cpp
+// Raspberry Pi Pico — I2C DS1307 RTC Read
+// Reads time from virtual RTC at address 0x68
+
 #include <Wire.h>
 
 byte bcdToDec(byte val) {
@@ -66,13 +63,7 @@ void setup() {
   Serial.println("Reading DS1307 at 0x68 (system time)");
   Serial.println();
 }
-```
 
-We include the `Wire` library for I2C communication. The `bcdToDec` helper converts Binary-Coded Decimal (BCD) to normal decimal numbers – the DS1307 stores time values in BCD format. In `setup()`, we start serial communication at **115200 baud** and initialize the I2C bus with `Wire.begin()`. The DS1307's I2C address is **0x68**.
-
-### Main Loop
-
-```cpp
 void loop() {
   // Set register pointer to 0
   Wire.beginTransmission(0x68);
@@ -109,52 +100,48 @@ void loop() {
 }
 ```
 
-In `loop()`, we first set the DS1307's register pointer to **0x00** (the seconds register) by sending a single byte. Then we request **7 bytes** from the RTC: seconds, minutes, hours, day-of-week, date, month, and year. Each byte is read and converted from BCD to decimal using `bcdToDec`. Note the bit masks: `& 0x7F` for seconds (bit 7 is the clock halt flag) and `& 0x3F` for hours (bits 6-5 are mode/AM-PM). The day-of-week is 1=Sunday, 2=Monday, etc. We format the output nicely with leading zeros and print it to Serial. If the RTC doesn't respond, we print an error message. The loop repeats every second.
+### How It Works
 
-![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+1. **Setup**: We start serial communication at **115200** baud and initialize the I2C bus with `Wire.begin()`. The DS1307 is at address **0x68**.
+
+2. **Loop**: Every second, we:
+   - Send a `beginTransmission` to address **0x68**, write **0x00** (the register pointer to the seconds register), and `endTransmission`.
+   - Request **7 bytes** from the RTC using `Wire.requestFrom(0x68, 7)`.
+   - Read each byte and convert from BCD (Binary-Coded Decimal) to decimal using the helper function `bcdToDec`.
+   - Format and print the time and date to the Serial Monitor.
+
+3. **BCD Conversion**: The DS1307 stores time values in BCD format. For example, the byte `0x45` represents 45 in BCD (4*10 + 5 = 45). The `bcdToDec` function extracts the tens digit (high nibble) and ones digit (low nibble) and combines them.
+
+4. **Masking**: We apply masks to certain registers:
+   - Seconds: `& 0x7F` clears the CH (clock halt) bit.
+   - Hours: `& 0x3F` clears the 12/24-hour mode bit (assuming 24-hour mode).
 
 ## Key Concepts
 
-### I2C Communication
-I2C (Inter-Integrated Circuit) is a two-wire protocol using SDA (data) and SCL (clock). The Pico acts as the master, and the DS1307 is the slave at address **0x68**. The `Wire` library handles the low-level protocol.
+- **I2C Protocol**: A two-wire serial bus (SDA, SCL) for communication between microcontrollers and peripherals. Each device has a unique address.
+- **Wire Library**: Arduino's built-in I2C library. Use `Wire.begin()` to join the bus, `Wire.beginTransmission(addr)` to start talking to a device, `Wire.write()` to send data, `Wire.endTransmission()` to finish, and `Wire.requestFrom(addr, count)` to read bytes.
+- **BCD Format**: Many RTCs use BCD to simplify display. You must convert to decimal for human-readable output.
+- **Register Mapping**: The DS1307 has a specific register map: seconds (0x00), minutes (0x01), hours (0x02), day-of-week (0x03), date (0x04), month (0x05), year (0x06).
 
-### Binary-Coded Decimal (BCD)
-The DS1307 stores time in BCD format, where each decimal digit is represented by 4 bits. For example, the number 42 is stored as `0100 0010`. The `bcdToDec` function converts this to decimal: `((val >> 4) * 10) + (val & 0x0F)`.
+## Common Pitfalls & Debugging Tips
 
-### Register Addressing
-To read from the DS1307, we first write the starting register address (0x00) to set the pointer, then read consecutive bytes. The registers are:
-- 0x00: Seconds (bit 7 = CH, 0 = oscillator running)
-- 0x01: Minutes
-- 0x02: Hours (bit 6 = 12/24 hour mode)
-- 0x03: Day of week (1-7)
-- 0x04: Date
-- 0x05: Month
-- 0x06: Year (0-99)
-
-## Common Pitfalls and Debugging Tips
-
-- **RTC not responding**: Ensure the I2C address is correct (0x68). Check wiring – SDA to GP12, SCL to GP10. In Velxio, the virtual RTC is always present, but if you see the error, try restarting the simulation.
-- **Garbage values**: If you forget to mask the CH bit in seconds or the mode bits in hours, you'll get weird numbers. Always apply `& 0x7F` for seconds and `& 0x3F` for hours.
-- **Serial Monitor not showing output**: Make sure the baud rate is set to **115200** in the Serial Monitor. In Velxio, click the Serial Monitor icon and set the baud rate.
-- **LEDs not blinking**: The LEDs are optional indicators. If they don't blink, the I2C communication might not be happening. Check that the code is running (look for the green play button).
-
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+- **Wrong I2C Address**: Double-check the device address. The DS1307 is typically **0x68** (7-bit). If you get "RTC not responding!", verify the address.
+- **Missing Pull-up Resistors**: In real hardware, I2C lines need pull-up resistors. In Velxio, they are simulated internally, so you don't need to add them.
+- **Baud Rate Mismatch**: Ensure the Serial Monitor baud rate matches **115200**.
+- **Register Pointer Not Set**: Always set the register pointer before reading. The code writes **0x00** to point to the seconds register.
+- **Masking Errors**: Forgetting to mask the CH bit (seconds) or the 12/24-hour bit (hours) can give incorrect values.
 
 ## Suggested Extensions
 
-Once you have the basic read working, try these enhancements:
+- **Set the Time**: Add code to write the current time to the RTC. Use `Wire.write()` to set each register.
+- **Alarm Function**: Implement an alarm that triggers an LED when a certain time is reached.
+- **Display on LCD**: Use an I2C LCD to show the time instead of the Serial Monitor.
+- **Multiple RTCs**: Try reading from two different I2C devices on the same bus.
 
-1. **Set the time**: Write code to set the DS1307 time from the Serial Monitor input. You'll need to stop the oscillator (set CH bit), write the time registers, then restart.
-2. **Add an LCD display**: Use an I2C LCD (like the 16x2) to show the time without the Serial Monitor.
-3. **Alarm clock**: Implement an alarm that triggers an LED or buzzer at a set time.
-4. **Data logging**: Log the time and sensor readings to an SD card or send them over WiFi.
+## Try It Yourself!
 
-![Velxio Library Manager modal listing installed Arduino libraries](/blog/blog-shots/static/library-manager.webp)
+Ready to experiment? Open the live example in Velxio and run the simulation. You'll see the time printed in the Serial Monitor every second. Modify the code to change the update interval or add new features.
 
-## Conclusion
-
-You've just built a fully functional I2C RTC reader in simulation! You learned how to communicate with the DS1307 over I2C, convert BCD to decimal, and format time data. The best part? You can experiment freely without any hardware cost. Now go ahead and modify the code – try setting the time or adding more features.
-
-Ready to try it yourself? Open the live example in Velxio and start tinkering: [https://velxio.dev/examples/pico-i2c-rtc-read](https://velxio.dev/examples/pico-i2c-rtc-read)
+[**Launch the Pico I2C RTC Read Example**](https://velxio.dev/examples/pico-i2c-rtc-read)
 
 Happy simulating!

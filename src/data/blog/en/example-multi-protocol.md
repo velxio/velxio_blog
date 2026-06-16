@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-05-18T05:01:19Z
-title: "Master Serial, I2C, and SPI with Velxio's Multi-Protocol Demo"
+title: "Master Serial, I2C, and SPI on Arduino with Velxio"
 translationKey: example-multi-protocol
 featured: false
 draft: false
@@ -10,42 +10,35 @@ tags:
   - serial
   - i2c
   - spi
-  - multi-protocol
   - communication
-  - advanced
-description: "A walkthrough of a multi-protocol Arduino sketch that uses Serial, I2C, and SPI simultaneously, with code explanations and debugging tips."
-ogImage: "/blog/blog-shots/examples/multi-protocol/code.webp"
+  - tutorial
+  - velxio
+description: "A tutorial on using Serial, I2C, and SPI together on Arduino Uno in the Velxio simulator. Covers I2C bus scan, EEPROM read/write, and SPI transfer with code walkthrough."
+ogImage: "/blog/blog-shots/examples/multi-protocol/circuit.webp"
 ---
 ## Introduction
 
-Welcome to the **Multi-Protocol Demo** on Velxio! In this advanced tutorial, we'll explore how to combine three of the most common communication protocols in embedded systems: **Serial (USART)**, **I2C (TWI)**, and **SPI**. You'll see them all working together in a single Arduino sketch, reading a real-time clock (RTC) via I2C, performing SPI transfers, and logging everything to the Serial Monitor.
+Communication protocols are the backbone of embedded systems. Whether you're reading a sensor, talking to an SD card, or printing debug messages, you're using one of the three major protocols: **Serial (UART)**, **I2C (TWI)**, or **SPI**. In this tutorial, we'll run all three simultaneously on an Arduino Uno using the Velxio in-browser simulator. You'll see how to scan the I2C bus, read/write an EEPROM, perform SPI transfers, and log everything over Serial.
 
-This demo is perfect for students and hobbyists who have already mastered basic Arduino projects and want to level up their skills. By the end, you'll understand how to integrate multiple protocols in one project—a must for complex builds like data loggers, sensor arrays, or IoT devices.
-
-![Source code for multi-protocol in the Velxio Monaco editor](/blog/blog-shots/examples/multi-protocol/code.webp)
+![Circuit diagram of multi-protocol on the Velxio simulator canvas](/blog/blog-shots/examples/multi-protocol/circuit.webp)
 
 ## Circuit Walkthrough
 
-This demo is purely software-based—no external components are required! The Arduino Uno itself provides all the necessary hardware:
+This example uses only the Arduino Uno board itself—no external components are required. The Arduino's built-in peripherals provide everything we need:
 
-- **Serial (USART)**: Uses the built-in USB-to-serial converter (pins 0 and 1) for communication with the Serial Monitor.
-- **I2C (TWI)**: Uses pins A4 (SDA) and A5 (SCL) to communicate with simulated I2C devices (RTC and EEPROM).
-- **SPI**: Uses pins 10 (SS), 11 (MOSI), 12 (MISO), and 13 (SCK) for SPI transfers.
+- **Serial (UART)**: Uses pins 0 (RX) and 1 (TX) for communication with the Serial Monitor.
+- **I2C (TWI)**: Uses pins A4 (SDA) and A5 (SCL). The internal pull‑up resistors are enabled by the Wire library.
+- **SPI**: Uses pins 10 (SS), 11 (MOSI), 12 (MISO), and 13 (SCK). Pin 10 is configured as the slave select output.
 
-In a real-world scenario, you would connect:
-- A DS1307 RTC module to the I2C bus (VCC, GND, SDA, SCL).
-- An AT24C32 EEPROM (or similar) also on I2C.
-- A SPI device (e.g., an SD card module or another microcontroller) to the SPI pins.
+No wiring is needed because all connections are internal to the Arduino. The Velxio canvas shows the Uno with its pin labels, and you can inspect the virtual components by opening the component picker.
 
-But for this simulation, Velxio's virtual environment handles everything internally. You can focus on the code without worrying about wiring.
-
-![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
 
 ## Code Walkthrough
 
-Let's break down the sketch step by step. The full code is available in the Velxio editor.
+Let's break down the sketch step by step.
 
-### Includes and Definitions
+### Libraries and Definitions
 
 ```cpp
 #include <Wire.h>
@@ -56,7 +49,7 @@ Let's break down the sketch step by step. The full code is available in the Velx
 #define SS_PIN 10
 ```
 
-We include the `Wire` library for I2C and the `SPI` library for SPI. The `DS1307_ADDR` is the I2C address of the RTC, and `EEPROM_ADDR` is the address of the EEPROM. `SS_PIN` is the Slave Select pin for SPI.
+We include the `Wire` library for I2C and the `SPI` library for SPI. Two I2C addresses are defined: `0x68` for a DS1307 RTC (though not physically present, we'll scan for it) and `0x50` for a 24Cxx EEPROM. The SPI slave select pin is set to digital pin 10.
 
 ### Helper Functions
 
@@ -64,11 +57,7 @@ We include the `Wire` library for I2C and the `SPI` library for SPI. The `DS1307
 byte bcdToDec(byte val) {
   return ((val >> 4) * 10) + (val & 0x0F);
 }
-```
 
-This converts Binary-Coded Decimal (BCD) to decimal. The DS1307 stores time values in BCD format.
-
-```cpp
 void readRTC(byte &hr, byte &min, byte &sec) {
   Wire.beginTransmission(DS1307_ADDR);
   Wire.write(0x00);
@@ -80,7 +69,7 @@ void readRTC(byte &hr, byte &min, byte &sec) {
 }
 ```
 
-This reads the time from the DS1307. It sets the register pointer to 0x00 (seconds register), then requests 3 bytes. The `& 0x7F` and `& 0x3F` mask out unused bits.
+The `bcdToDec` function converts Binary‑Coded Decimal to decimal. `readRTC` reads the seconds, minutes, and hours from a DS1307 RTC. The `& 0x7F` and `& 0x3F` masks clear unused bits.
 
 ```cpp
 void writeEEPROM(byte reg, byte value) {
@@ -100,7 +89,7 @@ byte readEEPROM(byte reg) {
 }
 ```
 
-These functions write and read a single byte from the EEPROM. The `delay(5)` is necessary because EEPROMs have a write cycle time.
+These functions write and read a single byte from an I2C EEPROM at address `0x50`. The `delay(5)` ensures the EEPROM has time to complete the write cycle.
 
 ```cpp
 byte spiTransfer(byte data) {
@@ -111,7 +100,7 @@ byte spiTransfer(byte data) {
 }
 ```
 
-This performs a full-duplex SPI transfer. We pull SS low, send a byte, receive the response, then pull SS high.
+This function performs a full‑duplex SPI transfer: it pulls SS low, sends a byte, receives the response, and pulls SS high.
 
 ### Setup
 
@@ -180,9 +169,9 @@ void setup() {
 ```
 
 In `setup()`, we initialize all three protocols. Then we:
-1. Scan the I2C bus for devices.
-2. Write and read back values from the EEPROM to verify it works.
-3. Perform a loopback SPI test (since no external device is connected, the MISO line may return the same byte or 0xFF depending on the simulator).
+1. **Scan the I2C bus** for devices from address 1 to 126.
+2. **Test EEPROM** by writing values 42 and 99 to addresses 0 and 1, then reading them back and verifying.
+3. **Test SPI** by sending three bytes (`0xAA`, `0x55`, `0x42`) and printing the received bytes.
 
 ### Loop
 
@@ -210,37 +199,39 @@ void loop() {
 }
 ```
 
-Every 2 seconds, we read the RTC and print the time along with the system uptime. This demonstrates continuous use of all three protocols: I2C (reading RTC), Serial (printing), and SPI (though not used in loop, it's ready for use).
-
-![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+Every two seconds, the loop reads the RTC time and prints it along with the system uptime. This demonstrates continuous Serial output while I2C and SPI are idle.
 
 ## Key Concepts
 
-- **Protocol Multiplexing**: You can use multiple communication protocols on the same microcontroller without interference, as long as you manage the bus access correctly.
-- **I2C Addressing**: Each I2C device has a unique address. The scan loop shows how to discover them.
-- **SPI Chip Select**: Each SPI device needs its own SS pin. We use pin 10 here.
-- **Serial Debugging**: Use Serial.print() to monitor what's happening inside your code.
+- **Serial (UART)**: Asynchronous, point‑to‑point. Used for debug output and communication with PCs or modules like GPS.
+- **I2C**: Synchronous, multi‑master, uses two wires (SDA, SCL). Each device has a unique address. Great for sensors and EEPROMs.
+- **SPI**: Synchronous, full‑duplex, uses four wires (MOSI, MISO, SCK, SS). Faster than I2C but requires more pins.
+- **Bus Scanning**: Iterating through I2C addresses to discover connected devices.
+- **EEPROM Read/Write**: Non‑volatile memory that retains data after power loss.
+- **SPI Transfer**: Simultaneous send and receive of data.
 
-## Common Pitfalls and Debugging Tips
+## Common Pitfalls & Debugging Tips
 
-- **I2C Address Conflicts**: Ensure no two devices share the same address. The scan helps detect this.
-- **Missing Pull-up Resistors**: I2C requires pull-up resistors on SDA and SCL. In simulation, they are built-in, but on real hardware, don't forget them.
-- **SPI Mode Mismatch**: Make sure the SPI mode (polarity and phase) matches your device. The default is mode 0.
-- **Baud Rate Mismatch**: Serial communication requires matching baud rates. We use 9600.
-
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+- **I2C Pull‑up Resistors**: The Wire library enables internal pull‑ups, but for longer buses external resistors (4.7kΩ) are recommended.
+- **SPI SS Pin**: Always set SS as output and keep it high when not in use to avoid accidentally entering slave mode.
+- **EEPROM Write Timing**: After a write, wait at least 5 ms before the next operation.
+- **Serial Monitor Baud Rate**: Ensure the Serial Monitor is set to 9600 baud.
+- **No External Devices**: In this simulation, the I2C scan will find no devices (except possibly the Arduino's internal TWI). The EEPROM test uses a virtual EEPROM built into the simulator.
 
 ## Suggested Extensions
 
-- **Add a Real Sensor**: Connect a real I2C sensor (e.g., BMP280) and log its data alongside the RTC.
-- **SPI SD Card**: Add an SD card module to log data to a file.
-- **Wireless Communication**: Use an ESP32 or add a Bluetooth module via Serial.
-- **Visualize Data**: Send data to a Python script via Serial and plot it in real time.
+1. **Add Real Sensors**: Connect a DS1307 RTC and a 24Cxx EEPROM to the I2C bus, and an SD card module via SPI.
+2. **Log Data to EEPROM**: Store sensor readings and retrieve them after reset.
+3. **Use Interrupts**: Trigger an SPI transfer on a button press.
+4. **Implement a Command Interface**: Parse Serial commands to control I2C and SPI operations.
 
-![Velxio Library Manager modal listing installed Arduino libraries](/blog/blog-shots/static/library-manager.webp)
+## Try It Yourself
 
-## Conclusion
+Ready to see all three protocols in action? Open the live example in Velxio, compile, and run. Watch the Serial Monitor output as the Arduino scans the I2C bus, tests the EEPROM, performs SPI transfers, and then continuously prints the RTC time.
 
-You've just seen how to combine Serial, I2C, and SPI in one Arduino sketch. This multi-protocol approach is essential for advanced projects. Now it's your turn: open the example in Velxio, experiment with the code, and try adding your own devices.
+[Launch the Multi-Protocol Demo on Velxio](https://velxio.dev/examples/multi-protocol)
 
-**Ready to dive in?** [Launch the Multi-Protocol Demo on Velxio](https://velxio.dev/examples/multi-protocol) and start coding!
+![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+
+Happy hacking!

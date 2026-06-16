@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-06-12T05:02:44Z
-title: "Pico I2C EEPROM Read/Write: Simulate Non-Volatile Memory in Velxio"
+title: "Pico I2C EEPROM Read/Write: Simulate Non-Volatile Memory in Your Browser"
 translationKey: example-pico-i2c-eeprom-rw
 featured: false
 draft: false
@@ -11,51 +11,54 @@ tags:
   - eeprom
   - arduino
   - simulation
-  - tutorial
-description: "A step-by-step tutorial on using the Raspberry Pi Pico to communicate with a virtual I2C EEPROM in Velxio. Includes circuit wiring, code walkthrough, and debugging tips."
-ogImage: "/blog/blog-shots/examples/pico-i2c-eeprom-rw/code.webp"
+  - embedded
+description: "A step-by-step guide to simulating I2C EEPROM read/write with the Raspberry Pi Pico in Velxio, including circuit wiring, code walkthrough, and debugging tips."
+ogImage: "/blog/blog-shots/examples/pico-i2c-eeprom-rw/circuit.webp"
 ---
 ## Introduction
 
-Have you ever wanted to store data that survives a power cycle in your microcontroller projects? That's where EEPROM (Electrically Erasable Programmable Read-Only Memory) comes in. In this tutorial, we'll use the **Raspberry Pi Pico** to write data to a virtual I2C EEPROM and read it back—all inside the Velxio browser-based simulator. No hardware required!
+Have you ever wanted to store data that survives a power cycle? In embedded systems, EEPROM (Electrically Erasable Programmable Read-Only Memory) is the go‑to for non‑volatile storage. Today, we’ll simulate an I2C EEPROM read/write operation using the Raspberry Pi Pico—all inside your browser with Velxio. No hardware required!
 
-We'll also add two LEDs to give visual feedback: a red LED blinks during a write operation, and a green LED blinks during a read. By the end, you'll understand the basics of I2C communication, EEPROM addressing, and how to simulate non-volatile memory in Velxio.
-
-![Source code for pico-i2c-eeprom-rw in the Velxio Monaco editor](/blog/blog-shots/examples/pico-i2c-eeprom-rw/code.webp)
+We’ll write a few bytes to the EEPROM, read them back, and verify they match. Along the way, you’ll learn about the I2C protocol, the Wire library, and how to debug serial output. Let’s dive in!
 
 ## Circuit Walkthrough
 
-Let's look at the components and wiring. The circuit is simple:
+Open the example in Velxio and you’ll see the circuit on the canvas. The main components are:
 
-- **Raspberry Pi Pico** (the brain)
-- **Red LED** (write indicator) connected to pin D12
-- **Green LED** (read indicator) connected to pin D10
-- Two ground wires connecting the LED cathodes to GND
+- **Raspberry Pi Pico** (the microcontroller)
+- **Red LED** (labeled `led-write`) – lights up during a write operation
+- **Green LED** (labeled `led-read`) – lights up during a read operation
+
+![Circuit diagram of pico-i2c-eeprom-rw on the Velxio simulator canvas](/blog/blog-shots/examples/pico-i2c-eeprom-rw/circuit.webp)
 
 ### Wiring Details
 
-| Component | Pin | Connects to | Wire Color |
-|-----------|-----|-------------|------------|
-| Red LED (anode) | A | Pico D12 | Red (#ff4444) |
-| Red LED (cathode) | C | Pico GND.1 | Black |
-| Green LED (anode) | A | Pico D10 | Green (#00cc00) |
-| Green LED (cathode) | C | Pico GND.1 | Black |
+| From (Pico pin) | To (Component) | Wire Color |
+|-----------------|----------------|------------|
+| D12 (GPIO12)    | Red LED anode  | Red (#ff4444) |
+| D10 (GPIO10)    | Green LED anode| Green (#00cc00) |
+| Red LED cathode | GND.1          | Black (#000000) |
+| Green LED cathode| GND.1         | Black (#000000) |
 
-> **Note:** The virtual EEPROM is built into the Velxio simulation environment. You don't need to add a separate component—it's automatically available at I2C address `0x50` when you use the `Wire` library.
-
-![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+> **Note:** In this simulation, the I2C EEPROM is virtual—it’s built into the Velxio environment. The LEDs are used as visual indicators: the red LED blinks during a write, the green LED during a read. In a real circuit, you’d connect the EEPROM’s SDA and SCL lines to the Pico’s I2C pins (GPIO4 and GPIO5 by default, but here we use D12 and D10 for the LEDs).
 
 ## Code Walkthrough
 
-We'll write an Arduino sketch that communicates with the EEPROM over I2C. The code is divided into three parts: helper functions, setup, and loop.
+Let’s break down the Arduino sketch. The code uses the `Wire` library to communicate over I2C.
 
-### Helper Functions
+### Includes and Definitions
 
 ```cpp
 #include <Wire.h>
 
 #define EEPROM_ADDR 0x50
+```
 
+We include the Wire library and define the EEPROM’s I2C address as `0x50`. This is a common address for 24LC series EEPROMs.
+
+### Helper Functions
+
+```cpp
 void eepromWrite(byte memAddr, byte data) {
   Wire.beginTransmission(EEPROM_ADDR);
   Wire.write(memAddr);
@@ -73,10 +76,10 @@ byte eepromRead(byte memAddr) {
 }
 ```
 
-- `eepromWrite()`: Sends the memory address followed by the data byte. The `delay(5)` simulates the EEPROM's internal write time.
-- `eepromRead()`: Sends the memory address, then requests one byte from the EEPROM. Returns `0xFF` if no data is available.
+- **`eepromWrite`**: Sends the memory address followed by the data byte. The `delay(5)` simulates the EEPROM’s internal write cycle (typically 5 ms).
+- **`eepromRead`**: First sends the memory address (a “dummy write”), then requests one byte from the EEPROM. Returns the byte or `0xFF` if nothing available.
 
-### Setup Function
+### Setup
 
 ```cpp
 void setup() {
@@ -124,12 +127,12 @@ void setup() {
 }
 ```
 
-- Initializes serial communication at 115200 baud.
-- Starts the I2C bus with `Wire.begin()`.
-- Writes 8 bytes of test data (a classic "DEADBEEF" pattern) to addresses 0 through 7.
-- Reads back each address and compares with the expected value, printing pass/fail.
+- Initializes serial at 115200 baud and the I2C bus with `Wire.begin()`.
+- Writes 8 bytes (`0xDE, 0xAD, 0xBE, 0xEF, 0xCA, 0xFE, 0xBA, 0xBE`) to addresses 0–7.
+- Reads back each address and compares with the original data. Prints “OK” or “FAIL”.
+- Finally prints the number of passed tests.
 
-### Loop Function
+### Loop
 
 ```cpp
 void loop() {
@@ -137,47 +140,46 @@ void loop() {
 }
 ```
 
-Nothing to do in the loop—the test runs once on startup.
-
-![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+Nothing to do repeatedly—the test runs once in `setup()`. The loop just delays to keep the serial output visible.
 
 ## Key Concepts
 
-### I2C Communication
-I2C (Inter-Integrated Circuit) is a two-wire protocol using SDA (data) and SCL (clock). The Pico acts as the **master**, and the EEPROM is the **slave** at address `0x50`. The `Wire` library handles the low-level protocol.
+- **I2C Protocol**: A two‑wire serial bus (SDA, SCL) for communication between microcontrollers and peripherals. Each device has a unique address.
+- **Wire Library**: Arduino’s built‑in library for I2C. `beginTransmission()`, `write()`, `endTransmission()`, `requestFrom()`, and `read()` are the core functions.
+- **EEPROM Addressing**: EEPROMs are organized in memory banks. We write a memory address byte before the data.
+- **Write Cycle Delay**: EEPROMs need a few milliseconds to store data. The `delay(5)` ensures the write completes before the next operation.
 
-### EEPROM Addressing
-EEPROMs have internal memory addresses. In our example, we use addresses 0 to 7. The `eepromWrite` function first sends the memory address, then the data. The `eepromRead` function sends the address, then reads one byte.
+## Common Pitfalls & Debugging Tips
 
-### Write Cycle Time
-Real EEPROMs need a few milliseconds to write data internally. We simulate this with `delay(5)`. Without it, a subsequent read might return old data.
-
-### Visual Feedback with LEDs
-- **Red LED** on pin D12: We can modify the code to turn it on during writes.
-- **Green LED** on pin D10: We can turn it on during reads.
-
-In the current code, the LEDs are not explicitly controlled, but you can easily add `digitalWrite()` calls to make them blink.
-
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
-
-## Common Pitfalls and Debugging Tips
-
-1. **Wrong I2C Address**: The default EEPROM address is `0x50`. If you use a different address, communication will fail. Always check the datasheet.
-2. **Missing Pull-up Resistors**: In real hardware, I2C lines need pull-up resistors. Velxio simulates them internally, so you don't need to add them.
-3. **Baud Rate Mismatch**: Ensure the Serial Monitor baud rate matches `115200`. Otherwise, you'll see garbage.
-4. **Write Cycle Delay**: Forgetting the `delay(5)` after a write can cause read errors. Always include it.
-5. **LED Wiring**: LEDs are polarized. The anode (long leg) connects to the Pico pin, and the cathode (short leg) to GND. In Velxio, the LED component has pins labeled A (anode) and C (cathode).
-
-![Velxio Library Manager modal listing installed Arduino libraries](/blog/blog-shots/static/library-manager.webp)
+1. **Wrong I2C Address**: Double‑check the EEPROM address. Common addresses are `0x50` to `0x57` (depending on A0/A1/A2 pins).
+2. **Missing Pull‑up Resistors**: In real hardware, SDA and SCL need pull‑up resistors (4.7kΩ). Velxio’s virtual EEPROM handles this internally.
+3. **Serial Monitor Baud Rate**: Ensure the serial monitor is set to **115200 baud**. Mismatch causes gibberish.
+4. **Write Cycle Timing**: If you skip the `delay(5)`, the EEPROM may not store the data correctly. Increase the delay if needed.
+5. **LEDs Not Blinking**: Check the wiring. The red LED is connected to D12, green to D10. Both cathodes go to GND.
 
 ## Suggested Extensions
 
-- **Add LED Blinking**: Modify the code to turn on the red LED during writes and the green LED during reads. Use `pinMode()` and `digitalWrite()`.
-- **Write More Data**: Extend the test to write 256 bytes and verify them.
-- **Use a Different EEPROM Address**: Change `EEPROM_ADDR` to `0x51` and see if the simulation still works (it won't, unless you add a second EEPROM).
-- **Implement a Menu**: Use the Serial Monitor to let the user choose to write or read specific addresses.
-- **Simulate Power Loss**: In Velxio, you can stop and restart the simulation to see if the EEPROM retains data (it does!).
+- **Store and retrieve sensor data**: Read a temperature sensor and save the last value to EEPROM.
+- **Add a button**: Use a push button to trigger a read or write.
+- **Expand to 256 bytes**: Modify the code to write a larger block of data.
+- **Use the EEPROM for configuration**: Store calibration values or user settings.
 
-## Call to Action
+## Try It Yourself!
 
-Ready to try it yourself? Open the live example in Velxio and run the simulation: [Pico I2C EEPROM R/W](https://velxio.dev/examples/pico-i2c-eeprom-rw). Experiment with the code, change the test data, or add your own features. Happy simulating!
+Ready to experiment? Open the live example in Velxio:
+
+[**Launch Pico I2C EEPROM R/W**](https://velxio.dev/examples/pico-i2c-eeprom-rw)
+
+Click the **Run** button in the editor toolbar to compile and simulate. Watch the serial output in the console—you should see all 8 bytes read back successfully.
+
+![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+
+Use the canvas toolbar to zoom, pan, and inspect the circuit.
+
+![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+
+Need to add more components? Open the component picker to browse parts.
+
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+
+Happy simulating!

@@ -9,43 +9,46 @@ tags:
   - arduino
   - i2c
   - eeprom
-  - wire-library
   - communication
+  - simulation
   - tutorial
-description: "A hands-on tutorial for writing and reading data from a virtual I2C EEPROM (0x50) using Arduino's Wire library in the Velxio simulator."
-ogImage: "/blog/blog-shots/examples/i2c-eeprom-rw/code.webp"
+description: "Step-by-step guide to I2C EEPROM read/write with Arduino Uno in Velxio simulator. Covers circuit, code, key concepts, and debugging tips."
+ogImage: "/blog/blog-shots/examples/i2c-eeprom-rw/circuit.webp"
 ---
 ## Introduction
 
-Have you ever needed to store configuration data or small amounts of non-volatile information in your Arduino projects? I2C EEPROMs are a perfect solution—they're cheap, easy to use, and require only two wires for communication. In this tutorial, we'll simulate an I2C EEPROM read/write test using Velxio, an in-browser circuit simulator with SPICE-accurate analog support. You'll learn how to write data to a virtual EEPROM at address 0x50 and read it back, verifying the results over the serial monitor.
+Have you ever needed to store configuration data or small amounts of non-volatile information in your Arduino projects? I2C EEPROMs are a perfect solution—they're cheap, easy to use, and require only two wires for communication. In this tutorial, we'll use the Velxio in-browser simulator to build a complete I2C EEPROM read/write test. You'll learn how to write data to a virtual EEPROM at address 0x50 and read it back, verifying that everything works.
 
-![Source code for i2c-eeprom-rw in the Velxio Monaco editor](/blog/blog-shots/examples/i2c-eeprom-rw/code.webp)
+Velxio provides a SPICE-accurate analog simulation environment, so you can test your code without any physical hardware. Let's dive in!
 
 ## Circuit Walkthrough
 
-This project is remarkably simple because the I2C EEPROM is virtual—it's built into the simulation environment. The only physical component is an Arduino Uno board. No external wiring is needed because the I2C bus (SDA on A4, SCL on A5) is internally connected to the virtual EEPROM. However, if you were building this on real hardware, you would connect:
+![Circuit diagram of i2c-eeprom-rw on the Velxio simulator canvas](/blog/blog-shots/examples/i2c-eeprom-rw/circuit.webp)
 
-- **Arduino Uno** – the microcontroller that runs the sketch.
-- **I2C EEPROM (e.g., 24LC256)** – connected to the I2C bus with pull-up resistors on SDA and SCL.
-- **Pull-up resistors** – typically 4.7kΩ each, connecting SDA and SCL to 5V.
+The circuit is remarkably simple because the I2C EEPROM is integrated into the virtual environment. The only component we need is an Arduino Uno. The EEPROM is simulated internally and connected to the Arduino's I2C pins (A4 for SDA and A5 for SCL). No external wiring is required—the simulator handles the I2C bus automatically.
 
-In Velxio, the virtual EEPROM is automatically available at address 0x50, so you can focus on the code.
+To set up the circuit:
+1. Open the Velxio editor and add an Arduino Uno from the component picker.
+2. The I2C EEPROM is already part of the simulation; you don't need to add it manually.
+3. The code will communicate with the EEPROM at address 0x50.
 
-![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+
+You can find the Arduino Uno under the "Microcontrollers" category in the component picker. Once placed, the canvas will show the board ready for programming.
 
 ## Code Walkthrough
 
-Let's dive into the code. The sketch uses the `Wire` library to communicate over I2C. We define the EEPROM address as `0x50`.
+Let's examine the Arduino sketch that performs the read/write operations. The code is written in C++ using the standard Wire library for I2C communication.
 
 ```cpp
+// I2C EEPROM Read/Write Test
+// Virtual EEPROM at address 0x50
+// Writes values to registers, then reads them back.
+
+#include <Wire.h>
+
 #define EEPROM_ADDR 0x50
-```
 
-### Writing to the EEPROM
-
-The `writeEEPROM` function sends a register address and a data byte to the EEPROM.
-
-```cpp
 void writeEEPROM(byte reg, byte value) {
   Wire.beginTransmission(EEPROM_ADDR);
   Wire.write(reg);    // register address
@@ -53,19 +56,7 @@ void writeEEPROM(byte reg, byte value) {
   Wire.endTransmission();
   delay(5); // EEPROM write cycle time
 }
-```
 
-- `Wire.beginTransmission(EEPROM_ADDR)` starts communication with the EEPROM.
-- `Wire.write(reg)` sends the register (memory address) we want to write to.
-- `Wire.write(value)` sends the data byte.
-- `Wire.endTransmission()` ends the transmission.
-- `delay(5)` simulates the EEPROM's write cycle time (typically 5 ms).
-
-### Reading from the EEPROM
-
-The `readEEPROM` function first sends the register address, then requests one byte from the EEPROM.
-
-```cpp
 byte readEEPROM(byte reg) {
   Wire.beginTransmission(EEPROM_ADDR);
   Wire.write(reg);
@@ -77,17 +68,7 @@ byte readEEPROM(byte reg) {
   }
   return 0xFF;
 }
-```
 
-- After sending the register address, we call `Wire.requestFrom(EEPROM_ADDR, 1)` to request one byte.
-- `Wire.available()` checks if data is ready, then `Wire.read()` reads it.
-- If something goes wrong, we return `0xFF` as an error indicator.
-
-### Setup and Test
-
-In `setup()`, we initialize the Wire library and serial communication. Then we write a test pattern: values 10, 20, 30, ... up to 80 to registers 0 through 7. After writing, we read back each register and compare it to the expected value, printing OK or FAIL.
-
-```cpp
 void setup() {
   Wire.begin();
   Serial.begin(9600);
@@ -138,40 +119,47 @@ void setup() {
     Serial.println(" test(s) FAILED.");
   }
 }
+
+void loop() {
+  // Nothing to do
+  delay(1000);
+}
 ```
 
-The `loop()` is empty except for a delay, as the test runs only once.
+### How the Code Works
 
-![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+- **`writeEEPROM(reg, value)`**: This function sends the register address and data byte to the EEPROM. It uses `Wire.beginTransmission()`, `Wire.write()`, and `Wire.endTransmission()`. A 5 ms delay simulates the EEPROM's write cycle time.
+- **`readEEPROM(reg)`**: First, it sends the register address to the EEPROM (a "dummy write"), then requests one byte using `Wire.requestFrom()`. If data is available, it reads and returns it; otherwise, it returns 0xFF.
+- **`setup()`**: Initializes the Wire library and serial communication. It writes a test pattern (10, 20, 30, ...) to registers 0 through 7, then reads them back and compares with expected values. Any mismatch increments an error counter.
+- **`loop()`**: Empty, with a small delay to keep the board alive.
 
-## Key Concepts
+## Key Concepts for Students
 
-- **I2C Protocol**: A two-wire serial bus (SDA and SCL) that allows multiple devices to communicate. Each device has a unique address.
-- **EEPROM**: Electrically Erasable Programmable Read-Only Memory. It retains data when power is off, making it ideal for storing settings.
-- **Wire Library**: Arduino's built-in library for I2C communication. Functions like `beginTransmission()`, `write()`, `requestFrom()`, and `read()` are essential.
-- **Write Cycle Time**: EEPROMs need a short delay after writing to complete the operation. Ignoring this can cause data corruption.
+1. **I2C Protocol**: I2C uses two wires (SDA and SCL) and a 7-bit address to communicate with multiple devices. The EEPROM address 0x50 is common for many AT24C-series chips.
+2. **EEPROM Write Cycle**: EEPROMs require a few milliseconds to write data internally. The `delay(5)` in `writeEEPROM()` ensures the write completes before the next operation.
+3. **Dummy Write for Read**: To read from a specific register, you first send the register address (a write operation), then issue a repeated start or stop/start to read the data. The code uses a stop/start approach.
+4. **Error Checking**: The sketch verifies each read against the expected value, which is a good practice for testing communication.
 
 ## Common Pitfalls and Debugging Tips
 
-- **Wrong Address**: Ensure the EEPROM address matches your hardware. The virtual EEPROM uses `0x50`. If you use a different address, communication will fail.
-- **Missing Pull-up Resistors**: On real hardware, I2C lines need pull-up resistors. Without them, the bus may not work. In Velxio, this is handled automatically.
-- **Incorrect Register Size**: Some EEPROMs use 16-bit register addresses. Our example uses 8-bit addresses, which is fine for small EEPROMs. For larger ones, you may need to send two address bytes.
-- **Serial Monitor Baud Rate**: Make sure the serial monitor is set to 9600 baud, or change `Serial.begin()` to match.
-- **Delay After Write**: Always include a delay (e.g., 5 ms) after writing to allow the EEPROM to complete the write cycle.
+- **Wrong Address**: Ensure the EEPROM address matches your device. The virtual EEPROM uses 0x50. If you get 0xFF back, the address might be wrong.
+- **Missing Pull-up Resistors**: In real hardware, I2C lines need pull-up resistors. In Velxio, they are simulated internally, so you don't need to add them.
+- **Serial Monitor**: Use the Serial Monitor in Velxio to see the output. Click the Serial Monitor icon in the toolbar.
+- **Timing**: If reads fail intermittently, increase the delay after writes. The virtual EEPROM is fast, but real devices may need more time.
 
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+
+Use the toolbar to compile and run your code. The Serial Monitor will display the test results.
 
 ## Suggested Extensions
 
-- **Write and Read Larger Data**: Modify the code to write and read a string or an array of bytes.
-- **Use a Real EEPROM Model**: Add an external EEPROM component (like 24LC256) from the component picker and wire it up.
-- **Add Error Correction**: Implement a checksum to verify data integrity.
-- **Create a Menu System**: Use the EEPROM to store user preferences and build a simple menu over serial.
-
-![Velxio Library Manager modal listing installed Arduino libraries](/blog/blog-shots/static/library-manager.webp)
+1. **Write Larger Data**: Modify the code to write and read a string or an array of bytes.
+2. **Page Write**: Many EEPROMs support page writes (writing multiple bytes in one transaction). Try implementing that.
+3. **External EEPROM**: Add a physical EEPROM component (if available in Velxio) and wire it to the Arduino.
+4. **Data Logging**: Use the EEPROM to store sensor readings and retrieve them later.
 
 ## Conclusion
 
-You've just built a complete I2C EEPROM read/write test in Velxio! This project demonstrates the fundamentals of I2C communication and non-volatile storage. The virtual EEPROM makes it easy to experiment without hardware. Now you can apply these concepts to real-world projects like data loggers, configuration storage, or even game save states.
+You've successfully built an I2C EEPROM read/write test in Velxio! This project demonstrates the fundamentals of I2C communication and non-volatile memory. The virtual environment makes it easy to experiment without hardware. Now, try extending the code or integrating it into a larger project.
 
-Ready to try it yourself? Open the live example in Velxio and run the simulation: [I2C EEPROM Read/Write on Velxio](https://velxio.dev/examples/i2c-eeprom-rw). Happy coding!
+Ready to build your own? Open the live example in Velxio and start coding: [I2C EEPROM Read/Write Example](https://velxio.dev/examples/i2c-eeprom-rw). Happy simulating!

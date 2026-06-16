@@ -683,7 +683,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-13T06:01:12.006Z",
+      "completedAt": "2026-06-16T03:26:50.675Z",
       "providerUsed": "deepseek"
     },
     {
@@ -697,7 +697,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-13T06:01:33.868Z",
+      "completedAt": "2026-06-16T03:27:00.003Z",
       "providerUsed": "deepseek"
     },
     {
@@ -711,7 +711,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-13T06:01:56.786Z",
+      "completedAt": "2026-06-16T03:27:03.352Z",
       "providerUsed": "deepseek"
     },
     {
@@ -725,7 +725,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-13T06:02:19.298Z",
+      "completedAt": "2026-06-16T03:27:02.865Z",
       "providerUsed": "deepseek"
     },
     {
@@ -739,7 +739,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-14T06:00:21.399Z",
+      "completedAt": "2026-06-16T03:27:06.512Z",
       "providerUsed": "deepseek"
     },
     {
@@ -753,7 +753,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-14T06:00:44.212Z",
+      "completedAt": "2026-06-16T03:27:18.274Z",
       "providerUsed": "deepseek"
     },
     {
@@ -767,7 +767,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-14T06:01:07.763Z",
+      "completedAt": "2026-06-16T03:27:23.395Z",
       "providerUsed": "deepseek"
     },
     {
@@ -781,7 +781,7 @@
       "lastError": null,
       "createdAt": "2026-05-10T06:00:09.060Z",
       "nextAttemptAt": "2026-05-10T06:00:09.060Z",
-      "completedAt": "2026-06-14T06:01:30.268Z",
+      "completedAt": "2026-06-16T03:27:21.561Z",
       "providerUsed": "deepseek"
     },
     {
@@ -1318,12 +1318,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/es/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:26.369Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1331,12 +1332,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/pt-br/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:26.389Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1344,12 +1346,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/it/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:27.217Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1357,12 +1360,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/fr/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:26.744Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1370,12 +1374,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/zh-cn/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:37.660Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1383,12 +1388,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/de/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:40.695Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1396,12 +1402,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/ja/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:40.822Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -1409,12 +1416,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-i2c-rtc-read.md",
       "targetFile": "src/data/blog/ru/example-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-15T06:00:06.958Z",
       "nextAttemptAt": "2026-05-15T06:00:06.958Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:40.359Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1422,12 +1430,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/es/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.886Z",
       "nextAttemptAt": "2026-05-16T06:00:05.886Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:51.614Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1435,12 +1444,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/pt-br/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:54.348Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1448,12 +1458,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/it/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:55.557Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1461,12 +1472,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/fr/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:20:55.486Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1474,12 +1486,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/zh-cn/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:03.833Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1487,12 +1500,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/de/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:09.951Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1500,12 +1514,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/ja/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:11.809Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-eeprom-rw",
@@ -1513,12 +1528,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/ru/example-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-16T06:00:05.887Z",
       "nextAttemptAt": "2026-05-16T06:00:05.887Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:09.940Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1526,12 +1542,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/es/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.393Z",
       "nextAttemptAt": "2026-05-17T06:00:05.393Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:17.806Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1539,12 +1556,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/pt-br/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:23.679Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1552,12 +1570,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/it/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:24.540Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1565,12 +1584,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/fr/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:26.563Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1578,12 +1598,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/zh-cn/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:30.160Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1591,12 +1612,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/de/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:39.674Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1604,12 +1626,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/ja/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:41.013Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-spi-loopback",
@@ -1617,12 +1640,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-spi-loopback.md",
       "targetFile": "src/data/blog/ru/example-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-17T06:00:05.394Z",
       "nextAttemptAt": "2026-05-17T06:00:05.394Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:42.202Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1630,12 +1654,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/es/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.432Z",
       "nextAttemptAt": "2026-05-18T06:00:06.432Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:48.265Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1643,12 +1668,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/pt-br/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.432Z",
       "nextAttemptAt": "2026-05-18T06:00:06.432Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:21:58.235Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1656,12 +1682,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/it/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:00.649Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1669,12 +1696,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/fr/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:00.892Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1682,12 +1710,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/zh-cn/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:04.914Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1695,12 +1724,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/de/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:18.356Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1708,12 +1738,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/ja/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:21.506Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-multi-protocol",
@@ -1721,12 +1752,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-multi-protocol.md",
       "targetFile": "src/data/blog/ru/example-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-05-18T06:00:06.433Z",
       "nextAttemptAt": "2026-05-18T06:00:06.433Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:19.245Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1734,12 +1766,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/es/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.710Z",
       "nextAttemptAt": "2026-06-08T06:00:06.710Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:17.198Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1747,12 +1780,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/pt-br/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:29.651Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1760,12 +1794,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/it/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:31.644Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1773,12 +1808,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/fr/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:32.743Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1786,12 +1822,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:32.427Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1799,12 +1836,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/de/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:43.373Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1812,12 +1850,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/ja/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:46.139Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-blink",
@@ -1825,12 +1864,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-blink.md",
       "targetFile": "src/data/blog/ru/example-pico-blink.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.711Z",
       "nextAttemptAt": "2026-06-08T06:00:06.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:45.492Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1838,12 +1878,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/es/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:43.804Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1851,12 +1892,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/pt-br/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:54.449Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1864,12 +1906,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/it/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:55.943Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1877,12 +1920,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/fr/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:57.357Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1890,12 +1934,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:22:55.831Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1903,12 +1948,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/de/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:07.180Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1916,12 +1962,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/ja/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:08.617Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-echo",
@@ -1929,12 +1976,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-serial-echo.md",
       "targetFile": "src/data/blog/ru/example-pico-serial-echo.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-08T06:00:06.717Z",
       "nextAttemptAt": "2026-06-08T06:00:06.717Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:07.359Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -1942,12 +1990,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/es/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.472Z",
       "nextAttemptAt": "2026-06-09T06:00:06.472Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:11.453Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -1955,12 +2004,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/pt-br/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.473Z",
       "nextAttemptAt": "2026-06-09T06:00:06.473Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:21.369Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -1968,12 +2018,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/it/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.473Z",
       "nextAttemptAt": "2026-06-09T06:00:06.473Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:22.081Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -1981,12 +2032,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/fr/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.473Z",
       "nextAttemptAt": "2026-06-09T06:00:06.473Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:23.721Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -1994,12 +2046,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.474Z",
       "nextAttemptAt": "2026-06-09T06:00:06.474Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:23.788Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -2007,12 +2060,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/de/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.474Z",
       "nextAttemptAt": "2026-06-09T06:00:06.474Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:36.966Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -2020,12 +2074,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/ja/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.475Z",
       "nextAttemptAt": "2026-06-09T06:00:06.475Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:37.817Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-serial-led-control",
@@ -2033,12 +2088,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-serial-led-control.md",
       "targetFile": "src/data/blog/ru/example-pico-serial-led-control.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-09T06:00:06.475Z",
       "nextAttemptAt": "2026-06-09T06:00:06.475Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:38.857Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2046,12 +2102,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/es/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.409Z",
       "nextAttemptAt": "2026-06-10T06:00:08.409Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:39.125Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2059,12 +2116,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/pt-br/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:51.994Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2072,12 +2130,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/it/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:53.444Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2085,12 +2144,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/fr/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:54.334Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2098,12 +2158,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:23:52.572Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2111,12 +2172,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/de/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:08.507Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2124,12 +2186,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/ja/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:10.008Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-scanner",
@@ -2137,12 +2200,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-i2c-scanner.md",
       "targetFile": "src/data/blog/ru/example-pico-i2c-scanner.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-10T06:00:08.410Z",
       "nextAttemptAt": "2026-06-10T06:00:08.410Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:08.880Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2150,12 +2214,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/es/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.257Z",
       "nextAttemptAt": "2026-06-11T06:00:08.257Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:09.341Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2163,12 +2228,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/pt-br/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.264Z",
       "nextAttemptAt": "2026-06-11T06:00:08.264Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:23.741Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2176,12 +2242,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/it/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.264Z",
       "nextAttemptAt": "2026-06-11T06:00:08.264Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:25.291Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2189,12 +2256,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/fr/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.265Z",
       "nextAttemptAt": "2026-06-11T06:00:08.265Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:25.144Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2202,12 +2270,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.265Z",
       "nextAttemptAt": "2026-06-11T06:00:08.265Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:22.903Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2215,12 +2284,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/de/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.266Z",
       "nextAttemptAt": "2026-06-11T06:00:08.266Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:39.857Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2228,12 +2298,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/ja/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.266Z",
       "nextAttemptAt": "2026-06-11T06:00:08.266Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:40.643Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-rtc-read",
@@ -2241,12 +2312,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-i2c-rtc-read.md",
       "targetFile": "src/data/blog/ru/example-pico-i2c-rtc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-11T06:00:08.266Z",
       "nextAttemptAt": "2026-06-11T06:00:08.266Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:40.765Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2254,12 +2326,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/es/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.667Z",
       "nextAttemptAt": "2026-06-12T06:00:05.667Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:40.914Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2267,12 +2340,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/pt-br/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.668Z",
       "nextAttemptAt": "2026-06-12T06:00:05.668Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:55.296Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2280,12 +2354,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/it/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.668Z",
       "nextAttemptAt": "2026-06-12T06:00:05.668Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:57.063Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2293,12 +2368,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/fr/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.668Z",
       "nextAttemptAt": "2026-06-12T06:00:05.668Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:56.842Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2306,12 +2382,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.668Z",
       "nextAttemptAt": "2026-06-12T06:00:05.668Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:24:54.758Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2319,12 +2396,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/de/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.668Z",
       "nextAttemptAt": "2026-06-12T06:00:05.668Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:11.981Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2332,12 +2410,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/ja/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.669Z",
       "nextAttemptAt": "2026-06-12T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:13.252Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-i2c-eeprom-rw",
@@ -2345,12 +2424,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-i2c-eeprom-rw.md",
       "targetFile": "src/data/blog/ru/example-pico-i2c-eeprom-rw.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-12T06:00:05.669Z",
       "nextAttemptAt": "2026-06-12T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:13.193Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2358,12 +2438,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/es/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.796Z",
       "nextAttemptAt": "2026-06-13T06:00:05.796Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:13.256Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2371,12 +2452,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/pt-br/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:27.783Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2384,12 +2466,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/it/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:29.683Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2397,12 +2480,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/fr/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:29.960Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2410,12 +2494,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:27.321Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2423,12 +2508,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/de/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:45.152Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2436,12 +2522,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/ja/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.797Z",
       "nextAttemptAt": "2026-06-13T06:00:05.797Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:46.189Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-spi-loopback",
@@ -2449,12 +2536,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-spi-loopback.md",
       "targetFile": "src/data/blog/ru/example-pico-spi-loopback.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-13T06:00:05.798Z",
       "nextAttemptAt": "2026-06-13T06:00:05.798Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:46.537Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2462,12 +2550,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/es/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.040Z",
       "nextAttemptAt": "2026-06-14T06:00:05.040Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:15.265Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2475,12 +2564,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/pt-br/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:28.370Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2488,12 +2578,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/it/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:32.567Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2501,12 +2592,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/fr/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:32.423Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2514,12 +2606,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:30.292Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2527,12 +2620,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/de/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:42.180Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2540,12 +2634,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/ja/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:44.362Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-adc-read",
@@ -2553,12 +2648,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-adc-read.md",
       "targetFile": "src/data/blog/ru/example-pico-adc-read.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-14T06:00:05.042Z",
       "nextAttemptAt": "2026-06-14T06:00:05.042Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:44.351Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2566,12 +2662,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/es/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.730Z",
       "nextAttemptAt": "2026-06-15T06:00:06.730Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:25:45.971Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2579,12 +2676,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/pt-br/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:00.860Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2592,12 +2690,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/it/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:02.596Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2605,12 +2704,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/fr/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:02.355Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2618,12 +2718,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/zh-cn/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:01.269Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2631,12 +2732,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/de/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:18.808Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2644,12 +2746,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/ja/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:19.321Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-pico-multi-protocol",
@@ -2657,12 +2760,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-pico-multi-protocol.md",
       "targetFile": "src/data/blog/ru/example-pico-multi-protocol.md",
-      "status": "pending",
+      "status": "done",
       "attempts": 0,
       "lastError": null,
       "createdAt": "2026-06-15T06:00:06.731Z",
       "nextAttemptAt": "2026-06-15T06:00:06.731Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T03:26:18.669Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "velxio-vs-wokwi",

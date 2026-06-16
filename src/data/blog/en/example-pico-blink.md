@@ -1,54 +1,56 @@
 ---
 author: Velxio
 pubDatetime: 2026-06-08T04:03:38Z
-title: "Pico Blink: Your First Raspberry Pi Pico Project in Velxio"
+title: "Blink an LED on Raspberry Pi Pico with Velxio Simulator"
 translationKey: example-pico-blink
 featured: false
 draft: false
 tags:
   - raspberry-pi-pico
   - blink
-  - arduino
   - led
+  - arduino
   - beginner
   - simulation
-description: "A step-by-step guide to the classic Blink example on Raspberry Pi Pico using Velxio. Covers wiring, code, and simulation tips for beginners."
-ogImage: "/blog/blog-shots/examples/pico-blink/code.webp"
+description: "Step-by-step guide to blink the built-in LED on Raspberry Pi Pico using Velxio's in-browser simulator. Covers circuit wiring, Arduino code, and debugging tips."
+ogImage: "/blog/blog-shots/examples/pico-blink/circuit.webp"
 ---
-Welcome to the world of microcontrollers! If you're just starting out, the classic "Blink" example is the perfect first project. In this tutorial, we'll use the **Raspberry Pi Pico** and the **Velxio** in-browser simulator to make the built-in LED on GPIO 25 blink on and off. No hardware needed — just your browser!
+## Introduction
 
-## What You'll Learn
+Welcome to the world of microcontrollers! The classic "Blink" example is the perfect starting point for any embedded systems journey. In this tutorial, we'll use the **Raspberry Pi Pico** and its built-in LED on **GPIO 25** to create a simple blinking pattern. The best part? You don't need any hardware — we'll run everything in the **Velxio** in-browser simulator, which provides SPICE-accurate analog simulation and a full-featured code editor.
 
-- How to set up a simple circuit in Velxio
-- How to write and upload Arduino-style code for the Pico
-- How to use `pinMode()`, `digitalWrite()`, and `delay()`
-- How to debug common beginner mistakes
+By the end of this post, you'll understand how to set up a basic circuit, write Arduino-compatible code, and simulate it live. Let's dive in!
 
 ## Circuit Walkthrough
 
-Let's look at the circuit. The Pico has a built-in LED connected to **GPIO 25**, so we don't need any external components for the basic blink. However, the example also includes an external green LED and a 220Ω resistor for demonstration.
+![Circuit diagram of pico-blink on the Velxio simulator canvas](/blog/blog-shots/examples/pico-blink/circuit.webp)
 
-Here's the wiring:
+The circuit is minimal — perfect for beginners. Here's what we have:
 
-- **GPIO 25** (on the Pico) connects to the **anode (A)** of the green LED via a green wire.
-- The **cathode (C)** of the LED connects to one leg of the **220Ω resistor** (grey wire).
-- The other leg of the resistor connects to **GND** (black wire).
+- **Raspberry Pi Pico** (the microcontroller board)
+- **LED** (green, but any color works)
+- **Resistor** (220 Ω)
 
-![Source code for pico-blink in the Velxio Monaco editor](/blog/blog-shots/examples/pico-blink/code.webp)
+### Wiring Details
 
-In Velxio, you can see the circuit on the canvas. The components are:
+1. **GPIO D2** on the Pico connects to the **anode (A)** of the LED via a green wire (`#00cc00`).
+2. The **cathode (C)** of the LED connects to one leg of the 220 Ω resistor via a grey wire (`#999999`).
+3. The other leg of the resistor connects to **GND.1** on the Pico via a black wire (`#000000`).
 
-| Component | ID | Value / Notes |
-|-----------|----|---------------|
-| Raspberry Pi Pico | `arduino-uno` (placeholder name) | Board with GPIO 25 and GND |
-| Green LED | `led-blink` | Anode (A) and Cathode (C) |
-| Resistor | `r1` | 220Ω, current-limiting |
+> **Note:** The built-in LED on the Pico is connected to GPIO 25, but in this example we use an external LED on GPIO D2 to demonstrate wiring. You can easily modify the code to use the onboard LED by changing the pin to `LED_BUILTIN`.
 
-**Why a resistor?** LEDs are current-sensitive. Without a resistor, too much current could flow and damage the LED or the Pico. The 220Ω resistor limits the current to a safe level (around 15 mA at 3.3V).
+### Component Values
+
+| Component | Value / ID |
+|-----------|------------|
+| LED | `led-blink` (green) |
+| Resistor | `r1` (220 Ω) |
+| Pico pin | D2 (GPIO 2) |
+| Pico GND | GND.1 |
 
 ## Code Walkthrough
 
-Open the code editor in Velxio. You'll see the following Arduino sketch:
+Here's the complete Arduino sketch for the Pico:
 
 ```cpp
 // Raspberry Pi Pico — Blink LED
@@ -71,62 +73,48 @@ void loop() {
 }
 ```
 
-Let's break it down:
+### Code Breakdown
 
-- **`pinMode(LED_BUILTIN, OUTPUT);`** — Sets GPIO 25 as an output pin. `LED_BUILTIN` is a constant that equals 25 on the Pico.
-- **`Serial.begin(115200);`** — Initializes serial communication at 115200 baud. This lets us print messages to the Serial Monitor.
-- **`digitalWrite(LED_BUILTIN, HIGH);`** — Sets the pin to 3.3V, turning the LED on.
-- **`delay(500);`** — Waits 500 milliseconds (half a second).
-- **`digitalWrite(LED_BUILTIN, LOW);`** — Sets the pin to 0V, turning the LED off.
-- **`delay(500);`** — Another half-second wait.
+- **`setup()`**: Runs once at startup. We set `LED_BUILTIN` (which is GPIO 25 on the Pico) as an output. We also initialize serial communication at **115200 baud** and print a welcome message.
+- **`loop()`**: Runs repeatedly. We turn the LED on (`HIGH`), print "LED ON", wait **500 ms**, turn the LED off (`LOW`), print "LED OFF", and wait another **500 ms**. This creates a 1-second blink cycle.
 
-The `loop()` function repeats forever, so the LED blinks continuously.
+> **Important:** The code uses `LED_BUILTIN` which is predefined for the Pico as GPIO 25. If you want to use the external LED on D2, change `LED_BUILTIN` to `2`.
 
-## Running the Simulation
+## Key Concepts for Students
 
-1. Click the **Compile** button in the editor toolbar to check for errors.
-2. If successful, click **Run** to start the simulation.
-3. Watch the LED on the canvas blink green every second.
-4. Open the Serial Monitor (usually a button in the toolbar) to see the "LED ON" and "LED OFF" messages.
+1. **Digital Output**: `pinMode()` configures a pin as output; `digitalWrite()` sets it HIGH (3.3V) or LOW (0V).
+2. **Built-in LED**: Many boards have an LED connected to a specific pin (GPIO 25 for Pico). Using `LED_BUILTIN` makes code portable.
+3. **Serial Monitor**: `Serial.println()` sends data to the serial port, viewable in the simulator's serial monitor. It's invaluable for debugging.
+4. **Delay**: `delay(ms)` pauses the program. Be careful — it blocks other operations.
+
+## Common Pitfalls & Debugging Tips
+
+- **Wrong pin number**: Double-check that the pin in code matches the wiring. If using the external LED, ensure it's connected to D2 (GPIO 2).
+- **LED polarity**: LEDs have an anode (long leg, positive) and cathode (short leg, negative). The circuit connects anode to D2 and cathode to resistor.
+- **Resistor value**: A 220 Ω resistor limits current to safe levels. Too low a value may damage the LED or pin.
+- **Serial baud rate mismatch**: Ensure the serial monitor is set to **115200 baud** to see messages.
+- **Simulator controls**: Use the **compile** button (checkmark) to build, then **run** (play button) to start simulation. The serial output appears in the console panel.
 
 ![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
 
 ![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
 
-## Key Concepts for Beginners
-
-### 1. Digital Output
-A digital pin can be either HIGH (3.3V on Pico) or LOW (0V). `digitalWrite()` sets the pin to one of these states.
-
-### 2. Current-Limiting Resistor
-Always use a resistor in series with an LED. The value depends on the LED's forward voltage and desired current. For a typical green LED at 3.3V, 220Ω is a safe choice.
-
-### 3. `delay()` vs. `millis()`
-`delay()` pauses the entire program. For simple blinking it's fine, but for more complex projects, consider using `millis()` for non-blocking timing.
-
-### 4. Serial Monitor
-Use `Serial.print()` to debug your code. It's invaluable for seeing what's happening inside your program.
-
-## Common Pitfalls & Debugging Tips
-
-- **LED not blinking?** Check that the LED is oriented correctly (anode to GPIO, cathode to resistor). In Velxio, the anode is marked with a flat edge or a + symbol.
-- **Wrong pin number?** Make sure you're using GPIO 25 for the built-in LED. If using an external LED, double-check the wiring.
-- **Compilation errors?** Ensure you've selected the correct board (Raspberry Pi Pico) in the board selector.
-- **Serial Monitor shows nothing?** Verify the baud rate matches (115200) and that you've called `Serial.begin()` in `setup()`.
-
 ## Suggested Extensions
 
 Once you've mastered the basic blink, try these modifications:
 
-1. **Change the blink rate** — Modify the `delay()` values to make it faster or slower.
-2. **Use an external LED** — Add an LED and resistor to another GPIO pin (e.g., GPIO 15) and blink both alternately.
-3. **Fade with PWM** — Use `analogWrite()` to fade the LED in and out (PWM-capable pins on Pico are many, e.g., GPIO 0-15).
-4. **Button-controlled blink** — Add a push button to turn the LED on only when pressed.
+1. **Change blink speed**: Adjust the `delay()` values to make it faster or slower.
+2. **Use the external LED**: Modify the code to use pin `2` instead of `LED_BUILTIN`.
+3. **Add a button**: Use a digital input to turn the LED on/off when pressed.
+4. **Fade with PWM**: Use `analogWrite()` to create a breathing effect.
+5. **Multiple LEDs**: Add more LEDs on different pins and create patterns.
 
-## Try It Yourself!
+## Get Started with Velxio
 
-Ready to blink? Open the live example in Velxio and start experimenting:
+Ready to build your own circuits? Velxio makes it easy to design, code, and simulate electronics projects right in your browser — no downloads or hardware required. The component picker lets you browse hundreds of parts.
 
-[**Open Pico Blink in Velxio**](https://velxio.dev/examples/pico-blink)
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
 
-No downloads, no setup — just click and code. Happy blinking!
+Try the live example now: [Pico Blink on Velxio](https://velxio.dev/examples/pico-blink)
+
+Happy blinking!

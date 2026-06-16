@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-05-10T05:01:06Z
-title: "Color TFT Display with ILI9341 and Arduino on Velxio"
+title: "TFT ILI9341 Display Demo: Graphics & Bouncing Ball on Arduino"
 translationKey: example-tft-display
 featured: false
 draft: false
@@ -9,41 +9,59 @@ tags:
   - arduino
   - tft
   - ili9341
-  - spi
   - display
+  - spi
+  - graphics
   - animation
-  - simulator
-description: "Step-by-step guide to using an ILI9341 TFT display with Arduino Uno on Velxio simulator. Includes circuit wiring, code walkthrough, and bouncing ball animation."
+description: "Step-by-step tutorial for wiring and programming an ILI9341 TFT display with Arduino Uno in the Velxio simulator. Covers SPI connections, Adafruit GFX graphics, and animation."
 ogImage: "/blog/blog-shots/examples/tft-display/circuit.webp"
 ---
 ## Introduction
 
-Color TFT displays are a fantastic way to add rich visual feedback to your Arduino projects. In this tutorial, we'll use the **ILI9341** 240x320 pixel display with an Arduino Uno, all inside the Velxio in-browser simulator. You'll learn how to wire the display via SPI, install the necessary libraries, and write code that draws static UI elements and animates a bouncing ball. No hardware required—just your browser!
-
-![Circuit diagram of tft-display on the Velxio simulator canvas](/blog/blog-shots/examples/tft-display/circuit.webp)
+Color TFT displays are a fantastic way to add rich visual feedback to your Arduino projects. In this tutorial, we'll drive a 240x320 ILI9341-based TFT using the Adafruit ILI9341 and Adafruit GFX libraries. You'll learn how to wire the display, install the required libraries, and write code that draws static UI elements and animates a bouncing ball. All of this runs right in your browser with the Velxio simulator—no hardware needed!
 
 ## Circuit Walkthrough
 
-The circuit consists of an Arduino Uno and an ILI9341 TFT display. The display communicates over SPI, so we use the following connections:
+Let's start by examining the circuit. The schematic is straightforward: an Arduino Uno communicates with the ILI9341 display over SPI (Serial Peripheral Interface).
 
-- **SCK (Serial Clock)** → Arduino pin **13** (orange wire)
-- **MOSI (Master Out Slave In)** → Arduino pin **11** (orange wire)
-- **CS (Chip Select)** → Arduino pin **10** (blue wire)
-- **D/C (Data/Command)** → Arduino pin **9** (green wire)
-- **RST (Reset)** → Arduino pin **8** (red wire)
-- **LED (Backlight)** → Arduino pin **7** (white wire)
+![Circuit diagram of tft-display on the Velxio simulator canvas](/blog/blog-shots/examples/tft-display/circuit.webp)
 
-Additionally, the display needs power (VCC and GND), which are connected to the Arduino's 5V and GND pins (not shown in the wire list but implied). The backlight pin is controlled by a digital output to turn the display on.
+Here's the complete wiring list:
 
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+| Arduino Uno Pin | TFT ILI9341 Pin | Wire Color |
+|-----------------|-----------------|------------|
+| 13 (SCK)        | SCK             | Orange     |
+| 11 (MOSI)       | MOSI            | Orange     |
+| 10 (CS)         | CS              | Blue       |
+| 9 (D/C)         | D/C             | Green      |
+| 8 (RST)         | RST             | Red        |
+| 7 (LED)         | LED             | White      |
+| 5V              | VCC             | (not shown, assumed) |
+| GND             | GND             | (not shown, assumed) |
+
+- **SCK (Serial Clock)** and **MOSI (Master Out Slave In)** are the SPI data lines. They carry clock and data from the Arduino to the display.
+- **CS (Chip Select)** tells the display when to listen to SPI commands. Active low.
+- **D/C (Data/Command)** selects whether the SPI transmission is a command or pixel data.
+- **RST (Reset)** resets the display controller. We connect it to a digital pin so we can perform a hardware reset if needed.
+- **LED** controls the backlight. We'll drive it HIGH to turn the backlight on.
+
+No external components are required—the display runs at 5V logic (most ILI9341 modules are 5V tolerant) and the SPI pins are directly connected.
 
 ## Code Walkthrough
 
-Let's break down the code step by step.
+Now let's dive into the code. We'll use the Adafruit ILI9341 library along with the Adafruit GFX library for graphics primitives. These libraries must be installed via the Library Manager.
 
-### Includes and Pin Definitions
+![Library Manager modal showing the libraries used by tft-display](/blog/blog-shots/examples/tft-display/libraries.webp)
+
+Open the Library Manager (Tools > Manage Libraries) and search for "Adafruit ILI9341" and "Adafruit GFX Library". Install both. The SPI library is included automatically.
+
+Here's the full code:
 
 ```cpp
+// TFT ILI9341 Display Demo (240x320)
+// Library: Adafruit ILI9341 + Adafruit GFX
+// Connect: CS=10, DC/RS=9, RST=8, LED=7, MOSI=11(SPI), SCK=13(SPI)
+
 #include <Adafruit_GFX.h>
 #include <Adafruit_ILI9341.h>
 #include <SPI.h>
@@ -52,29 +70,20 @@ Let's break down the code step by step.
 #define TFT_DC    9
 #define TFT_RST   8
 #define TFT_LED   7
-```
 
-We include the Adafruit GFX and ILI9341 libraries, plus the SPI library. The pins are defined as constants matching our wiring.
-
-### Display Initialization
-
-```cpp
 Adafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_RST);
 
-void setup() {
-  pinMode(TFT_LED, OUTPUT);
-  digitalWrite(TFT_LED, HIGH);
+// Background color: blue (visible on dark simulator canvas)
+#define BG_COLOR 0x001F
 
-  tft.begin();
-  drawStaticUI();
-}
-```
+// Ball state
+int ballX = 120, ballY = 200;
+int ballDX = 3, ballDY = 2;
+const int BALL_R = 10;
 
-We create a display object with the control pins. In `setup()`, we turn on the backlight by setting pin 7 HIGH, then initialize the display and draw the static user interface.
+// Play-field boundaries
+const int FX = 5, FY = 110, FW = 230, FH = 200;
 
-### Static UI Drawing
-
-```cpp
 void drawStaticUI() {
   tft.fillScreen(BG_COLOR);
 
@@ -98,18 +107,14 @@ void drawStaticUI() {
   // Play-field border
   tft.drawRect(FX, FY, FW, FH, tft.color565(80, 80, 130));
 }
-```
 
-This function fills the screen with a dark blue background, prints a title and subtitle in different colors and sizes, draws three colored rectangles as a palette, and outlines a play-field area where the ball will bounce.
+void setup() {
+  pinMode(TFT_LED, OUTPUT);
+  digitalWrite(TFT_LED, HIGH);
 
-### Bouncing Ball Animation
-
-```cpp
-int ballX = 120, ballY = 200;
-int ballDX = 3, ballDY = 2;
-const int BALL_R = 10;
-
-const int FX = 5, FY = 110, FW = 230, FH = 200;
+  tft.begin();
+  drawStaticUI();
+}
 
 void loop() {
   // Erase old ball
@@ -130,41 +135,57 @@ void loop() {
 }
 ```
 
-In `loop()`, we erase the ball by drawing a circle in the background color at its current position, update its coordinates by adding the velocity components, check for collisions with the play-field boundaries (reversing direction if needed), and then draw the ball in orange. A 30 ms delay creates a smooth animation.
+### Key Points in the Code
 
-![Source code for tft-display in the Velxio Monaco editor](/blog/blog-shots/examples/tft-display/code.webp)
+- **Pin Definitions**: We define `TFT_CS`, `TFT_DC`, `TFT_RST`, and `TFT_LED` as pins 10, 9, 8, and 7 respectively. These match our wiring.
+- **Library Initialization**: `Adafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_RST);` creates the display object. The library handles SPI communication internally.
+- **Backlight Control**: In `setup()`, we set pin 7 HIGH to turn on the backlight. Without this, the screen would be dark.
+- **Static UI**: `drawStaticUI()` fills the screen with a blue background, prints two lines of text, draws three colored rectangles as a palette, and outlines a play-field rectangle.
+- **Animation Loop**: In `loop()`, we erase the ball by drawing a filled circle in the background color, update its position, check for collisions with the play-field borders, and redraw the ball in orange. A `delay(30)` controls the frame rate.
+- **Color Conversion**: `tft.color565(r, g, b)` converts 8-bit RGB values to the 16-bit 565 format used by the display.
 
-## Key Concepts
+## Key Concepts for Students
 
-- **SPI Communication**: The ILI9341 uses SPI for high-speed data transfer. Pins SCK, MOSI, CS, and D/C are essential.
-- **Adafruit GFX Library**: Provides drawing primitives like `fillScreen`, `fillRect`, `drawRect`, `fillCircle`, and text rendering.
-- **Color Format**: The `color565(r,g,b)` function converts 8-bit RGB to 16-bit 565 format used by the display.
-- **Double Buffering (simulated)**: We erase and redraw the ball each frame. For more complex animations, consider using a framebuffer.
+1. **SPI Communication**: The display uses SPI, a synchronous serial protocol. The Arduino is the master, the display is the slave. Only three wires (SCK, MOSI, CS) are needed for data; D/C and RST are additional control lines.
+2. **Graphics Primitives**: The Adafruit GFX library provides functions like `fillScreen()`, `fillRect()`, `drawRect()`, `fillCircle()`, `setCursor()`, `print()`, and `setTextSize()`. These make it easy to draw shapes and text.
+3. **Double Buffering (Concept)**: We erase the old ball before drawing the new one. This prevents smearing. In more advanced projects, you might use a frame buffer.
+4. **Collision Detection**: The bouncing ball logic checks if the ball's center is within `BALL_R` pixels of the border. If so, the direction is reversed.
+5. **Color Depth**: The ILI9341 supports 262K colors (18-bit), but the library uses 16-bit (65K colors) for speed. `color565()` packs RGB into 5-6-5 bits.
 
-## Common Pitfalls and Debugging Tips
+## Common Pitfalls & Debugging Tips
 
-- **Wrong pin assignments**: Double-check that your #defines match the actual wiring. A mismatch can cause no display or garbled output.
-- **Missing libraries**: The code requires both **Adafruit GFX Library** and **Adafruit ILI9341**. In Velxio, you can add them via the Library Manager.
-
-![Library Manager modal showing the libraries used by tft-display](/blog/blog-shots/examples/tft-display/libraries.webp)
-
-- **Backlight off**: If the display appears dark, ensure the LED pin is set HIGH. In Velxio, the backlight is simulated, but the code still controls it.
-- **SPI conflicts**: If you add other SPI devices, ensure they have unique CS pins and are not selected simultaneously.
-- **Slow animation**: The `delay(30)` is fine for a simple ball. For faster updates, reduce the delay or optimize drawing.
+- **Backlight Off**: If the screen stays dark, ensure pin 7 is set HIGH. In the simulator, check the LED pin wire is connected.
+- **Wrong Pins**: Double-check that CS, DC, RST, MOSI, and SCK match the code. A single miswire can cause garbled output or no display.
+- **Library Not Installed**: The code won't compile without the Adafruit libraries. Use the Library Manager to install them.
+- **SPI Conflicts**: If you have other SPI devices, ensure their CS pins are not active simultaneously. Here, only the TFT uses SPI.
+- **Ball Disappears**: If the ball leaves the play-field, check the collision bounds. The condition uses `FX + BALL_R + 1` to account for the ball's radius.
 
 ## Suggested Extensions
 
-- **Add touch input**: The ILI9341 can be paired with a touch controller (e.g., XPT2046) to create interactive buttons.
-- **Display sensor data**: Read a temperature sensor and show the value on the screen.
-- **Game development**: Turn the bouncing ball into a Pong game with paddles controlled by potentiometers.
-- **Bitmap images**: Use `drawBitmap` to display custom graphics or sprites.
+Once you have the basic demo running, try these enhancements:
+
+- **Add a second ball** with different speed and color.
+- **Display sensor data** (e.g., from a potentiometer) as a bar graph or number.
+- **Create a simple game** like Pong or a reaction timer.
+- **Use touch input** if your display has a touch controller (e.g., XPT2046).
+- **Optimize performance** by using `startWrite()` and `endWrite()` to batch SPI transactions.
 
 ## Try It Yourself!
 
-Ready to see it in action? Open the live example on Velxio and run the simulation. You can edit the code, change colors, or adjust the ball speed. No downloads, no setup—just click and learn.
-
-[**Launch the TFT Display Demo on Velxio**](https://velxio.dev/examples/tft-display)
+Ready to see it in action? Open the live example in Velxio and hit the **Run** button.
 
 ![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
 
-Happy tinkering!
+You can also explore the canvas toolbar to zoom, pan, and inspect the simulation.
+
+![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+
+If you want to build this from scratch, use the component picker to add an Arduino Uno and an ILI9341 display.
+
+![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+
+Click the link below to open the example and start experimenting:
+
+[**Open TFT ILI9341 Display Demo on Velxio**](https://velxio.dev/examples/tft-display)
+
+Happy coding!

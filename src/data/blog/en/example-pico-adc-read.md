@@ -1,59 +1,51 @@
 ---
 author: Velxio
 pubDatetime: 2026-06-14T05:02:33Z
-title: "Pico ADC Read: Analog Inputs & Temperature Sensor with Velxio"
+title: "Read Analog Sensors on Raspberry Pi Pico with Velxio"
 translationKey: example-pico-adc-read
 featured: false
 draft: false
 tags:
   - raspberry-pi-pico
   - adc
-  - analog-input
+  - analog-read
   - temperature-sensor
+  - potentiometer
   - arduino
   - beginner
-  - velxio
-description: "A beginner-friendly tutorial on reading analog inputs (GPIO26-28) and the internal temperature sensor on the Raspberry Pi Pico using Velxio's in-browser simulator."
-ogImage: "/blog/blog-shots/examples/pico-adc-read/code.webp"
+description: "A beginner-friendly tutorial on using the Raspberry Pi Pico's ADC to read analog inputs and the internal temperature sensor, with circuit and code walkthroughs."
+ogImage: "/blog/blog-shots/examples/pico-adc-read/circuit.webp"
 ---
 ## Introduction
 
-Analog signals are everywhere in electronics—from light sensors and potentiometers to temperature readings. The Raspberry Pi Pico, powered by the RP2040 chip, includes a 12-bit Analog-to-Digital Converter (ADC) that can read voltages from 0 to 3.3V on three dedicated pins (GPIO26-28) and even from its internal temperature sensor. In this tutorial, we'll build a simple circuit with two potentiometers and an LED, then write code to read all three external analog inputs plus the internal temperature sensor. All of this runs right in your browser using **Velxio**, the in-browser circuit and microcontroller simulator with SPICE-accurate analog support.
+Welcome to another hands-on tutorial on the Velxio blog! Today, we're diving into the **Raspberry Pi Pico's ADC (Analog-to-Digital Converter)**. The Pico is a powerful little board, and one of its coolest features is the ability to read analog voltages—perfect for sensors, potentiometers, and more. In this example, we'll read three external analog signals from potentiometers and also grab the internal temperature sensor value. All of this runs right in your browser with Velxio's SPICE-accurate simulation.
 
-![Source code for pico-adc-read in the Velxio Monaco editor](/blog/blog-shots/examples/pico-adc-read/code.webp)
+![Circuit diagram of pico-adc-read on the Velxio simulator canvas](/blog/blog-shots/examples/pico-adc-read/circuit.webp)
 
 ## Circuit Walkthrough
 
-Let's look at the components and wiring in our Velxio simulation.
+Let's look at the circuit. We have a Raspberry Pi Pico (the Nano RP2040 variant in Velxio) connected to two potentiometers and an LED.
 
 ### Components
 
-- **Raspberry Pi Pico** (nano-rp2040): The brain of the operation.
-- **Potentiometer A0** (pot-a0): Connected to GPIO26 (A0).
-- **Potentiometer A1** (pot-a1): Connected to GPIO27 (A1).
-- **Red LED** (led-temp): Connected to GPIO2 (D2) to indicate temperature activity.
+- **Raspberry Pi Pico** (Nano RP2040): The brain of the operation.
+- **Potentiometer A0** (pot-a0): Connected to GPIO26 (A0). Its wiper (SIG) goes to A0, VCC to 3.3V, and GND to ground.
+- **Potentiometer A1** (pot-a1): Connected to GPIO27 (A1). Same wiring: SIG to A1, VCC to 3.3V, GND to ground.
+- **Red LED** (led-temp): Connected to GPIO2 (D2) through a current-limiting resistor (internal to the LED component). The anode (A) goes to D2, cathode (C) to ground.
 
 ### Wiring Details
 
-- **Potentiometer A0**:
-  - VCC pin → Pico 3V3 (red wire)
-  - GND pin → Pico GND.1 (black wire)
-  - SIG pin → Pico A0 (GPIO26) (blue wire)
-- **Potentiometer A1**:
-  - VCC pin → Pico 3V3 (red wire)
-  - GND pin → Pico GND.1 (black wire)
-  - SIG pin → Pico A1 (GPIO27) (green wire)
-- **Red LED**:
-  - Anode (A) → Pico D2 (GPIO2) (red wire)
-  - Cathode (C) → Pico GND.1 (black wire)
+- **A0 (GP26)** is connected to the SIG pin of pot-a0 via a blue wire (`#4488ff`).
+- **A1 (GP27)** is connected to the SIG pin of pot-a1 via a green wire (`#44cc44`).
+- **D2 (GP2)** is connected to the anode of the red LED via a red wire (`#ff4444`).
+- Both potentiometers share the 3.3V rail (red wires) and ground (black wires) from the Pico.
+- The LED's cathode is connected to ground.
 
-All ground connections share the same GND.1 pin on the Pico. The potentiometers act as voltage dividers: turning the knob changes the voltage on the SIG pin from 0V to 3.3V, which the Pico's ADC converts to a digital value.
-
-![Velxio editor toolbar with compile and run controls](/blog/blog-shots/static/editor-toolbar.webp)
+Note: The Pico's ADC pins are 3.3V tolerant, so we use the 3.3V supply. The potentiometers act as voltage dividers, giving a variable voltage from 0 to 3.3V at their wiper.
 
 ## Code Walkthrough
 
-Here's the complete Arduino sketch for this project:
+Now let's examine the code. It's written in Arduino-style C++ for the Raspberry Pi Pico.
 
 ```cpp
 // Raspberry Pi Pico — ADC Read Test
@@ -92,49 +84,36 @@ void loop() {
 
 ### Key Points
 
-- **`analogReadResolution(12)`**: Sets the ADC to 12-bit mode (0–4095). The Pico defaults to 12 bits, but it's good practice to set it explicitly.
-- **`analogRead(A0)`**: Reads the voltage on GPIO26. The Pico core maps `A0` to GPIO26, `A1` to GPIO27, and `A2` to GPIO28.
-- **Internal Temperature Sensor**: Accessed via `analogRead(A3)`, which maps to ADC channel 4. The conversion formula is:
-  ```
-  T = 27 - (V - 0.706) / 0.001721
-  ```
-  where `V` is the voltage in volts. This gives temperature in degrees Celsius.
-- **Serial Output**: We print the raw ADC values for A0, A1, A2, and the calculated temperature every second.
+- **`analogReadResolution(12)`**: Sets the ADC to 12-bit resolution (0-4095). The Pico's ADC is 12-bit by default, but it's good practice to set it explicitly.
+- **`analogRead(A0)`**: Reads the voltage on GPIO26 (A0). The Pico core maps A0 to GPIO26, A1 to GPIO27, A2 to GPIO28, and A3 to the internal temperature sensor (channel 4).
+- **Temperature Calculation**: The internal sensor outputs a voltage that varies with temperature. The formula `T = 27 - (V - 0.706) / 0.001721` converts the voltage to degrees Celsius. The constant 0.706V is the voltage at 27°C, and 0.001721 V/°C is the slope.
+- **Serial Output**: The results are printed every second.
 
-![Velxio canvas toolbar above the simulation viewport](/blog/blog-shots/static/canvas-toolbar.webp)
+## Key Concepts
 
-## Key Concepts for Students
-
-1. **Analog-to-Digital Conversion (ADC)**: Converts a continuous voltage to a discrete digital number. The Pico's ADC has 12-bit resolution, meaning it can represent 4096 different levels (0–4095).
-2. **Voltage Divider**: A potentiometer acts as a variable voltage divider. The wiper voltage is proportional to the knob position.
-3. **Reference Voltage**: The ADC compares the input voltage to a reference (here, 3.3V). The digital value is `(Vin / Vref) * 4095`.
-4. **Internal Temperature Sensor**: The RP2040 includes a diode-based temperature sensor. Its voltage decreases linearly with temperature, so we use a formula to convert voltage to Celsius.
-5. **Serial Monitor**: Use the Serial Monitor in Velxio to view the output. Set the baud rate to 115200 to match the code.
+- **ADC Resolution**: The Pico's ADC is 12-bit, meaning it can represent 4096 discrete voltage levels (0 to 4095). The reference voltage is 3.3V, so each step is about 0.8 mV.
+- **Analog vs Digital**: Potentiometers provide a continuous voltage; the ADC converts it to a digital number.
+- **Internal Temperature Sensor**: A handy feature for monitoring the chip's temperature without external components.
+- **Voltage Divider**: The potentiometer acts as a voltage divider, giving a fraction of the supply voltage.
 
 ## Common Pitfalls & Debugging Tips
 
-- **Wrong Pin Mapping**: Remember that `A0` is GPIO26, `A1` is GPIO27, `A2` is GPIO28. Using `A3` for the temperature sensor is a convention in the Pico Arduino core.
-- **Missing `analogReadResolution`**: Without it, the ADC may default to 10 bits (0–1023). Always set it to 12 for full resolution.
-- **Floating Inputs**: If a potentiometer isn't connected, the ADC pin may float and give random values. Ensure all SIG pins are connected.
-- **Temperature Formula Accuracy**: The formula `T = 27 - (V - 0.706) / 0.001721` is an approximation. For precise measurements, calibrate with a known temperature.
-- **Serial Baud Mismatch**: If you see garbage in the Serial Monitor, check that the baud rate in the code matches the monitor setting.
-
-![Velxio component picker modal browsing parts by category](/blog/blog-shots/static/component-picker.webp)
+- **Wrong Pin Mapping**: Remember that A0 is GPIO26, A1 is GPIO27, A2 is GPIO28, and the internal temp sensor is accessed via A3 (channel 4).
+- **Floating Pins**: If a potentiometer wiper is disconnected, the ADC reading may be random. Always ensure a solid connection.
+- **Serial Monitor**: Make sure the baud rate matches (115200). In Velxio, open the Serial Monitor from the editor toolbar.
+- **LED Not Blinking**: The LED in this example is not controlled by code; it's just wired. To blink it, you'd need to add `digitalWrite(D2, HIGH)` and `delay()` calls.
 
 ## Suggested Extensions
 
-1. **Add a Third Potentiometer**: Connect a third pot to GPIO28 (A2) and read its value.
-2. **Control an LED Brightness**: Use PWM on an LED based on the potentiometer value. Map the ADC reading (0–4095) to PWM (0–255).
-3. **Log Data**: Store readings in an array and print them in a formatted table.
-4. **Use the Temperature to Control a Fan**: If the temperature exceeds a threshold, turn on an LED or a motor.
-5. **Graph the Values**: Use Velxio's plotter or send data to a serial plotter to visualize the analog signals.
+- **Add a Third Potentiometer**: Wire a third pot to GPIO28 (A2) and read it in the code.
+- **Control the LED**: Use the temperature reading to turn on the LED when it's above a threshold.
+- **Plot Data**: Use the Serial Plotter in Velxio to visualize the analog readings over time.
+- **Use External Sensors**: Replace the pots with a light-dependent resistor (LDR) or a temperature sensor like the LM35.
 
-![Velxio Library Manager modal listing installed Arduino libraries](/blog/blog-shots/static/library-manager.webp)
+## Try It Yourself!
 
-## Conclusion
+Ready to experiment? Open the live example in Velxio and start tweaking the circuit or code. Click the link below to launch the simulation right in your browser.
 
-You've just learned how to read analog inputs and the internal temperature sensor on the Raspberry Pi Pico using Velxio. This foundation opens the door to countless sensor projects—from light meters to weather stations. The best part? You can simulate everything without any hardware, making it perfect for learning and prototyping.
-
-Ready to try it yourself? Open the live example in Velxio and start tweaking the code and circuit: [https://velxio.dev/examples/pico-adc-read](https://velxio.dev/examples/pico-adc-read)
+[**Launch the Pico ADC Read Example on Velxio**](https://velxio.dev/examples/pico-adc-read)
 
 Happy tinkering!
