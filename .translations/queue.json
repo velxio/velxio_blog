@@ -902,12 +902,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/es/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.626Z",
       "nextAttemptAt": "2026-05-11T06:00:06.626Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:00:21.545Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -915,12 +916,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/pt-br/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.627Z",
       "nextAttemptAt": "2026-05-11T06:00:06.627Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:00:39.478Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -928,12 +930,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/it/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.627Z",
       "nextAttemptAt": "2026-05-11T06:00:06.627Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:00:58.247Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -941,12 +944,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/fr/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.628Z",
       "nextAttemptAt": "2026-05-11T06:00:06.628Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:01:16.820Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -954,12 +958,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/zh-cn/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.628Z",
       "nextAttemptAt": "2026-05-11T06:00:06.628Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:01:33.154Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -967,12 +972,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/de/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.628Z",
       "nextAttemptAt": "2026-05-11T06:00:06.628Z",
-      "completedAt": null
+      "completedAt": "2026-06-16T06:01:52.368Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -2879,6 +2885,110 @@
       "nextAttemptAt": "2026-06-16T02:12:53.707Z",
       "completedAt": "2026-06-16T02:16:54.268Z",
       "providerUsed": "deepseek"
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/es/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.883Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.883Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/pt-br/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/it/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/fr/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/zh-cn/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/de/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/ja/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
+    },
+    {
+      "translationKey": "example-esp32-blink-led",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
+      "targetFile": "src/data/blog/ru/example-esp32-blink-led.md",
+      "status": "pending",
+      "attempts": 0,
+      "lastError": null,
+      "createdAt": "2026-06-16T06:00:05.884Z",
+      "nextAttemptAt": "2026-06-16T06:00:05.884Z",
+      "completedAt": null
     }
   ]
 }
