@@ -10,7 +10,8 @@ A multilingual blog built on **Astro 5** for `velxio.dev`. Posts are Markdown fi
 
 ```bash
 npm run dev                      # http://localhost:4321
-npm run build                    # astro check → astro build → pagefind → copy index to public/
+npm run build                    # astro build → pagefind → copy index to public/ (NO type-check)
+npm run build:full               # astro check → astro build → pagefind → copy (type-check first)
 npm run preview                  # serve the dist/ build
 npm run new -- "<slug>" --title "Post title"
                                  # scaffolds 9 .md files (one per locale) with shared translationKey
@@ -23,7 +24,7 @@ npm run format:check             # prettier --check .
 npm run sync                     # regenerate astro:content types after schema changes
 ```
 
-`npm run build` runs `astro check` first — type errors fail the build. Target environment is Linux; the build copy step uses `cp -r` so a POSIX shell is assumed.
+`npm run build` does **not** type-check — it runs `astro build`, then Pagefind, then copies the search index into `public/`. Run `npm run build:full` (or `npm run check`) to type-check with `astro check` first. The Docker `blog-builder` stage runs `npm run build`, so `astro check` errors do **not** block a deploy — catch them yourself before pushing. Target environment is Linux; the build copy step uses `cp -r` so a POSIX shell is assumed.
 
 Pagefind (search) requires a build to run — `npm run dev` shows a placeholder, real results only appear after `npm run build`.
 
