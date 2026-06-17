@@ -986,12 +986,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/ja/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.628Z",
       "nextAttemptAt": "2026-05-11T06:00:06.628Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:00:22.085Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-lcd-hello",
@@ -999,12 +1000,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-lcd-hello.md",
       "targetFile": "src/data/blog/ru/example-lcd-hello.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-11T06:00:06.628Z",
       "nextAttemptAt": "2026-05-11T06:00:06.628Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:00:42.375Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-echo",
@@ -1012,12 +1014,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-serial-echo.md",
       "targetFile": "src/data/blog/es/example-serial-echo.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-12T06:00:05.711Z",
       "nextAttemptAt": "2026-05-12T06:00:05.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:01:01.394Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-echo",
@@ -1025,12 +1028,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-serial-echo.md",
       "targetFile": "src/data/blog/pt-br/example-serial-echo.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-12T06:00:05.711Z",
       "nextAttemptAt": "2026-05-12T06:00:05.711Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:01:20.038Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-echo",
@@ -1038,12 +1042,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-serial-echo.md",
       "targetFile": "src/data/blog/it/example-serial-echo.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-12T06:00:05.712Z",
       "nextAttemptAt": "2026-05-12T06:00:05.712Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:01:39.330Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-echo",
@@ -1051,12 +1056,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-serial-echo.md",
       "targetFile": "src/data/blog/fr/example-serial-echo.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-12T06:00:05.712Z",
       "nextAttemptAt": "2026-05-12T06:00:05.712Z",
-      "completedAt": null
+      "completedAt": "2026-06-17T06:01:58.623Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-echo",
