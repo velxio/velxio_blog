@@ -1154,12 +1154,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/it/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:00:24.055Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-led-control",
@@ -1167,12 +1168,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/fr/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:00:47.031Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-led-control",
@@ -1180,12 +1182,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/zh-cn/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:01:07.885Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-led-control",
@@ -1193,12 +1196,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/de/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:01:32.729Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-led-control",
@@ -1206,12 +1210,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/ja/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:01:57.993Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-serial-led-control",
@@ -1219,12 +1224,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-serial-led-control.md",
       "targetFile": "src/data/blog/ru/example-serial-led-control.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-13T06:00:05.735Z",
       "nextAttemptAt": "2026-05-13T06:00:05.735Z",
-      "completedAt": null
+      "completedAt": "2026-06-19T06:02:20.527Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
