@@ -1238,12 +1238,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/es/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.669Z",
       "nextAttemptAt": "2026-05-14T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:00:28.251Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1251,12 +1252,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/pt-br/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.669Z",
       "nextAttemptAt": "2026-05-14T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:00:53.589Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1264,12 +1266,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/it/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.669Z",
       "nextAttemptAt": "2026-05-14T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:01:21.898Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1277,12 +1280,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/fr/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.669Z",
       "nextAttemptAt": "2026-05-14T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:01:49.412Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1290,12 +1294,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/zh-cn/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.669Z",
       "nextAttemptAt": "2026-05-14T06:00:05.669Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:02:11.704Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1303,12 +1308,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/de/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.670Z",
       "nextAttemptAt": "2026-05-14T06:00:05.670Z",
-      "completedAt": null
+      "completedAt": "2026-06-20T06:02:39.228Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
