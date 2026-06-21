@@ -1322,12 +1322,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/ja/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.670Z",
       "nextAttemptAt": "2026-05-14T06:00:05.670Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:00:33.918Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-scanner",
@@ -1335,12 +1336,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-i2c-scanner.md",
       "targetFile": "src/data/blog/ru/example-i2c-scanner.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-05-14T06:00:05.670Z",
       "nextAttemptAt": "2026-05-14T06:00:05.670Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:01:01.126Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-i2c-rtc-read",
@@ -2916,12 +2918,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/es/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.883Z",
       "nextAttemptAt": "2026-06-16T06:00:05.883Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:01:19.522Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -2929,12 +2932,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/pt-br/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:01:37.988Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -2942,12 +2946,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/it/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:01:56.929Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -2955,12 +2960,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/fr/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-21T06:02:15.698Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
