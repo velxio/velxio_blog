@@ -2974,12 +2974,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/zh-cn/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-22T06:00:18.299Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -2987,12 +2988,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/de/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-22T06:00:37.963Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -3000,12 +3002,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/ja/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-22T06:00:58.600Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "example-esp32-blink-led",
@@ -3013,12 +3016,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/example-esp32-blink-led.md",
       "targetFile": "src/data/blog/ru/example-esp32-blink-led.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-06-16T06:00:05.884Z",
       "nextAttemptAt": "2026-06-16T06:00:05.884Z",
-      "completedAt": null
+      "completedAt": "2026-06-22T06:01:17.330Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
