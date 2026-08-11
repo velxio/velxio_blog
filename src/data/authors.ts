@@ -28,6 +28,7 @@ export const AUTHORS: Record<string, AuthorInfo> = {
     bio: "Creator of Velxio, the open-source circuit and Arduino simulator.",
     github: "https://github.com/davidmonterocrespo24",
     website: "https://velxio.dev",
+    avatar: "/blog/authors/david-montero.webp",
   },
 };
 
