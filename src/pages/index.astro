@@ -104,7 +104,10 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     const indexLayout = (document.querySelector("#main-content") as HTMLElement)
       ?.dataset?.layout;
     if (indexLayout) {
-      sessionStorage.setItem("backUrl", "/");
+      // The runtime pathname keeps the /blog base prefix — a hardcoded "/"
+      // sent post readers back to the velxio.dev app instead of this list.
+      // Same approach as [lang]/index.astro.
+      sessionStorage.setItem("backUrl", window.location.pathname);
     }
   });
 </script>

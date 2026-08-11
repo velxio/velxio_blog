@@ -254,6 +254,86 @@ const structuredData = {
     <LanguageSuggestionBanner />
     <slot />
 
+    <!-- View beacon (~1 KB inline, no deps — same budget rules as the
+         language banner). Reports one page view per navigation to the
+         velxio.dev events intake so the admin panel can rank posts by
+         readership. Post pages report their slug (locale-independent);
+         other pages report "page:<section>". Fires only when the blog is
+         mounted under /blog on velxio.dev — on any other host the fetch
+         404s into the catch and nothing happens. Never throws: analytics
+         must not be able to break a reader's page. -->
+    <script is:inline>
+      (function () {
+        var lastPath = null;
+        function sendView() {
+          try {
+            var path = window.location.pathname;
+            if (path.indexOf("/blog") !== 0) return;
+            if (path === lastPath) return; // astro:page-load + direct call dedupe
+            lastPath = path;
+            var seg = path
+              .slice("/blog".length)
+              .replace(/^\/+|\/+$/g, "");
+            seg = seg ? seg.split("/") : [];
+            // Mirrors src/i18n/config.ts NON_DEFAULT_LOCALES — same
+            // duplication precedent as scripts/translate/locales.mjs.
+            var LOCALES = ["es", "pt-br", "it", "fr", "zh-cn", "de", "ja", "ru"];
+            var locale = "en";
+            if (seg.length && LOCALES.indexOf(seg[0]) !== -1) {
+              locale = seg[0];
+              seg = seg.slice(1);
+            }
+            var target =
+              seg[0] === "posts" && seg[1]
+                ? seg[1].slice(0, 80)
+                : "page:" + (seg[0] || "home").slice(0, 70);
+            var sid = null;
+            try {
+              // Same key the velxio.dev app uses, so a reader arriving from
+              // the editor keeps one session identity across both surfaces.
+              var KEY = "velxio.pro.sessionId";
+              sid = sessionStorage.getItem(KEY);
+              if (!sid) {
+                sid =
+                  window.crypto && crypto.randomUUID
+                    ? crypto.randomUUID()
+                    : Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e12).toString(36);
+                sessionStorage.setItem(KEY, sid);
+              }
+            } catch (e) {
+              /* sessionStorage blocked — report the view without a session */
+            }
+            fetch("/api/pro/events", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              keepalive: true,
+              body: JSON.stringify({
+                events: [
+                  {
+                    kind: "engagement",
+                    session_id: sid || undefined,
+                    event: "blog_view",
+                    target: target,
+                    metadata: {
+                      path: path,
+                      locale: locale,
+                      referrer: document.referrer || undefined,
+                    },
+                    ts: Date.now(),
+                  },
+                ],
+              }),
+            }).catch(function () {});
+          } catch (e) {
+            /* never break the page for analytics */
+          }
+        }
+        document.addEventListener("astro:page-load", sendView);
+        sendView();
+      })();
+    </script>
+
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
   </body>
