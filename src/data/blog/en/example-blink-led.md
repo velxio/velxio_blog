@@ -64,6 +64,14 @@ Let's break it down:
 - **`delay(1000);`** – Another 1-second pause.
 - The `loop()` function repeats forever, so the LED blinks on and off continuously.
 
+## Try It Live
+
+You don't even need to leave this page — the exact circuit from this tutorial is embedded below. Press **Run simulation** and watch the LED blink:
+
+<div class="velxio-embed">
+  <iframe src="https://velxio.dev/embed/example/blink-led" title="Blink LED — live Velxio simulation" loading="lazy" allowfullscreen></iframe>
+</div>
+
 ## Running the Simulation
 
 To run the simulation, click the **Run** button in the editor toolbar.

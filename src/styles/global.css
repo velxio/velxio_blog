@@ -101,3 +101,32 @@ html[data-theme="dark"] {
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* ── Live simulator embeds ──────────────────────────────────────────────
+   Post bodies may include a runnable Velxio simulation:
+
+     <div class="velxio-embed">
+       <iframe src="https://velxio.dev/embed/example/<example-id>"
+               title="Live simulation" loading="lazy" allowfullscreen></iframe>
+     </div>
+
+   The wrapper owns the aspect ratio so the raw-HTML snippet in Markdown
+   stays one copy-pasteable block. lazy-loading keeps the simulator from
+   costing anything until the reader scrolls to it. */
+.velxio-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #16181d;
+}
+.velxio-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

@@ -62,6 +62,7 @@ type UIStrings = {
   prevPost: string;
   nextPost: string;
   relatedPosts: string;
+  writtenBy: string;
   shareOn: string;
   updatedLabel: string;
 
@@ -143,6 +144,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Previous Post",
     nextPost: "Next Post",
     relatedPosts: "Related posts",
+    writtenBy: "Written by",
     shareOn: "Share this post on:",
     updatedLabel: "Updated:",
     pageNotFound: "Page Not Found",
@@ -214,6 +216,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Artículo anterior",
     nextPost: "Artículo siguiente",
     relatedPosts: "Artículos relacionados",
+    writtenBy: "Escrito por",
     shareOn: "Compartir en:",
     updatedLabel: "Actualizado:",
     pageNotFound: "Página no encontrada",
@@ -284,6 +287,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Artigo anterior",
     nextPost: "Próximo artigo",
     relatedPosts: "Artigos relacionados",
+    writtenBy: "Escrito por",
     shareOn: "Compartilhar em:",
     updatedLabel: "Atualizado:",
     pageNotFound: "Página não encontrada",
@@ -354,6 +358,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Articolo precedente",
     nextPost: "Articolo successivo",
     relatedPosts: "Articoli correlati",
+    writtenBy: "Scritto da",
     shareOn: "Condividi su:",
     updatedLabel: "Aggiornato:",
     pageNotFound: "Pagina non trovata",
@@ -424,6 +429,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Article précédent",
     nextPost: "Article suivant",
     relatedPosts: "Articles liés",
+    writtenBy: "Écrit par",
     shareOn: "Partager sur :",
     updatedLabel: "Mis à jour :",
     pageNotFound: "Page introuvable",
@@ -493,6 +499,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "上一篇",
     nextPost: "下一篇",
     relatedPosts: "相关文章",
+    writtenBy: "作者",
     shareOn: "分享到：",
     updatedLabel: "更新于：",
     pageNotFound: "页面未找到",
@@ -562,6 +569,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Vorheriger Artikel",
     nextPost: "Nächster Artikel",
     relatedPosts: "Ähnliche Artikel",
+    writtenBy: "Geschrieben von",
     shareOn: "Teilen auf:",
     updatedLabel: "Aktualisiert:",
     pageNotFound: "Seite nicht gefunden",
@@ -632,6 +640,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "前の記事",
     nextPost: "次の記事",
     relatedPosts: "関連記事",
+    writtenBy: "執筆者",
     shareOn: "共有：",
     updatedLabel: "更新日：",
     pageNotFound: "ページが見つかりません",
@@ -702,6 +711,7 @@ export const UI: Record<Locale, UIStrings> = {
     prevPost: "Предыдущая статья",
     nextPost: "Следующая статья",
     relatedPosts: "Похожие статьи",
+    writtenBy: "Автор",
     shareOn: "Поделиться:",
     updatedLabel: "Обновлено:",
     pageNotFound: "Страница не найдена",

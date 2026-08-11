@@ -1,0 +1,78 @@
+---
+/**
+ * Byline card at the foot of a post: avatar (or initials badge), name,
+ * one-line bio and links, resolved from the author registry
+ * (src/data/authors.ts) via the post's `author` frontmatter string.
+ */
+import { getAuthor } from "@/data/authors";
+import { t } from "@/i18n/ui";
+import type { Locale } from "@/i18n/config";
+
+type Props = { author: string; locale: Locale };
+
+const { author, locale } = Astro.props;
+const info = getAuthor(author);
+const strings = t(locale);
+const initials = info.name
+  .split(/\s+/)
+  .map(w => w[0])
+  .slice(0, 2)
+  .join("")
+  .toUpperCase();
+---
+
+<section
+  data-pagefind-ignore
+  class="mt-12 flex items-center gap-4 rounded-lg border border-dashed border-border p-4"
+>
+  {
+    info.avatar ? (
+      <img
+        src={info.avatar}
+        alt={info.name}
+        class="h-14 w-14 flex-none rounded-full object-cover"
+        loading="lazy"
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        class="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-accent/15 text-lg font-bold text-accent"
+      >
+        {initials}
+      </span>
+    )
+  }
+  <div class="min-w-0">
+    <p class="text-xs tracking-wide uppercase opacity-70">
+      {strings.writtenBy}
+    </p>
+    <p class="font-semibold">{info.name}</p>
+    {info.bio && <p class="text-sm opacity-80">{info.bio}</p>}
+    <p class="mt-1 flex gap-4 text-sm">
+      {
+        info.github && (
+          <a
+            class="text-accent hover:underline"
+            href={info.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        )
+      }
+      {
+        info.website && (
+          <a
+            class="text-accent hover:underline"
+            href={info.website}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            velxio.dev
+          </a>
+        )
+      }
+    </p>
+  </div>
+</section>

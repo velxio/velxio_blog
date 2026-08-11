@@ -161,6 +161,35 @@ npm run translate
 
 `scripts/translate/locales.mjs` (used by Node scripts) mirrors `src/i18n/config.ts` (used by Astro). Keep them in sync — both must list the same 9 codes. Reason: importing `.ts` from plain Node scripts requires extra tooling, not worth it for a 9-item list.
 
+## Embedding a live simulation
+
+Any post can embed a runnable Velxio gallery example (raw HTML is allowed
+in Markdown; styles live in `src/styles/global.css`):
+
+```html
+<div class="velxio-embed">
+  <iframe src="https://velxio.dev/embed/example/<example-id>"
+          title="Live simulation" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+`<example-id>` is the gallery example's id (the last URL segment on
+`velxio.dev/examples/<id>`). The iframe shows a poster and does nothing
+until the reader clicks Run — cheap to include several per post. Only
+embed examples that run in-browser (AVR, RP2040/Pico, ESP32); STM32,
+Raspberry Pi 3/4/5, ESP32-CAM and MicroPython/ESP-IDF examples render an
+"Open in Velxio" card instead of running inline, which reads poorly in a
+tutorial. URLs are locale-independent — the same snippet survives
+translation untouched (the pipeline keeps URLs identical by contract).
+
+## Authors
+
+Posts sign with the `author` frontmatter string (default: "Velxio"),
+resolved against `src/data/authors.ts` into the byline card at the foot
+of each post (name, bio, links, initials badge or optional avatar in
+`public/authors/`). To add an author: add a registry entry, then set
+`author: "<key>"` in the post. Unknown keys degrade to a bare name.
+
 ## Conventions
 
 - Code style: Prettier + `prettier-plugin-astro` + `prettier-plugin-tailwindcss`. ESLint config at `eslint.config.js`.
