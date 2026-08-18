@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Hardware da Seeed Studio chega ao Velxio: placas XIAO, o Round Display, Grove e ReSpeaker no seu navegador"
 translationKey: seeed-studio-partnership
 featured: true

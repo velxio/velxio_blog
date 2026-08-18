@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Seeed Studio 硬件登陆 Velxio：XIAO 开发板、Round Display、Grove 与 ReSpeaker 尽在浏览器中"
 translationKey: seeed-studio-partnership
 featured: true

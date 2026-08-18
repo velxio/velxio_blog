@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Seeed Studio Hardware kommt zu Velxio — XIAO-Boards, das Round Display, Grove und ReSpeaker in deinem Browser"
 translationKey: seeed-studio-partnership
 featured: true

@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Seeed StudioのハードウェアがVelxioに対応 — XIAOボード、Round Display、Grove、ReSpeakerをブラウザで"
 translationKey: seeed-studio-partnership
 featured: true

@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Оборудование Seeed Studio в Velxio — платы XIAO, Round Display, Grove и ReSpeaker в вашем браузере"
 translationKey: seeed-studio-partnership
 featured: true

@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-19T10:00:00Z
+pubDatetime: 2026-08-19T08:00:00Z
 title: "M5Stack no Velxio: o Cardputer ADV e o Core executam os exemplos oficiais da M5Stack no navegador"
 translationKey: m5stack-partnership
 featured: true

@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-18T10:00:00Z
+pubDatetime: 2026-08-18T06:00:00Z
 title: "Le matériel Seeed Studio arrive sur Velxio — les cartes XIAO, le Round Display, Grove et ReSpeaker dans votre navigateur"
 translationKey: seeed-studio-partnership
 featured: true
