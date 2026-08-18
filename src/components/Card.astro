@@ -73,9 +73,13 @@ const hasImage = Boolean(imageAsset || imageRemote);
         hasImage && (
           <div
             class:list={[
-              "relative flex-none overflow-hidden rounded-md bg-muted",
-              "aspect-video",
-              layout === "row" ? "w-full sm:w-56" : "w-full",
+              "relative flex-none self-start overflow-hidden rounded-md bg-muted",
+              // 2:1 matches the 1200x600 feature images and the 1200x630
+              // OG fallback with almost no crop. self-start keeps the box
+              // from stretching to the text height in the row layout,
+              // which used to turn it into a square and crop the image.
+              "aspect-[2/1]",
+              layout === "row" ? "w-full sm:w-80" : "w-full",
             ]}
           >
             {imageAsset ? (
@@ -85,7 +89,7 @@ const hasImage = Boolean(imageAsset || imageRemote);
                 widths={[320, 480, 640]}
                 sizes={
                   layout === "row"
-                    ? "(min-width: 640px) 224px, 100vw"
+                    ? "(min-width: 640px) 320px, 100vw"
                     : "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
                 }
                 class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -97,7 +101,7 @@ const hasImage = Boolean(imageAsset || imageRemote);
                 loading="lazy"
                 decoding="async"
                 width="1200"
-                height="630"
+                height="600"
                 class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             )}
