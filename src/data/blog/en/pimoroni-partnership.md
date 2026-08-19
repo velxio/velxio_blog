@@ -13,7 +13,7 @@ tags:
   - micropython
   - announcement
 description: "Pimoroni is supporting Velxio, and three of their RP2350 boards are in the catalog: the Badger 2350, the Pico Plus 2 W and the Galactic Unicorn. The Badger even boots its real factory firmware in the browser. Here is what you can do with them today, starting from a to-do list on simulated e-paper."
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 Pimoroni makes the kind of hardware people get attached to. A Badger 2350
@@ -31,7 +31,7 @@ first one built around e-paper, and e-paper changes how a simulation
 feels: nothing animates at 60 frames per second, the screen refreshes the
 way real ink does, and what you see stays there.
 
-![The Pimoroni Badger 2350 in Velxio showing a to-do list on its e-paper screen, with the cursor on the first task](/blog/blog-shots/partners/pimoroni/feature.webp)
+![The Pimoroni Badger 2350 in Velxio showing a to-do list on its e-paper screen, with the cursor on the first task](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## A to-do list you can actually tick
 

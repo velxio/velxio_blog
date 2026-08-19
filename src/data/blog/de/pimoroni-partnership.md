@@ -13,7 +13,7 @@ tags:
   - micropython
   - ankündigung
 description: "Pimoroni unterstützt Velxio, und drei ihrer RP2350-Boards sind im Katalog — das Badger 2350, das Pico Plus 2 W und das Galactic Unicorn. Das Badger bootet sogar seine echte Werksfirmware im Browser. Hier erfährst du, was du heute damit machen kannst, angefangen bei einer To-do-Liste auf simuliertem E-Paper."
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 Pimoroni stellt Hardware her, an der man hängt. Ein Badger 2350
@@ -33,7 +33,7 @@ Simulation anfühlt — nichts animiert mit 60 Bildern pro Sekunde, der
 Bildschirm aktualisiert sich so, wie es echte Tinte tut, und was du siehst,
 bleibt dort.
 
-![Das Pimoroni Badger 2350 in Velxio mit einer To-do-Liste auf seinem E-Paper-Display und dem Cursor auf der ersten Aufgabe](/blog/blog-shots/partners/pimoroni/feature.webp)
+![Das Pimoroni Badger 2350 in Velxio mit einer To-do-Liste auf seinem E-Paper-Display und dem Cursor auf der ersten Aufgabe](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## Eine To-do-Liste, die du wirklich abhaken kannst
 

@@ -13,7 +13,7 @@ tags:
   - micropython
   - annonce
 description: "Pimoroni soutient Velxio, et trois de ses cartes RP2350 sont au catalogue — la Badger 2350, la Pico Plus 2 W et la Galactic Unicorn. La Badger démarre même son firmware d'usine réel dans le navigateur. Voici ce que vous pouvez en faire dès aujourd'hui, en commençant par une liste de tâches sur e-paper simulé."
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 Pimoroni fabrique le genre de matériel auquel on s'attache. Une Badger 2350
@@ -32,7 +32,7 @@ première construite autour de l'e-paper, et l'e-paper change la façon dont
 une simulation se ressent — rien n'anime à 60 images par seconde, l'écran
 se rafraîchit comme le fait l'encre réelle, et ce que vous voyez reste là.
 
-![Le Pimoroni Badger 2350 dans Velxio affichant une liste de tâches sur son écran e-paper, avec le curseur sur la première tâche](/blog/blog-shots/partners/pimoroni/feature.webp)
+![Le Pimoroni Badger 2350 dans Velxio affichant une liste de tâches sur son écran e-paper, avec le curseur sur la première tâche](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## Une liste de tâches que vous pouvez vraiment cocher
 

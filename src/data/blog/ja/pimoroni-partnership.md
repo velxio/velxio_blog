@@ -13,14 +13,14 @@ tags:
   - micropython
   - お知らせ
 description: "PimoroniがVelxioをサポートし、同社のRP2350搭載ボード3種がカタログに追加されました。Badger 2350、Pico Plus 2 W、Galactic Unicornです。Badgerはブラウザ上で実際の工場出荷時ファームウェアを起動することもできます。シミュレートされた電子ペーパー上のToDoリストから始めて、今日できることをご紹介します。"
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 Pimoroniは、人々が愛着を持つようなハードウェアを作っています。Badger 2350は開発キットではなく、バッジです。名前を表示できる電子ペーパー画面、前面の5つのボタン、背面のバッテリー、そしてToDoリスト、ポモドーロタイマー、レイキャスターゲームがプリインストールされたファームウェアを備えています。Pimoroniと彼らのボードをVelxioに持ち込むことについて話し合ったとき、目標は簡単に言えて、達成するのは難しいものでした。ブラウザの中のバッジは、ボタンも含めて、ストラップにつけた実際のバッジと同じように感じられるべきだ、ということです。
 
 これは、[Seeed Studio](/blog/posts/seeed-studio-partnership/)と[M5Stack](/blog/posts/m5stack-partnership/)に続く、Velxioをサポートするハードウェア企業に関するシリーズの第3回目の記事です。Pimoroniのエントリーは、電子ペーパーを中心に構築された最初のものです。電子ペーパーはシミュレーションの感触を変えます。何も毎秒60フレームでアニメーションせず、画面は実際のインクのようにリフレッシュされ、表示されたものはそこに留まり続けます。
 
-![Velxio内のPimoroni Badger 2350が電子ペーパー画面にToDoリストを表示し、カーソルが最初のタスクにある様子](/blog/blog-shots/partners/pimoroni/feature.webp)
+![Velxio内のPimoroni Badger 2350が電子ペーパー画面にToDoリストを表示し、カーソルが最初のタスクにある様子](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## 実際にチェックできるToDoリスト
 

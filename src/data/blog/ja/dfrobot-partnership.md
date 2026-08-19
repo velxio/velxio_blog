@@ -13,7 +13,7 @@ tags:
   - センサー
   - お知らせ
 description: "DFRobotがVelxioをサポート。UNIHIKER M10、HuskyLens AIカメラ、そしてGravityシリーズ（心電図、mmWave人感、COガス、pH、土壌水分、オフライン音声認識）が42のサンプルとともにカタログに登場。この記事では、シミュレートされたセンサーが何に役立つのかを、時計の例から始めて解説します。"
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 シミュレーター上のほとんどのボードは、クリーンな信号を扱います。ピンがHighになり、LEDが点灯する。DFRobotのカタログは、もう一種類の電子工作です。心拍はクリーンではありません。ガレージのCO濃度、水槽のpH、「今この部屋に誰かいるか」という問いも同様です。これらこそが、DFRobotが知られるセンサーであり、このパートナーシップがVelxioにもたらすものです。すなわち、複雑な物理世界を測定するハードウェアであり、その複雑な物理世界も、コードの実行中にドラッグできるスライダーやコントロールとしてシミュレートされるのです。
@@ -24,7 +24,7 @@ ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
 
 UNIHIKER M10は、DFRobotの教育向けシングルボードコンピューターです。前面に2.8インチのタッチスクリーン、内部に完全なLinuxシステム、第一言語としてのPython、そしてブレッドボードなしで教室が部品をクリップで取り付けられるエッジコネクタを備えています。Velxioでは、それはそのまま、スクリーンを備えた小型Linuxマシンとして起動します。
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time) を開いて、Runを押してください。これはDFRobot自身のwikiにある「システム時刻」演習です。Pythonスクリプトが内蔵スクリーンに日付と時計を描画し、毎秒更新します。シミュレーター用に調整されたものは何もありません。重要なのは、教師がすでに使っているレッスンが、公開されたまま動作するということです。そこから、他のUNIHIKERの例は教室のニーズに沿って続きます。エッジパッド上の[信号機](https://velxio.dev/example/unihiker-traffic-light)、[デジタルピアノ](https://velxio.dev/example/unihiker-digital-piano)、[触れる星空](https://velxio.dev/example/unihiker-starry-sky)、そしてwikiで教えられている方法でSIoTダッシュボードにレポートする[IoTスマートホーム](https://velxio.dev/example/unihiker-iot-smart-home)です。
 

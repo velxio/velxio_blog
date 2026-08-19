@@ -13,7 +13,7 @@ tags:
   - micropython
   - 公告
 description: "Pimoroni 正在支持 Velxio，他们的三款 RP2350 开发板已收录在目录中——Badger 2350、Pico Plus 2 W 和 Galactic Unicorn。Badger 甚至能在浏览器中启动其真实的出厂固件。以下是你现在就可以用它们做的事情，从模拟电子纸上的待办清单开始。"
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 Pimoroni 制造的硬件，是那种会让人产生感情的东西。Badger 2350
@@ -29,7 +29,7 @@ Pimoroni 制造的硬件，是那种会让人产生感情的东西。Badger 2350
 电子纸构建的，而电子纸改变了模拟的体验——没有每秒 60 帧的动画，
 屏幕像真实墨水一样刷新，你看到的内容会一直停留在那里。
 
-![Pimoroni Badger 2350 在 Velxio 中显示待办清单的电子纸屏幕，光标停留在第一个任务上](/blog/blog-shots/partners/pimoroni/feature.webp)
+![Pimoroni Badger 2350 在 Velxio 中显示待办清单的电子纸屏幕，光标停留在第一个任务上](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## 一个真正可以勾选的待办清单
 

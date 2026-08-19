@@ -13,7 +13,7 @@ tags:
   - micropython
   - anuncio
 description: "A Pimoroni está apoiando a Velxio, e três de suas placas RP2350 estão no catálogo: a Badger 2350, a Pico Plus 2 W e a Galactic Unicorn. A Badger até inicializa seu firmware real de fábrica no navegador. Veja o que você pode fazer com elas hoje, começando por uma lista de tarefas em e-paper simulado."
-ogImage: "/blog/blog-shots/partners/pimoroni/feature.webp"
+ogImage: "/blog/blog-shots/partners/pimoroni/feature-card.webp"
 ---
 
 A Pimoroni fabrica o tipo de hardware ao qual as pessoas se apegam. Uma Badger 2350
@@ -31,7 +31,7 @@ primeira construída em torno de e-paper, e o e-paper muda como uma simulação
 parece: nada anima a 60 quadros por segundo, a tela atualiza do jeito
 que a tinta real faz, e o que você vê permanece lá.
 
-![O Pimoroni Badger 2350 na Velxio mostrando uma lista de tarefas em sua tela de e-paper, com o cursor na primeira tarefa](/blog/blog-shots/partners/pimoroni/feature.webp)
+![O Pimoroni Badger 2350 na Velxio mostrando uma lista de tarefas em sua tela de e-paper, com o cursor na primeira tarefa](/blog/blog-shots/partners/pimoroni/feature-card.webp)
 
 ## Uma lista de tarefas que você pode realmente marcar
 

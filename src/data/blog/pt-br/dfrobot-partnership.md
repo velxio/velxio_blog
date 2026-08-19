@@ -13,7 +13,7 @@ tags:
   - sensores
   - anúncio
 description: "A DFRobot apoia a Velxio. O UNIHIKER M10, a câmera de IA HuskyLens e a linha Gravity (ECG, presença mmWave, gás CO, pH, umidade do solo, reconhecimento de voz offline) estão no catálogo com 42 exemplos. Este post é sobre para que serve um sensor simulado, e começa com um relógio."
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 A maioria das placas em um simulador lida com sinais limpos: um pino vai para o alto, um LED
@@ -38,7 +38,7 @@ a primeira linguagem, e conectores de borda nos quais uma sala de aula pode enca
 sem uma matriz de contatos. Na Velxio, ele inicializa como o que é, uma pequena máquina
 Linux com uma tela.
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 Abra
 [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time)

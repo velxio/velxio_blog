@@ -13,7 +13,7 @@ tags:
   - sensoren
   - ankündigung
 description: "DFRobot unterstützt Velxio. Der UNIHIKER M10, die HuskyLens-KI-Kamera und die Gravity-Serie (EKG, mmWave-Präsenz, CO-Gas, pH-Wert, Bodenfeuchte, Offline-Spracherkennung) sind mit 42 Beispielen im Katalog. Dieser Beitrag erklärt, wofür ein simulierte Sensor gut ist, und beginnt mit einer Uhr."
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 Die meisten Boards in einem Simulator arbeiten mit sauberen Signalen: Ein Pin geht auf High, eine LED leuchtet auf. DFRobots Katalog ist die andere Art von Elektronik. Ein Herzschlag ist nicht sauber. Ebenso wenig der CO-Gehalt in einer Garage, der pH-Wert eines Aquariums oder die Frage „Ist gerade jemand in diesem Raum?“. Genau das sind die Sensoren, für die DFRobot bekannt ist, und genau das bringt diese Partnerschaft zu Velxio: Hardware, die die unordentliche physische Welt misst, wobei auch die unordentliche physische Welt simuliert wird — als Regler und Bedienelemente, die du ziehen kannst, während dein Code läuft.
@@ -24,7 +24,7 @@ Dies ist der vierte Beitrag unserer Serie über die Unternehmen, die Velxio unte
 
 Der UNIHIKER M10 ist DFRobots Einplatinencomputer für die Bildung: ein 2,8-Zoll-Touchscreen auf der Vorderseite, ein vollwertiges Linux-System im Inneren, Python als erste Sprache und Edge-Connectors, an die ein Klassenzimmer Dinge anschließen kann, ohne ein Breadboard zu verwenden. In Velxio bootet er als das, was er ist: ein kleiner Linux-Rechner mit Bildschirm.
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 Öffne [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time) und drücke Run. Dies ist DFRobots eigene „Systemzeit“-Übung aus ihrem Wiki: Ein Python-Skript zeichnet Datum und Uhrzeit auf dem integrierten Bildschirm und aktualisiert sie einmal pro Sekunde. Nichts davon wurde für den Simulator angepasst; der Punkt ist, dass die Lektion, die ein Lehrer bereits verwendet, genau so funktioniert, wie sie veröffentlicht wurde. Von dort aus gehen die anderen UNIHIKER-Beispiele dorthin, wo ein Klassenzimmer hingeht: eine [Ampel](https://velxio.dev/example/unihiker-traffic-light) auf den Edge-Pads, ein [digitales Klavier](https://velxio.dev/example/unihiker-digital-piano), ein [berührbarer Sternenhimmel](https://velxio.dev/example/unihiker-starry-sky) und ein [IoT-Smart-Home](https://velxio.dev/example/unihiker-iot-smart-home), das in das SIoT-Dashboard berichtet, so wie es das Wiki lehrt.
 

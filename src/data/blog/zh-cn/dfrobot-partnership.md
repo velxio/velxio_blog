@@ -13,7 +13,7 @@ tags:
   - 传感器
   - 公告
 description: "DFRobot 支持 Velxio。他们的 UNIHIKER M10、HuskyLens AI 摄像头以及 Gravity 系列（ECG、毫米波存在检测、CO 气体、pH、土壤湿度、离线语音识别）已收录在目录中，并附带 42 个示例。本文探讨模拟传感器的用途，并从一块时钟开始。"
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 大多数模拟器中的开发板处理的是干净信号：引脚拉高，LED 亮起。而 DFRobot 的产品目录属于另一种电子设备。心跳并不干净，车库中的 CO 浓度、水族箱的 pH 值，或者“此刻房间里是否有人”这个问题也同样不干净。这些正是 DFRobot 所擅长的传感器类型，也是这次合作带给 Velxio 的东西：测量混乱物理世界的硬件，同时将混乱的物理世界也模拟出来，以滑块和控制器的形式，让你在代码运行时可以拖动它们。
@@ -24,7 +24,7 @@ ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
 
 UNIHIKER M10 是 DFRobot 面向教育领域的单板计算机：正面是一块 2.8 英寸触摸屏，内部是一个完整的 Linux 系统，Python 是首选语言，边缘连接器让教室里的学生无需面包板即可直接夹上元件。在 Velxio 中，它启动后就是它本来的样子——一台带屏幕的小型 Linux 机器。
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 打开 [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time) 并点击运行。这是 DFRobot 官方 wiki 中的“系统时间”练习：一个 Python 脚本在内置屏幕上绘制日期和时钟，并每秒刷新一次。它没有为模拟器做任何改编；关键在于，教师已经在使用的课程可以按原样运行。从这里开始，其他 UNIHIKER 示例也跟随课堂的节奏：边缘引脚上的[交通灯](https://velxio.dev/example/unihiker-traffic-light)、[数字钢琴](https://velxio.dev/example/unihiker-digital-piano)、[可触摸的星空](https://velxio.dev/example/unihiker-starry-sky)，以及一个按照 wiki 教学方式向 SIoT 仪表盘上报数据的 [IoT 智能家居](https://velxio.dev/example/unihiker-iot-smart-home)。
 

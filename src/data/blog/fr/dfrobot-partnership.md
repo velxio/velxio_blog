@@ -13,7 +13,7 @@ tags:
   - capteurs
   - annonce
 description: "DFRobot soutient Velxio. Leur UNIHIKER M10, la caméra IA HuskyLens et la gamme Gravity (ECG, présence mmWave, gaz CO, pH, humidité du sol, reconnaissance vocale hors ligne) sont au catalogue avec 42 exemples. Cet article explique à quoi sert un capteur simulé, et il commence par une horloge."
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 La plupart des cartes dans un simulateur traitent des signaux propres — une broche passe à l'état haut, une LED s'allume. Le catalogue de DFRobot est l'autre genre d'électronique. Un battement de cœur n'est pas propre. Pas plus que le niveau de CO dans un garage, le pH d'un aquarium, ou la question « y a-t-il quelqu'un dans cette pièce en ce moment ? ». Ce sont précisément les capteurs pour lesquels DFRobot est connu, et c'est ce que ce partenariat apporte à Velxio — du matériel qui mesure le monde physique désordonné, avec le monde physique désordonné également simulé, sous forme de curseurs et de contrôles que vous pouvez faire glisser pendant que votre code s'exécute.
@@ -24,7 +24,7 @@ Ceci est le quatrième article de notre série sur les entreprises qui soutienne
 
 Le UNIHIKER M10 est l'ordinateur à carte unique de DFRobot pour l'éducation — un écran tactile de 2,8 pouces à l'avant, un système Linux complet à l'intérieur, Python comme premier langage, et des connecteurs sur les bords sur lesquels une salle de classe peut clipser des choses sans plaque d'essai. Dans Velxio, il démarre comme ce qu'il est — une petite machine Linux avec un écran.
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 Ouvrez [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time) et appuyez sur Run. C'est l'exercice « system time » de DFRobot tiré de leur wiki — un script Python dessine la date et une horloge sur l'écran intégré et l'actualise une fois par seconde. Rien n'a été adapté pour le simulateur — le but est que la leçon qu'un enseignant utilise déjà fonctionne telle quelle. De là, les autres exemples UNIHIKER suivent les besoins d'une salle de classe — un [feu de signalisation](https://velxio.dev/example/unihiker-traffic-light) sur les pads de bord, un [piano numérique](https://velxio.dev/example/unihiker-digital-piano), un [ciel étoilé que l'on peut toucher](https://velxio.dev/example/unihiker-starry-sky), et une [maison intelligente IoT](https://velxio.dev/example/unihiker-iot-smart-home) qui se connecte au tableau de bord SIoT, comme l'enseigne le wiki.
 

@@ -13,7 +13,7 @@ tags:
   - датчики
   - анонс
 description: "DFRobot поддерживает Velxio. Их UNIHIKER M10, AI-камера HuskyLens и линейка Gravity (ЭКГ, датчик присутствия mmWave, датчик CO, pH, влажность почвы, офлайн-распознавание речи) доступны в каталоге с 42 примерами. Этот пост о том, зачем нужен симулированный датчик, и начинается он с часов."
-ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
+ogImage: "/blog/blog-shots/partners/dfrobot/feature-card.webp"
 ---
 
 Большинство плат в симуляторе работают с чистыми сигналами: пин переходит в высокое состояние, светодиод загорается. Каталог DFRobot — это электроника другого рода. Сердечный ритм не бывает чистым. Как и уровень CO в гараже, pH аквариума или вопрос «есть ли кто-то в этой комнате прямо сейчас». Именно такие датчики и делают DFRobot известными, и именно их это партнёрство приносит в Velxio: оборудование, которое измеряет сложный физический мир, причём сам сложный физический мир тоже симулируется — в виде ползунков и элементов управления, которые можно перетаскивать, пока ваш код выполняется.
@@ -24,7 +24,7 @@ ogImage: "/blog/blog-shots/partners/dfrobot/feature.webp"
 
 UNIHIKER M10 — это одноплатный компьютер DFRobot для образования: 2,8-дюймовый сенсорный экран спереди, полноценная Linux-система внутри, Python как первый язык и краевые разъёмы, к которым класс может подключать компоненты без макетной платы. В Velxio он загружается как то, чем он является, — небольшой Linux-компьютер с экраном.
 
-![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature.webp)
+![The DFRobot UNIHIKER M10 and the HuskyLens AI camera as they appear on the Velxio canvas](/blog/blog-shots/partners/dfrobot/feature-card.webp)
 
 Откройте [velxio.dev/example/unihiker-system-time](https://velxio.dev/example/unihiker-system-time) и нажмите Run. Это собственное упражнение DFRobot «системное время» из их вики: Python-скрипт рисует дату и часы на встроенном экране и обновляет их раз в секунду. Ничего не было адаптировано для симулятора; суть в том, что урок, который учитель уже использует, работает как опубликованный. Отсюда другие примеры UNIHIKER идут туда, куда идёт класс: [светофор](https://velxio.dev/example/unihiker-traffic-light) на краевых контактах, [цифровое пианино](https://velxio.dev/example/unihiker-digital-piano), [звёздное небо, которого можно касаться](https://velxio.dev/example/unihiker-starry-sky) и [IoT-умный дом](https://velxio.dev/example/unihiker-iot-smart-home), который отправляет данные в панель SIoT, как учит вики.
 
