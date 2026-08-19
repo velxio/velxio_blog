@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-08-19T08:00:00Z
+pubDatetime: 2026-08-19T00:30:00Z
 title: "Velxio 中的 M5Stack：Cardputer ADV 和 Core 在浏览器中运行 M5Stack 官方示例"
 translationKey: m5stack-partnership
 featured: true
