@@ -33,6 +33,8 @@ your sketch connects to the network it actually names:
 WiFi.begin("HomeNet", "");   // the SSID on your Access Point part
 ```
 
+![Serial monitor: the scan lists only HomeNet, then the board connects and gets an IP](/blog/blog-shots/features/custom-wifi/serial.webp)
+
 No rewriting, no demo networks. The SSID you type is the SSID that exists. And
 because the canvas defines the airspace, a scan sees exactly what you put
 there — add several access points to build and test a network-selection UI,
