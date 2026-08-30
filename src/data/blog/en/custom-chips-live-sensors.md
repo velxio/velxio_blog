@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-08-30T12:00:00Z
-title: "Custom chips grow up: one editor, live sensor sliders, Wokwi compatibility"
+title: "Custom chips grow up: one editor, live sensor sliders, a personal chip library"
 translationKey: custom-chips-live-sensors
 featured: true
 draft: false
@@ -9,10 +9,9 @@ tags:
   - announcement
   - custom-chips
   - sensors
-  - wokwi
   - ai
   - pro
-description: "Custom chips now live in the regular editor as chip.c and chip.json, sensors you build get sliders that work while the simulation runs, chips written for Wokwi compile unchanged — and Pro users can save chips to a personal library and reuse them anywhere."
+description: "Custom chips now live in the regular editor as chip.c and chip.json, sensors you build get sliders that work while the simulation runs — and Pro users can save chips to a personal library and reuse them anywhere."
 ---
 
 Custom chips have been one of Velxio's quiet superpowers: when the part you
@@ -31,8 +30,6 @@ edited in the same Monaco editor as your sketch, with JSON-schema
 validation on the manifest as you type. Press **Run** and the chip
 recompiles whenever its source changed; a per-chip compile button gives
 you the fast loop when you're iterating on the C alone.
-
-If you've used custom chips on Wokwi, this is exactly the flow you know.
 
 ## Sensors you can drive while the simulation runs
 
@@ -55,16 +52,6 @@ ADCs too, so `analogRead(A0)` follows your slider in real time.
 
 Any existing chip whose attributes declare `min` and `max` gets sliders
 automatically — no manifest change needed.
-
-## Wokwi chips compile unchanged
-
-Velxio's chip API is a clean-room design, but as of today it is
-**source-compatible with the documented Wokwi chips C API**.
-`#include "wokwi-api.h"` resolves to a compatibility header that maps
-every documented symbol onto the native API at compile time — `chip_init`,
-config-struct `pin_watch` and `timer_init`, microsecond timers, all of it.
-Wokwi project zips import with their custom chips attached and wires
-intact, and exports write the same layout back.
 
 ## My Chips: build once, reuse everywhere
 
@@ -89,4 +76,4 @@ The SDK — header, compatibility layer, and a growing collection of
 open-source chips including our clean-room retro CPU family — lives at
 [github.com/velxio/velxio-chips](https://github.com/velxio/velxio-chips).
 The docs have the full story: getting started, programmable sensors,
-Wokwi migration and the complete API reference.
+My Chips and the complete API reference.
