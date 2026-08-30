@@ -43,4 +43,4 @@ description: "自定义芯片现在作为 chip.c 和 chip.json 文件存在于�
 
 向应用内代理请求“一个带有滑块、可在仿真期间移动的 CO2 传感器”，它就能构建一个——整个发布始于我们观察它在完成这一任务时的失败。代理的芯片知识存在错误，导致生成无引脚、惰性的芯片；这已修复，服务器现在会在每条导线上验证芯片引脚，并且代理可以将芯片保存到“我的芯片”并复用它们。通过 [MCP 桥接](/blog/connect-ai-agent) 连接的外部代理也获得相同的能力，包括服务器端编译工具。
 
-SDK——头文件、兼容层以及不断增长的开源芯片集合（包括我们的洁净室复古 CPU 系列）——位于 [github.com/velxio/velxio-chips](https://github.com/velxio/velxio-chips)。文档中有完整介绍：入门指南、可编程传感器、我的芯片以及完整的 API 参考。
+SDK——`velxio-chip.h` 头文件以及不断增长的开源芯片集合（包括我们的洁净室复古 CPU 系列）——位于 [github.com/velxio/velxio-chips](https://github.com/velxio/velxio-chips)。文档中有完整介绍：入门指南、可编程传感器、我的芯片以及完整的 API 参考。

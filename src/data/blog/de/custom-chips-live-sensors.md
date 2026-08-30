@@ -74,7 +74,7 @@ wiederverwenden. Externe Agenten, die über die
 [MCP-Brücke](/blog/connect-ai-agent) verbunden sind, erhalten dieselben
 Fähigkeiten, einschließlich eines serverseitigen Kompilierwerkzeugs.
 
-Das SDK — Header, Kompatibilitätsschicht und eine wachsende Sammlung von
+Das SDK — der `velxio-chip.h`-Header und eine wachsende Sammlung von
 Open-Source-Chips, einschließlich unserer Clean-Room-Retro-CPU-Familie —
 befindet sich unter
 [github.com/velxio/velxio-chips](https://github.com/velxio/velxio-chips).

@@ -72,7 +72,7 @@ Chips and reuse them. External agents connected over the
 [MCP bridge](/blog/connect-ai-agent) get the same powers, including a
 server-side compile tool.
 
-The SDK — header, compatibility layer, and a growing collection of
+The SDK — the `velxio-chip.h` header and a growing collection of
 open-source chips including our clean-room retro CPU family — lives at
 [github.com/velxio/velxio-chips](https://github.com/velxio/velxio-chips).
 The docs have the full story: getting started, programmable sensors,
