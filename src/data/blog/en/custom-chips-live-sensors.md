@@ -33,7 +33,11 @@ you the fast loop when you're iterating on the C alone.
 
 ## Sensors you can drive while the simulation runs
 
-A custom chip can now declare **live controls** in its manifest:
+Testing a threshold used to mean editing a constant, recompiling, and
+watching one number go by. Now you drag a slider and watch the firmware
+react, the way you would wave a lighter under a real sensor.
+
+A custom chip declares **live controls** in its manifest:
 
 ```json
 "controls": [
@@ -42,16 +46,59 @@ A custom chip can now declare **live controls** in its manifest:
 ]
 ```
 
-Each control drives the attribute with the same id. Click the chip while
-the simulation runs, drag the slider, and `vx_attr_read` returns the new
-value instantly — no recompile, no restart. The gallery ships two
-templates built this way: a **CO2 sensor** whose analog output tracks a
-ppm slider, and an **I2C environment sensor** with temperature and
-humidity sliders behind a register map. Chip DAC outputs now reach board
-ADCs too, so `analogRead(A0)` follows your slider in real time.
+Each control drives the attribute with the same id. The chip reads it
+back wherever the value is actually needed:
 
-Any existing chip whose attributes declare `min` and `max` gets sliders
-automatically — no manifest change needed.
+```c
+static void on_tick(void *user_data) {
+  double ppm = vx_attr_read(S.ppm);            /* the slider, right now */
+  double volts = (ppm - 400.0) / 4600.0 * 5.0; /* 400..5000 ppm -> 0..5 V */
+  vx_pin_dac_write(S.out, volts);
+}
+
+void chip_setup(void) {
+  S.out   = vx_pin_register("OUT", VX_ANALOG);
+  S.ppm   = vx_attr_register("ppm", 1000);
+  S.timer = vx_timer_create(on_tick, 0);
+  vx_timer_start(S.timer, 50000000ULL, true);  /* 50 ms, in nanoseconds */
+  on_tick(0);
+}
+```
+
+That is the entire sensor. Wire `OUT` to `A0`, press Run, click the chip,
+and `analogRead(A0)` follows the slider with no recompile and no restart.
+Chip DAC outputs now reach board ADCs, which is what makes the analog
+path work end to end.
+
+The one rule: **re-read the attribute where you use it**. Cache it in
+`chip_setup` and the slider will appear, move, and do nothing at all.
+
+Digital sensors work the same way, you just sample somewhere else. An I2C
+sensor latches its registers when the master opens a read, so a slider
+moved between two transactions shows up on the very next one, with no
+torn values halfway through a 16-bit register.
+
+Adding a custom chip now opens a dialog of ready-made templates, two of
+which are built exactly this way: a **CO2 sensor** whose analog output
+tracks a ppm slider, and an **I2C environment sensor** with temperature
+and humidity sliders behind a register map at `0x44`. Start from either,
+or from blank.
+
+And if you already wrote chips before any of this existed: **any
+attribute that declares `min` and `max` gets a slider automatically**, no
+manifest change needed. Go click one of your old chips mid-run.
+
+All of it is free, on every plan: writing the chip, compiling it, running
+it, and dragging the sliders. What we charge for is having the AI write
+the part for you, and the My Chips library that keeps it on the server
+for reuse across projects.
+
+Full walkthroughs, both sensors from empty file to serial output, plus
+every field you can put in `controls`, are in
+[Programmable sensors](https://velxio.dev/docs/custom-chips/programmable-sensors/).
+Or open them straight in the editor:
+[CO2 sensor](https://velxio.dev/example/co2-sensor-live-slider) and
+[I2C env sensor](https://velxio.dev/example/i2c-env-sensor-live-sliders).
 
 ## My Chips: build once, reuse everywhere
 
