@@ -225,22 +225,50 @@ const structuredData = {
       })();
     </script>
 
-    <!-- Theme bootstrap. Velxio.dev is dark-first, so the blog defaults
-         to dark when the user has no saved preference and no OS hint. -->
+    <!-- Theme bootstrap, shared with the rest of velxio.dev.
+         The simulator, this blog and the docs portal are three separate
+         builds on ONE origin, so they share a localStorage jar and can share
+         one preference:
+
+           velxio-theme = "dark" | "light" | "system"
+           unset        -> dark, whatever the OS says
+
+         Velxio is dark-first, so an unset preference is dark rather than
+         whatever prefers-color-scheme reports; "system" is a mode the reader
+         opts into. The two legacy keys are still read (a reader who last set
+         a theme before this landed keeps it) and still written, so each
+         site's own toggle shows the right state. -->
     <script is:inline>
       (function () {
-        const initialColorScheme = "dark";
-        const currentTheme = localStorage.getItem("theme");
-        function getPreferTheme() {
-          if (currentTheme) return currentTheme;
-          if (initialColorScheme) return initialColorScheme;
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+        const read = key => {
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
+        };
+        const isMode = v => v === "dark" || v === "light" || v === "system";
+
+        let mode = read("velxio-theme");
+        if (!isMode(mode)) {
+          const starlight = read("starlight-theme"); // docs portal
+          const legacy = read("theme"); // this blog, before the shared key
+          if (starlight === "auto") mode = "system";
+          else if (isMode(starlight)) mode = starlight;
+          else if (legacy === "dark" || legacy === "light") mode = legacy;
+          else mode = "dark";
         }
-        const themeValue = getPreferTheme();
+
+        const themeValue =
+          mode === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : mode;
+
         document.firstElementChild?.setAttribute("data-theme", themeValue);
         window.theme = {
+          mode: mode,
           themeValue: themeValue,
           getTheme: () => window.theme.themeValue,
           setTheme: val => {
