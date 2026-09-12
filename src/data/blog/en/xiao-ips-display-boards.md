@@ -128,13 +128,16 @@ the sketch came from, and one `#include` that the core already provides is
 removed. Running them found two real problems in **Seeed_GFX2 1.0.0**, the
 graphics library these boards ship with.
 
-**It does not build on a case-sensitive filesystem.** Two `#include`
-lines in the library's product catalogue ask for `XIAO_ePaper_Boards.h`
-and `reTerminal_ePaper_Boards.h`, while the files are spelled `EPaper`.
-On macOS and Windows that resolves; on Linux — which is what a compile
-farm runs — every sketch that touches the library stops with "No such
-file or directory". It is still on upstream's main branch today. Velxio
-repairs the two lines when it fetches the library, so the examples build.
+**It does not build on a case-sensitive filesystem.** The library's
+product catalogue includes `XIAO_ePaper_Boards.h` and
+`reTerminal_ePaper_Boards.h`, while the files are spelled `EPaper` — and
+each of those two headers then names its own config header the same wrong
+way, so the second pair only surfaces once you have fixed the first. Four
+`#include` lines in three files. On macOS and Windows that resolves; on
+Linux — which is what a compile farm runs — every sketch that touches the
+library stops with "No such file or directory". It is still on upstream's
+main branch today. Velxio repairs the four lines when it fetches the
+library, so the examples build.
 
 **The 1.14 inch panel config has the colour order wrong.** The library
 configures that board as RGB; the panel is wired BGR. Seeed know — their
