@@ -12,7 +12,7 @@ tags:
   - nrf52840
   - display
   - partners
-description: "Seeed announced three XIAO IPS Display boards on 8 September. They are now in Velxio with nine of Seeed's own example sketches, running on a new in-browser nRF52840 engine — the panel, the buttons, the IMU, the touch glass and the microSD card. Running the vendor's own code also turned up two bugs in the display library."
+description: "Seeed announced three XIAO IPS Display boards on 8 September. They are now in Velxio with fifteen of Seeed's own example sketches, running on a new in-browser nRF52840 engine — the panel, the buttons, the IMU, the touch glass and the microSD card, on a board drawn front and back like the one on your desk. Running the vendor's own code also turned up two bugs in the display library."
 ogImage: "/blog/blog-shots/features/xiao-ips-display/xiao-147-board.webp"
 ---
 
@@ -24,7 +24,11 @@ fingertip.
 
 They are in Velxio now. You can open one, press Run, and watch Seeed's
 own demo firmware draw on the glass — without ordering a board, and on
-the free plan.
+the free plan. The board on the canvas is drawn the way Seeed photographs
+it, front and back: the glass, the USR buttons and the microphone on one
+face; the XIAO nRF52840 Plus soldered on, the battery socket, the power
+switch, the card slot or the Grove port, and the pads you can wire, on
+the other.
 
 ![The XIAO 1.47 inch IPS Touch Display: the assembled board showing its factory dashboard on the left and the back of the carrier with the XIAO nRF52840 Plus, battery connector and microSD slot on the right, held in a hand](/blog/blog-shots/features/xiao-ips-display/xiao-147-board.webp)
 
@@ -96,11 +100,13 @@ these boards worth simulating is everything else on them, and all of it is
 wired to something you can move with the mouse.
 
 **The IMU.** Seeed's _Electronic Quicksand_ demo drops a few hundred
-grains of sand and lets them fall whichever way the board is tilted. Open
-the accelerometer pad from the board's right-click menu, tip it, and the
+grains of sand and lets them fall whichever way the board is tilted. Press
+**Sensors** on the canvas toolbar, drag the dot on the Tilt pad, and the
 sand runs into the corner. The LSM6DS3TR-C answers on I2C at its real
 address and at the sensitivity its datasheet specifies, so the numbers
-the sketch converts are the numbers the part would give it.
+the sketch converts are the numbers the part would give it. The same pad
+now drives the IMU on the bare XIAO nRF52840 Sense, MG24 Sense and
+nRF54L15 Sense, which carry the same part.
 
 **The touch glass.** On the 1.47 inch board, the capacitive controller
 answers the same 14-byte report Seeed's driver reads, with its interrupt
@@ -115,15 +121,16 @@ drop your own in through the board's SD Card panel.
 **The battery.** This one is the nicest surprise. Seeed's battery demo
 does not trust a static voltage — on USB, the charger's own node can look
 like a cell — so it learns a USB-only baseline first and only declares a
-battery present after a sustained drop. Move the battery slider down a
-tenth of a volt and watch the sketch's state machine make up its mind.
+battery present after a sustained drop. Move the battery slider in the
+same Sensors panel down a tenth of a volt and watch the sketch's state
+machine make up its mind.
 
 ![The 0.96 inch panel emulated, showing Seeed's battery demo after the slider dropped: a green battery icon, 52 percent, 3.80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
 
 ## What running the vendor's code turned up
 
-Eight of the nine gallery examples are Seeed's own files, changed in only
-two ways: the porting note at the top becomes a short header saying where
+Fourteen of the fifteen gallery examples are Seeed's own files, changed in
+only two ways: the porting note at the top becomes a short header saying where
 the sketch came from, and one `#include` that the core already provides is
 removed. Running them found two real problems in **Seeed_GFX2 1.0.0**, the
 graphics library these boards ship with.
@@ -182,12 +189,18 @@ nothing is worse than one that says so:
 - [GraphicTest](https://velxio.dev/example/xiao-114-graphictest)
 - [Grove SHT31 on the I2C connector](https://velxio.dev/example/xiao-114-grove-sht31)
 - [The three user buttons](https://velxio.dev/example/xiao-114-buttons)
+- [Battery status](https://velxio.dev/example/xiao-114-battery)
+- [Electronic Quicksand (the IMU)](https://velxio.dev/example/xiao-114-quicksand)
 
 **XIAO 1.47" IPS Touch Display**
 
 - [GraphicTest](https://velxio.dev/example/xiao-147-graphictest)
 - [Touch Circle](https://velxio.dev/example/xiao-147-touch-circle)
 - [Read text off the microSD](https://velxio.dev/example/xiao-147-sd-text)
+- [Battery status](https://velxio.dev/example/xiao-147-battery)
+- [Electronic Quicksand (the IMU)](https://velxio.dev/example/xiao-147-quicksand)
+- [The panel demo](https://velxio.dev/example/xiao-147-panel-demo)
+- [LCD-only diagnostic](https://velxio.dev/example/xiao-147-lcd-diagnostic)
 
 The boards are on Seeed's store — the
 [0.96 inch](https://www.seeedstudio.com/0-96-Inch-Display-Powered-by-XIAO-nRF52840-Plus-p-6992.html),
