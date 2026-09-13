@@ -11,6 +11,7 @@
 const DEFAULT_BASE_URL = "https://api.deepseek.com";
 const DEFAULT_MODEL = "deepseek-chat";
 const DEFAULT_TIMEOUT_MS = 240_000;
+const DEFAULT_MAX_TOKENS = 8192; // deepseek-chat output ceiling
 
 export class DeepSeekError extends Error {
   /**
@@ -66,6 +67,10 @@ export async function callDeepSeek({
         // Single-turn translation. `temperature: 0` keeps the model from
         // creatively reformatting markdown — empirically critical here.
         temperature: 0,
+        // A long post in a token-heavy locale (ru, ja) overflows the
+        // provider's 4096-token default and the truncated tail used to be
+        // saved as a finished translation. Ask for the model's maximum.
+        max_tokens: Number(process.env.DEEPSEEK_MAX_TOKENS) || DEFAULT_MAX_TOKENS,
         messages: [{ role: "user", content: prompt }],
         stream: false,
       }),
@@ -95,6 +100,9 @@ export async function callDeepSeek({
   const content = payload?.choices?.[0]?.message?.content;
   if (typeof content !== "string" || content.length === 0) {
     throw new DeepSeekError(`empty completion`, { body: text });
+  }
+  if (payload?.choices?.[0]?.finish_reason === "length") {
+    throw new DeepSeekError(`completion truncated at max_tokens`, { body: text });
   }
   return content;
 }

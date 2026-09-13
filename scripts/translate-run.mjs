@@ -37,6 +37,7 @@ import {
 import {
   extractField,
   hasValidFrontmatter,
+  splitFrontmatter,
   strictParseFrontmatter,
 } from "./translate/parse.mjs";
 import { buildPrompt } from "./translate/prompt.mjs";
@@ -116,6 +117,43 @@ async function tryProvider(name, prompt, sourceKey) {
   return cleaned;
 }
 
+/**
+ * A long post in a token-heavy locale (Russian, Japanese) overflows the
+ * provider's output ceiling and the tail of the translation is lost. Above
+ * CHUNK_CHARS characters the body is split at second-level headings into
+ * pieces that each fit comfortably, every piece is sent with the real
+ * frontmatter in front (so the prompt and the validation stay the same),
+ * and the pieces are joined back with the frontmatter of the first one.
+ */
+const CHUNK_CHARS = Number(process.env.TRANSLATE_CHUNK_CHARS) || 9000;
+
+function chunkSource(content) {
+  if (content.length <= CHUNK_CHARS) return [content];
+  const { frontmatter, body } = splitFrontmatter(content);
+  if (frontmatter === null) return [content];
+  const fm = `---\n${frontmatter}\n---\n`;
+  const sections = body.split(/^(?=## )/m);
+  const chunks = [];
+  let current = "";
+  for (const section of sections) {
+    if (current && current.length + section.length > CHUNK_CHARS) {
+      chunks.push(current);
+      current = "";
+    }
+    current += section;
+  }
+  if (current) chunks.push(current);
+  return chunks.map(c => fm + c);
+}
+
+function joinChunks(translatedChunks) {
+  const [first, ...rest] = translatedChunks;
+  const tail = rest.map(c => splitFrontmatter(c).body.replace(/^\n+/, ""));
+  return [first.replace(/\n+$/, "\n"), ...tail]
+    .map(t => (t.endsWith("\n") ? t : t + "\n"))
+    .join("\n");
+}
+
 async function main() {
   const order = (process.env.LLM_ORDER || "deepseek,gemini")
     .split(",")
@@ -163,34 +201,44 @@ async function main() {
     process.exit(1);
   }
 
-  const prompt = buildPrompt({
-    sourceLocale: job.sourceLocale,
-    targetLocale: job.targetLocale,
-    content: sourceContent,
-  });
-
-  let translated = null;
-  let providerUsed = null;
-  const errors = [];
-  for (const name of configured) {
-    try {
-      translated = await tryProvider(name, prompt, sourceKey);
-      providerUsed = name;
-      break;
-    } catch (err) {
-      const detail =
-        err instanceof DeepSeekError && err.status
-          ? `HTTP ${err.status}`
-          : err.message;
-      errors.push(`${name}: ${detail}`);
-      console.warn(`  ! ${name} failed (${detail}), falling through`);
-    }
+  const chunks = chunkSource(sourceContent);
+  if (chunks.length > 1) {
+    console.log(`  source is ${sourceContent.length} chars, translating in ${chunks.length} chunks`);
   }
 
-  if (!translated) {
+  let providerUsed = null;
+  const errors = [];
+  const translatedChunks = [];
+  for (const [index, chunk] of chunks.entries()) {
+    const prompt = buildPrompt({
+      sourceLocale: job.sourceLocale,
+      targetLocale: job.targetLocale,
+      content: chunk,
+    });
+    let translatedChunk = null;
+    for (const name of configured) {
+      try {
+        translatedChunk = await tryProvider(name, prompt, sourceKey);
+        providerUsed = name;
+        break;
+      } catch (err) {
+        const detail =
+          err instanceof DeepSeekError && err.status
+            ? `HTTP ${err.status}`
+            : err.message;
+        errors.push(`${name} (chunk ${index + 1}/${chunks.length}): ${detail}`);
+        console.warn(`  ! ${name} failed on chunk ${index + 1} (${detail}), falling through`);
+      }
+    }
+    if (!translatedChunk) break;
+    translatedChunks.push(translatedChunk);
+  }
+
+  if (translatedChunks.length !== chunks.length) {
     await failJob(queue, job, `all providers failed [${errors.join(" | ")}]`);
     process.exit(1);
   }
+  const translated = joinChunks(translatedChunks);
 
   await mkdir(dirname(job.targetFile), { recursive: true });
   await writeFile(job.targetFile, translated, "utf8");
