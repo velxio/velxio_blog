@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-09-14T09:00:00Z
+pubDatetime: 2026-09-13T23:00:00Z
 title: "Construindo um jogo de corrida 3D estilo OutRun para o ESP32-S3 sem um Z-buffer"
 translationKey: esp32-s3-3d-racing-game
 featured: true

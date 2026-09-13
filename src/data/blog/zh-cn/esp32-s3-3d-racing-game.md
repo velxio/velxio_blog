@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-09-14T09:00:00Z
+pubDatetime: 2026-09-13T23:00:00Z
 title: "在没有 Z 缓冲的情况下为 ESP32-S3 打造一款 OutRun 风格的 3D 赛车游戏"
 translationKey: esp32-s3-3d-racing-game
 featured: true
