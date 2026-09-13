@@ -1,10 +1,10 @@
 ---
 author: Velxio
-pubDatetime: 2026-09-12T09:00:00Z
+pubDatetime: 2026-09-13T23:37:54Z
 title: "Seeed's new XIAO IPS Display boards, running in your browser days after launch"
 translationKey: xiao-ips-display-boards
 featured: true
-draft: true
+draft: false
 tags:
   - announcement
   - seeed-studio
