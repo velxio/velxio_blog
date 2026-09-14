@@ -4,7 +4,7 @@ pubDatetime: 2026-09-14T09:00:00Z
 title: "222 Seeed Grove modules now run in the browser"
 translationKey: grove-modules-in-the-browser
 featured: true
-draft: true
+draft: false
 tags:
   - announcement
   - seeed-studio
