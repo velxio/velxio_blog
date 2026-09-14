@@ -58,7 +58,7 @@ coisas acontecendo por dentro.
 
 ## O que o navegador realmente desenha
 
-![Três painéis emulados lado a lado: o de 0,96 polegada rodando o Electronic Quicksand da Seeed com grãos acumulados em um canto, o de 1,14 polegada mostrando as barras coloridas do GraphicTest, e o de 1,47 polegada rodando o Touch Circle com nove círculos brancos onde um dedo tocou](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![Três painéis emulados lado a lado: o de 0,96 polegada rodando o Electronic Quicksand da Seeed com grãos acumulados em um canto, o de 1,14 polegada mostrando as barras coloridas do GraphicTest, e o de 1,47 polegada rodando o Touch Circle com nove círculos brancos onde um dedo tocou](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Essas três imagens não são mock-ups. Cada uma é o frame buffer de um
 controlador de display emulado, preenchido pelo próprio firmware compilado
@@ -130,7 +130,7 @@ somente-USB e só declara uma bateria presente após uma queda sustentada.
 Mova o slider de bateria no mesmo painel Sensors uma décima de volt para
 baixo e veja a máquina de estados do sketch se decidir.
 
-![O painel de 0,96 polegada emulado, mostrando a demo de bateria da Seeed após o slider cair: um ícone de bateria verde, 52 por cento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![O painel de 0,96 polegada emulado, mostrando a demo de bateria da Seeed após o slider cair: um ícone de bateria verde, 52 por cento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## O que rodar o código do fabricante revelou
 

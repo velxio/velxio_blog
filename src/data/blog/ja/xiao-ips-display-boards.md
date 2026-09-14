@@ -38,7 +38,7 @@ ogImage: "/blog/blog-shots/features/xiao-ips-display/xiao-147-board.webp"
 
 ## ブラウザが実際に描いているもの
 
-![3つのエミュレートされたパネルが並んでいる。0.96インチはSeeedのElectronic Quicksandを実行し砂粒が一角に積もり、1.14インチはGraphicTestのカラーバーを表示し、1.47インチはTouch Circleを実行し指でタップした場所に9つの白い円が描かれている](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![3つのエミュレートされたパネルが並んでいる。0.96インチはSeeedのElectronic Quicksandを実行し砂粒が一角に積もり、1.14インチはGraphicTestのカラーバーを表示し、1.47インチはTouch Circleを実行し指でタップした場所に9つの白い円が描かれている](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 これらの3枚の画像はモックアップではありません。それぞれがエミュレートされたディスプレイコントローラのフレームバッファであり、Seeed自身のコンパイル済みファームウェアによって埋められています。
 
@@ -70,7 +70,7 @@ ogImage: "/blog/blog-shots/features/xiao-ips-display/xiao-147-board.webp"
 
 **バッテリー。** これは一番嬉しい驚きです。Seeedのバッテリーデモは静的電圧を信用しません — USB接続時には、充電器自身のノードがセルに見えることがあるからです — そのため、まずUSBのみのベースラインを学習し、持続的な電圧降下があって初めてバッテリーが存在すると判定します。同じSensorsパネルのバッテリースライダーを0.1ボルト下げて、スケッチのステートマシンがどう判断するか見てみてください。
 
-![エミュレートされた0.96インチパネル。スライダーを下げた後のSeeedのバッテリーデモを表示 — 緑のバッテリーアイコン、52パーセント、3.80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![エミュレートされた0.96インチパネル。スライダーを下げた後のSeeedのバッテリーデモを表示 — 緑のバッテリーアイコン、52パーセント、3.80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## ベンダーのコードを動かして見つかったこと
 

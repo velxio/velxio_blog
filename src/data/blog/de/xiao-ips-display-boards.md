@@ -38,7 +38,7 @@ Alle drei tragen denselben Computer — einen XIAO nRF52840 Plus — und dieselb
 
 ## Was der Browser tatsächlich zeichnet
 
-![Drei emulierte Panels nebeneinander: das 0,96-Zoll mit Seeeds Electronic Quicksand, bei dem sich Sandkörner in einer Ecke sammeln, das 1,14-Zoll mit den GraphicTest-Farblbalken und das 1,47-Zoll mit Touch Circle, bei dem neun weiße Kreise dort sind, wo ein Finger getippt hat](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![Drei emulierte Panels nebeneinander: das 0,96-Zoll mit Seeeds Electronic Quicksand, bei dem sich Sandkörner in einer Ecke sammeln, das 1,14-Zoll mit den GraphicTest-Farblbalken und das 1,47-Zoll mit Touch Circle, bei dem neun weiße Kreise dort sind, wo ein Finger getippt hat](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Diese drei Bilder sind keine Mock-ups. Jedes davon ist der Frame-Buffer eines emulierten Display-Controllers, gefüllt von Seeeds eigener kompilierter Firmware.
 
@@ -76,7 +76,7 @@ Das Panel ist der schwierige Teil, aber nicht der interessante. Was diese Boards
 
 **Die Batterie.** Diese ist die schönste Überraschung. Seeeds Batterie-Demo vertraut keiner statischen Spannung — am USB kann der eigene Knoten des Ladegeräts wie eine Zelle aussehen —, also lernt sie zuerst eine reine USB-Baseline und erklärt eine Batterie erst nach einem anhaltenden Abfall als vorhanden. Schiebe den Batterie-Slider im selben Sensors-Panel um eine Zehntelvolt nach unten und sieh zu, wie die Zustandsmaschine des Sketches sich entscheidet.
 
-![Das 0,96-Zoll-Panel emuliert, mit Seeeds Batterie-Demo nach dem Absenken des Sliders: ein grünes Batteriesymbol, 52 Prozent, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![Das 0,96-Zoll-Panel emuliert, mit Seeeds Batterie-Demo nach dem Absenken des Sliders: ein grünes Batteriesymbol, 52 Prozent, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## Was das Ausführen des Herstellercodes aufgedeckt hat
 

@@ -38,7 +38,7 @@ Tutte e tre portano lo stesso computer — uno XIAO nRF52840 Plus — e gli stes
 
 ## Cosa disegna davvero il browser
 
-![Tre pannelli emulati fianco a fianco: il 0,96 pollici che esegue Electronic Quicksand di Seeed con i granelli ammassati in un angolo, il 1,14 pollici che mostra le barre colorate di GraphicTest, e il 1,47 pollici che esegue Touch Circle con nove cerchi bianchi dove un dito ha toccato](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![Tre pannelli emulati fianco a fianco: il 0,96 pollici che esegue Electronic Quicksand di Seeed con i granelli ammassati in un angolo, il 1,14 pollici che mostra le barre colorate di GraphicTest, e il 1,47 pollici che esegue Touch Circle con nove cerchi bianchi dove un dito ha toccato](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Quelle tre immagini non sono mock-up. Ognuna è il frame buffer di un controller di display emulato, riempito dal firmware compilato di Seeed stesso.
 
@@ -71,7 +71,7 @@ Il pannello è la parte difficile, ma non è la parte interessante. Ciò che ren
 
 **La batteria.** Questa è la sorpresa più bella. La demo della batteria di Seeed non si fida di una tensione statica — su USB, il nodo del caricatore stesso può sembrare una cella — quindi impara prima una baseline solo-USB e dichiara una batteria presente solo dopo un calo sostenuto. Sposta il cursore della batteria nello stesso pannello Sensors giù di un decimo di volt e guarda la macchina a stati dello sketch decidere.
 
-![Il pannello da 0,96 pollici emulato, che mostra la demo della batteria di Seeed dopo il calo del cursore: un'icona verde della batteria, 52 percento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![Il pannello da 0,96 pollici emulato, che mostra la demo della batteria di Seeed dopo il calo del cursore: un'icona verde della batteria, 52 percento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## Cosa ha fatto emergere eseguire il codice del produttore
 

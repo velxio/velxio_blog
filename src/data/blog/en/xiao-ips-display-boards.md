@@ -57,7 +57,7 @@ the most going on inside.
 
 ## What the browser actually draws
 
-![Three emulated panels side by side: the 0.96 inch running Seeed's Electronic Quicksand with grains piled into one corner, the 1.14 inch showing the GraphicTest colour bars, and the 1.47 inch running Touch Circle with nine white circles where a finger tapped](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![The three boards on the Velxio canvas, front and back, each running Seeed's firmware: the 0.96 inch with Electronic Quicksand, the sand piled against one side after the board was tilted, the 1.14 inch in the GraphicTest rectangles pass, and the 1.47 inch running Touch Circle with nine circles where the mouse tapped](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Those three pictures are not mock-ups. Each one is the frame buffer of an
 emulated display controller, filled by Seeed's own compiled firmware.
@@ -125,7 +125,7 @@ battery present after a sustained drop. Move the battery slider in the
 same Sensors panel down a tenth of a volt and watch the sketch's state
 machine make up its mind.
 
-![The 0.96 inch panel emulated, showing Seeed's battery demo after the slider dropped: a green battery icon, 52 percent, 3.80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![The XIAO 0.96 inch IPS Display on the Velxio canvas, front and back, running Seeed's battery demo after the slider dropped to 3.80 V: a charging battery icon, 52 percent, 3.80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## What running the vendor's code turned up
 

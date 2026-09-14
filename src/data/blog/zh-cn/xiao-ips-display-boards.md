@@ -51,7 +51,7 @@ ogImage: "/blog/blog-shots/features/xiao-ips-display/xiao-147-board.webp"
 
 ## 浏览器实际绘制了什么
 
-![三块并排的仿真面板：0.96 英寸运行 Seeed 的 Electronic Quicksand，沙粒堆积在一个角落；1.14 英寸显示 GraphicTest 的彩条；1.47 英寸运行 Touch Circle，九个白色圆圈标记手指点击的位置](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![三块并排的仿真面板：0.96 英寸运行 Seeed 的 Electronic Quicksand，沙粒堆积在一个角落；1.14 英寸显示 GraphicTest 的彩条；1.47 英寸运行 Touch Circle，九个白色圆圈标记手指点击的位置](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 这三张图不是效果图。每一张都是仿真显示控制器的帧缓冲，由 Seeed
 自己编译的固件填充。
@@ -107,7 +107,7 @@ nRF54L15 Sense 上的 IMU，它们搭载的是同一颗器件。
 基线，只有在持续压降之后才判定电池存在。在同一个 Sensors 面板里把电池
 滑块往下拖十分之一伏，看着草图的状态机做出判断。
 
-![仿真中的 0.96 英寸面板，显示滑块下拉后 Seeed 的电池演示：绿色电池图标，52%，3.80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![仿真中的 0.96 英寸面板，显示滑块下拉后 Seeed 的电池演示：绿色电池图标，52%，3.80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## 运行厂商代码发现了什么
 

@@ -38,7 +38,7 @@ Las tres llevan el mismo ordenador — un XIAO nRF52840 Plus — y los mismos se
 
 ## Lo que el navegador dibuja realmente
 
-![Tres paneles emulados uno al lado del otro: el de 0.96 pulgadas ejecutando Electronic Quicksand de Seeed con los granos apilados en una esquina, el de 1.14 pulgadas mostrando las barras de color de GraphicTest, y el de 1.47 pulgadas ejecutando Touch Circle con nueve círculos blancos donde tocó un dedo](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![Tres paneles emulados uno al lado del otro: el de 0.96 pulgadas ejecutando Electronic Quicksand de Seeed con los granos apilados en una esquina, el de 1.14 pulgadas mostrando las barras de color de GraphicTest, y el de 1.47 pulgadas ejecutando Touch Circle con nueve círculos blancos donde tocó un dedo](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Esas tres imágenes no son maquetas. Cada una es el framebuffer de un controlador de pantalla emulado, rellenado por el propio firmware compilado de Seeed.
 
@@ -71,7 +71,7 @@ El panel es la parte difícil, pero no es la parte interesante. Lo que hace que 
 
 **La batería.** Esta es la sorpresa más agradable. La demo de batería de Seeed no se fía de un voltaje estático — conectada por USB, el propio nodo del cargador puede parecer una celda — así que primero aprende una línea base de solo USB y solo declara que hay batería presente tras una caída sostenida. Baja el deslizador de la batería en ese mismo panel Sensors una décima de voltio y observa cómo la máquina de estados del sketch se decide.
 
-![El panel de 0.96 pulgadas emulado, mostrando la demo de batería de Seeed tras bajar el deslizador: un icono de batería verde, 52 por ciento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![El panel de 0.96 pulgadas emulado, mostrando la demo de batería de Seeed tras bajar el deslizador: un icono de batería verde, 52 por ciento, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## Lo que sacó a la luz ejecutar el código del fabricante
 

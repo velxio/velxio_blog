@@ -59,7 +59,7 @@ le plus de choses à l'intérieur.
 
 ## Ce que le navigateur dessine réellement
 
-![Trois écrans émulés côte à côte : le 0,96 pouce exécutant Electronic Quicksand de Seeed avec des grains entassés dans un coin, le 1,14 pouce affichant les barres de couleur de GraphicTest, et le 1,47 pouce exécutant Touch Circle avec neuf cercles blancs là où un doigt a touché](/blog/blog-shots/features/xiao-ips-display/three-panels.webp)
+![Trois écrans émulés côte à côte : le 0,96 pouce exécutant Electronic Quicksand de Seeed avec des grains entassés dans un coin, le 1,14 pouce affichant les barres de couleur de GraphicTest, et le 1,47 pouce exécutant Touch Circle avec neuf cercles blancs là où un doigt a touché](/blog/blog-shots/features/xiao-ips-display/three-panels-canvas.webp)
 
 Ces trois images ne sont pas des maquettes. Chacune est le frame buffer
 d'un contrôleur d'affichage émulé, rempli par le propre firmware compilé
@@ -137,7 +137,7 @@ qu'après une chute soutenue. Baissez le curseur de batterie dans le même
 panneau Sensors d'un dixième de volt et regardez la machine à états du
 sketch se décider.
 
-![Le panneau 0,96 pouce émulé, montrant la démo de batterie de Seeed après la baisse du curseur : une icône de batterie verte, 52 pour cent, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery.webp)
+![Le panneau 0,96 pouce émulé, montrant la démo de batterie de Seeed après la baisse du curseur : une icône de batterie verte, 52 pour cent, 3,80 V](/blog/blog-shots/features/xiao-ips-display/battery-canvas.webp)
 
 ## Ce que l'exécution du code du fabricant a révélé
 
