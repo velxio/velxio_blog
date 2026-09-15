@@ -4122,12 +4122,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/grove-modules-in-the-browser.md",
       "targetFile": "src/data/blog/ja/grove-modules-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-09-14T06:00:05.263Z",
       "nextAttemptAt": "2026-09-14T06:00:05.263Z",
-      "completedAt": null
+      "completedAt": "2026-09-15T06:00:23.625Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "grove-modules-in-the-browser",
@@ -4135,12 +4136,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/grove-modules-in-the-browser.md",
       "targetFile": "src/data/blog/ru/grove-modules-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-09-14T06:00:05.263Z",
       "nextAttemptAt": "2026-09-14T06:00:05.263Z",
-      "completedAt": null
+      "completedAt": "2026-09-15T06:00:43.125Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
