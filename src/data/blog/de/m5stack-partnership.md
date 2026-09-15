@@ -127,12 +127,14 @@ die die Integration zu einer Frage der korrekten Hardware statt des Umschreibens
 von Software gemacht haben.
 
 Wenn Sie die physischen Platinen möchten, finden Sie sie auf
-[shop.m5stack.com](https://shop.m5stack.com/): den
-[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3),
-den [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7),
-die [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds)
-und die [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white).
+[shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn): den
+[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn),
+den [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn),
+die [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn)
+und die [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn).
 Die M5Stack-Dokumentation finden Sie unter [docs.m5stack.com](https://docs.m5stack.com/).
+
+*Die Links zum M5Stack-Shop auf dieser Seite sind Affiliate-Links: Wenn Sie darüber kaufen, erhält Velxio eine kleine Provision, ohne Mehrkosten für Sie, und das hilft, den Simulator kostenlos zu halten.*
 
 Alles M5Stack in Velxio läuft im kostenlosen Plan. Öffnen Sie den
 Komponenten-Picker, wählen Sie „Platinen", und der Cardputer ADV und der Core sind

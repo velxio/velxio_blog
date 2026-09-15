@@ -63,7 +63,9 @@ M5Stack 支持了这项工作并提供了硬件。这在这里比平时更重要
 
 我们感谢 M5Stack 团队支持一个让人们可以在购买前在浏览器标签页中试用其硬件的项目，并感谢开源库（M5Unified、M5GFX、M5Cardputer）使集成成为正确获取硬件而非重写软件的问题。
 
-如果您想要实体板子，它们位于 [shop.m5stack.com](https://shop.m5stack.com/)： [Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3)、 [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7)、 [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds) 和 [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white)。M5Stack 文档位于 [docs.m5stack.com](https://docs.m5stack.com/)。
+如果您想要实体板子，它们位于 [shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn)： [Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn)、 [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn)、 [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn) 和 [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn)。M5Stack 文档位于 [docs.m5stack.com](https://docs.m5stack.com/)。
+
+*本页中指向 M5Stack 商店的链接为联盟链接：通过这些链接购买，您无需支付额外费用，Velxio 会获得少量佣金，这有助于让模拟器保持免费。*
 
 Velxio 中所有 M5Stack 内容均在免费计划上运行。打开组件选择器，选择 Boards，Cardputer ADV 和 Core 就在其他 ESP32 板子旁边。
 

@@ -124,12 +124,14 @@ librerie open-source (M5Unified, M5GFX, M5Cardputer) che hanno reso l'integrazio
 una questione di ottenere l'hardware giusto piuttosto che riscrivere il software.
 
 Se vuoi le schede fisiche, sono su
-[shop.m5stack.com](https://shop.m5stack.com/): il
-[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3),
-il [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7),
-la [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds)
-e la [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white).
+[shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn): il
+[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn),
+il [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn),
+la [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn)
+e la [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn).
 La documentazione M5Stack è su [docs.m5stack.com](https://docs.m5stack.com/).
+
+*I link al negozio M5Stack in questa pagina sono link di affiliazione: se acquisti tramite essi, Velxio riceve una piccola commissione senza costi aggiuntivi per te, e questo aiuta a mantenere il simulatore gratuito.*
 
 Tutto ciò che riguarda M5Stack in Velxio funziona sul piano gratuito. Apri il selettore
 componenti, scegli Boards, e il Cardputer ADV e il Core sono lì accanto alle

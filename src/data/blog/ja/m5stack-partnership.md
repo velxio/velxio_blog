@@ -63,7 +63,9 @@ M5Stack はこの作業をサポートし、ハードウェアを提供しまし
 
 購入前にブラウザのタブでハードウェアを試せるプロジェクトを支援してくださった M5Stack チーム、そして統合をソフトウェアの書き直しではなくハードウェアの正確な再現の問題に変えてくれたオープンソースライブラリ（M5Unified、M5GFX、M5Cardputer）に感謝します。
 
-実物のボードが必要な場合は、[shop.m5stack.com](https://shop.m5stack.com/) で購入できます。[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3)、[Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7)、[Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds)、[Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white) です。M5Stack のドキュメントは [docs.m5stack.com](https://docs.m5stack.com/) にあります。
+実物のボードが必要な場合は、[shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn) で購入できます。[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn)、[Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn)、[Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn)、[Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn) です。M5Stack のドキュメントは [docs.m5stack.com](https://docs.m5stack.com/) にあります。
+
+*このページの M5Stack ストアへのリンクはアフィリエイトリンクです。リンク経由で購入すると、お客様の追加負担なしに Velxio が少額の手数料を受け取り、シミュレーターを無料で提供し続ける助けになります。*
 
 Velxio の M5Stack 関連機能はすべて無料プランで利用できます。コンポーネントピッカーを開き、Boards を選択すると、Cardputer ADV と Core が他の ESP32 ボードの隣に表示されます。
 

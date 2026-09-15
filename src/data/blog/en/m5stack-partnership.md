@@ -124,12 +124,14 @@ integration a matter of getting the hardware right rather than rewriting
 software.
 
 If you want the physical boards, they are on
-[shop.m5stack.com](https://shop.m5stack.com/): the
-[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3),
-the [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7),
-the [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds)
-and the [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white).
+[shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn): the
+[Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn),
+the [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn),
+the [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn)
+and the [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn).
 The M5Stack documentation lives at [docs.m5stack.com](https://docs.m5stack.com/).
+
+*Links to the M5Stack store on this page are affiliate links: if you buy through them, Velxio earns a small commission at no extra cost to you, and it helps keep the simulator free.*
 
 Everything M5Stack in Velxio runs on the free plan. Open the component
 picker, pick Boards, and the Cardputer ADV and Core are there next to the

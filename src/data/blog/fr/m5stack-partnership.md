@@ -63,7 +63,9 @@ M5Stack a soutenu ce travail et fourni le matériel. Cela a compté plus que d'h
 
 Nous sommes reconnaissants envers l'équipe M5Stack d'avoir soutenu un projet qui permet aux gens d'essayer leur matériel dans un onglet de navigateur avant de l'acheter, et pour les bibliothèques open-source (M5Unified, M5GFX, M5Cardputer) qui ont fait de l'intégration une question de maîtrise du matériel plutôt que de réécriture de logiciel.
 
-Si vous voulez les cartes physiques, elles sont sur [shop.m5stack.com](https://shop.m5stack.com/) — la [Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3), le [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7), la [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds) et la [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white). La documentation M5Stack se trouve sur [docs.m5stack.com](https://docs.m5stack.com/).
+Si vous voulez les cartes physiques, elles sont sur [shop.m5stack.com](https://shop.m5stack.com/?ref=ehphcrsn) — la [Cardputer ADV](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3?ref=ehphcrsn), le [Basic Core v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn), la [Chain RGB Matrix](https://shop.m5stack.com/products/chain-rgb-matrix-with-8x8-leds?ref=ehphcrsn) et la [Chain Mono Matrix](https://shop.m5stack.com/products/chain-mono-matrix-with-8x8-leds-white?ref=ehphcrsn). La documentation M5Stack se trouve sur [docs.m5stack.com](https://docs.m5stack.com/).
+
+*Les liens vers la boutique M5Stack sur cette page sont des liens d'affiliation : si vous achetez par leur intermédiaire, Velxio touche une petite commission sans surcoût pour vous, ce qui aide à garder le simulateur gratuit.*
 
 Tout ce qui concerne M5Stack dans Velxio fonctionne avec le plan gratuit. Ouvrez le sélecteur de composants, choisissez Boards, et la Cardputer ADV et le Core sont là, à côté des autres cartes ESP32.
 
