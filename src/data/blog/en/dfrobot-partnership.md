@@ -147,9 +147,11 @@ matters more than usual: a class can calibrate a pH controller with no
 liquids on the table, and someone deciding whether a C4001 fits their
 project can find out at zero cost.
 
-The physical hardware is at [dfrobot.com](https://www.dfrobot.com/), and
+The physical hardware is at [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux), and
 the wiki that these examples follow is at
 [wiki.dfrobot.com](https://wiki.dfrobot.com/).
+
+*Links to the DFRobot store on this page are affiliate links: if you buy through them, Velxio earns a small commission at no extra cost to you, and it helps keep the simulator free.*
 
 ## Every DFRobot example in the gallery
 

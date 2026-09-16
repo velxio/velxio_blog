@@ -66,7 +66,9 @@ DFRobotはこの作業を支援し、ハードウェアを提供してくれま�
 
 ブラウザベースのシミュレーターを、自社ハードウェアが動作する本物の場所として扱ってくれたDFRobotチームに感謝します。センサーのようなテーマでは、これは通常以上に重要です。クラスはテーブルに液体を置かずにpHコントローラーを校正でき、C4001が自分のプロジェクトに適合するかどうかを検討している人は、ゼロコストで知ることができます。
 
-物理ハードウェアは [dfrobot.com](https://www.dfrobot.com/) に、これらの例が従うwikiは [wiki.dfrobot.com](https://wiki.dfrobot.com/) にあります。
+物理ハードウェアは [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux) に、これらの例が従うwikiは [wiki.dfrobot.com](https://wiki.dfrobot.com/) にあります。
+
+*このページの DFRobot ストアへのリンクはアフィリエイトリンクです。リンク経由で購入すると、お客様の追加負担なしに Velxio が少額の手数料を受け取り、シミュレーターを無料で提供し続ける助けになります。*
 
 ## ギャラリーのすべてのDFRobotサンプル
 

@@ -66,7 +66,9 @@ DFRobot a soutenu ce travail et fourni le matériel, et leur culture de document
 
 Nous tenons à remercier l'équipe DFRobot pour avoir traité un simulateur navigateur comme un véritable lieu d'accueil pour leur matériel. Pour un sujet comme les capteurs, cela compte plus que d'habitude — une classe peut calibrer un contrôleur de pH sans liquides sur la table, et quelqu'un qui décide si un C4001 convient à son projet peut le découvrir à coût nul.
 
-Le matériel physique est sur [dfrobot.com](https://www.dfrobot.com/), et le wiki que ces exemples suivent est sur [wiki.dfrobot.com](https://wiki.dfrobot.com/).
+Le matériel physique est sur [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux), et le wiki que ces exemples suivent est sur [wiki.dfrobot.com](https://wiki.dfrobot.com/).
+
+*Les liens vers la boutique DFRobot sur cette page sont des liens d'affiliation : si vous achetez par leur intermédiaire, Velxio touche une petite commission sans surcoût pour vous, ce qui aide à garder le simulateur gratuit.*
 
 ## Chaque exemple DFRobot dans la galerie
 

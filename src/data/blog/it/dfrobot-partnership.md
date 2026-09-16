@@ -145,9 +145,11 @@ conta più del solito: una classe può calibrare un controllore di pH senza liqu
 sul tavolo, e qualcuno che decide se un C4001 si adatta al suo
 progetto può scoprirlo a costo zero.
 
-L'hardware fisico è su [dfrobot.com](https://www.dfrobot.com/), e
+L'hardware fisico è su [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux), e
 il wiki che questi esempi seguono è su
 [wiki.dfrobot.com](https://wiki.dfrobot.com/).
+
+*I link al negozio DFRobot in questa pagina sono link di affiliazione: se acquisti tramite essi, Velxio riceve una piccola commissione senza costi aggiuntivi per te, e questo aiuta a mantenere il simulatore gratuito.*
 
 ## Ogni esempio DFRobot nella galleria
 

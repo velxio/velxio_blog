@@ -66,7 +66,9 @@ DFRobot 支持了这项工作并提供了硬件，而他们的文档文化则完
 
 我们要感谢 DFRobot 团队将浏览器模拟器视为其硬件可以真正栖息的场所。对于传感器这样的主题，这比平时更重要：一个班级可以在桌上没有任何液体的情况下校准 pH 控制器，而正在决定 C4001 是否适合其项目的人可以零成本地找到答案。
 
-实体硬件在 [dfrobot.com](https://www.dfrobot.com/)，这些示例所遵循的 wiki 在 [wiki.dfrobot.com](https://wiki.dfrobot.com/)。
+实体硬件在 [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux)，这些示例所遵循的 wiki 在 [wiki.dfrobot.com](https://wiki.dfrobot.com/)。
+
+*本页中指向 DFRobot 商店的链接为联盟链接：通过这些链接购买，您无需支付额外费用，Velxio 会获得少量佣金，这有助于让模拟器保持免费。*
 
 ## 示例库中的所有 DFRobot 示例
 

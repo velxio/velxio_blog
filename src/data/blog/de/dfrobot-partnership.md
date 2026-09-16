@@ -66,7 +66,9 @@ DFRobot hat diese Arbeit unterstützt und die Hardware bereitgestellt, und ihre 
 
 Wir möchten dem DFRobot-Team dafür danken, dass es einen Browser-Simulator als einen echten Ort für ihre Hardware betrachtet. Für ein Thema wie Sensoren ist das wichtiger als sonst: Eine Klasse kann einen pH-Regler kalibrieren, ohne dass Flüssigkeiten auf dem Tisch stehen, und jemand, der entscheidet, ob ein C4001 zu seinem Projekt passt, kann das kostenlos herausfinden.
 
-Die physische Hardware ist unter [dfrobot.com](https://www.dfrobot.com/) erhältlich, und das Wiki, dem diese Beispiele folgen, ist unter [wiki.dfrobot.com](https://wiki.dfrobot.com/) zu finden.
+Die physische Hardware ist unter [dfrobot.com](https://www.dfrobot.com/?tracking=rzqVux) erhältlich, und das Wiki, dem diese Beispiele folgen, ist unter [wiki.dfrobot.com](https://wiki.dfrobot.com/) zu finden.
+
+*Die Links zum DFRobot-Shop auf dieser Seite sind Affiliate-Links: Wenn Sie darüber kaufen, erhält Velxio eine kleine Provision, ohne Mehrkosten für Sie, und das hilft, den Simulator kostenlos zu halten.*
 
 ## Jedes DFRobot-Beispiel in der Galerie
 
