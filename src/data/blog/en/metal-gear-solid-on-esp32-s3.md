@@ -4,7 +4,7 @@ pubDatetime: 2026-09-27T20:17:27Z
 title: "Metal Gear Solid running natively on the ESP32-S3"
 translationKey: metal-gear-solid-on-esp32-s3
 featured: false
-draft: true
+draft: false
 tags:
   - esp32
   - esp32-s3
@@ -16,9 +16,23 @@ tags:
   - xiao
 description: "This article describes a native port of Metal Gear Solid (PlayStation, 1998) to the ESP32-S3 SoC. It covers the platform layer that replaces the PlayStation hardware, memory placement, the debugging method, the main bugs, performance, and a DIY handheld that runs the game."
 ---
-![TODO: photo of the handheld running the Shadow Moses dock](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
+![The XIAO ESP32S3 handheld running Metal Gear Solid at the dock, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 
 Before this project, I had already ported Castlevania: Symphony of the Night (SOTN) to the same ESP32-S3 board, where it runs at 60 fps. Earlier I had also ported Tomb Raider (through OpenLara), Descent and Driver 2. To pick the next game, I surveyed which PlayStation games have a decompilation that builds portable C, and I chose Metal Gear Solid. SOTN is a 2D game. Metal Gear Solid is a 3D game, which makes it much heavier.
+
+
+<div style="max-width: 360px; margin: 1.5rem auto;">
+  <div style="position: relative; aspect-ratio: 9 / 16;">
+    <iframe src="https://www.youtube-nocookie.com/embed/XTUJKQWMhi0"
+            title="Metal Gear Solid running on an ESP32-S3"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
+</div>
+
+Gameplay on the handheld: [watch it on YouTube](https://youtube.com/shorts/XTUJKQWMhi0).
 
 In this article, I describe how Metal Gear Solid (PlayStation, 1998) runs on the ESP32-S3 as a **native port**. The game's C source, reconstructed by the FoxdieTeam [`mgs_reversing`](https://github.com/FoxdieTeam/mgs_reversing) decompilation, is compiled straight to Xtensa machine code. Everything the PlayStation hardware used to provide is replaced with software:
 
@@ -53,7 +67,6 @@ The ESP32-S3 has two Xtensa cores at 240 MHz and 512 KB of internal SRAM. Both b
 
 The handheld is the same console that runs the SOTN port. Only the button mapping changes between the two games.
 
-![TODO: photo of both boards side by side](/blog/blog-shots/ports/mgs-esp32/two-boards.webp)
 
 ## Measuring the gap before writing code
 
@@ -172,7 +185,6 @@ The data first lived in PSRAM, which capped the game at a handful of stages. The
 
 The card and the LCD share SPI2, and ESP-IDF does not arbitrate between them. One LCD frame is 30 queued asynchronous transfers, so a card read in the middle of a frame fired `assert failed: spi_hal_iram.c:134` and caused a reboot loop. The fix is explicit bus ownership (`Mgs_SpiBusTake/Give`), **draining in-flight transfers before releasing the bus**.
 
-![TODO: diagram of the platform layer: mts tasks and vblank tick on core 0, scanout on core 1, virtual CD, SD/LCD bus lock](/blog/blog-shots/ports/mgs-esp32/architecture.webp)
 
 ## Method: measure, don't guess
 
@@ -312,7 +324,9 @@ A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixe
 
 ## Bringing up the handheld
 
-![TODO: photo of the XIAO handheld wiring, front and back](/blog/blog-shots/ports/mgs-esp32/handheld-wiring.webp)
+![Wiring of the handheld: the XIAO ESP32S3 Sense, the ILI9341 panel, the analog stick on D0/D1, a six-button resistor ladder on D2 and two direct buttons on D5/D7](/blog/blog-shots/ports/mgs-esp32/wiring.svg)
+
+![The assembled handheld on perfboard: the analog stick on the left, the button ladder's resistors in the middle and the XIAO at the bottom](/blog/blog-shots/ports/mgs-esp32/handheld-front.webp)
 
 The handheld is built from:
 
@@ -342,7 +356,7 @@ All 11 XIAO pins are used. The wiring is documented in the [hardware guide](http
 
 MGS now boots on the handheld, mounts the card, loads the dock and plays without panics, at a frame rate the README describes as similar to the Waveshare board.
 
-![TODO: photo of the handheld in hand, mid-game](/blog/blog-shots/ports/mgs-esp32/handheld-in-hand.webp)
+![Playing Metal Gear Solid on the handheld at the dock](/blog/blog-shots/ports/mgs-esp32/handheld-in-hand.webp)
 
 ## What does not work yet
 
@@ -366,4 +380,4 @@ MGS now boots on the handheld, mounts the card, loads the dock and plays without
 
 A PlayStation tolerates type punning, division by zero, reads past arrays and sign-tested pointers. A modern compiler and CPU tolerate none of them. The approach that worked on this port was to design every measurement so that it can fail.
 
-![TODO: screenshot of the dock with guards and searchlights, final state](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)
+![In game on the handheld, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)
