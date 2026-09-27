@@ -343,7 +343,7 @@ A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixe
 
 ## Bringing up the handheld
 
-![Wiring of the handheld: the XIAO ESP32S3 Sense, the ILI9341 panel, the analog stick on D0/D1, a six-button resistor ladder on D2 and two direct buttons on D5/D7](/blog/blog-shots/ports/mgs-esp32/wiring.svg)
+![Wiring of the handheld: the XIAO ESP32S3 Sense, the ILI9341 panel, the analog stick on D0/D1, a six-button resistor ladder on D2 and two direct buttons on D5/D7](/blog/blog-shots/ports/mgs-esp32/wiring-velxio-parts.svg)
 
 ![The assembled handheld on perfboard: the analog stick on the left, the button ladder's resistors in the middle and the XIAO at the bottom](/blog/blog-shots/ports/mgs-esp32/handheld-front.webp)
 
