@@ -3,7 +3,7 @@ author: Velxio
 pubDatetime: 2026-09-27T20:17:27Z
 title: "Metal Gear Solid running natively on the ESP32-S3"
 translationKey: metal-gear-solid-on-esp32-s3
-featured: false
+featured: true
 draft: false
 tags:
   - esp32
