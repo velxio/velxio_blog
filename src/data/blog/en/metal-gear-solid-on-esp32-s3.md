@@ -21,6 +21,10 @@ ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
 
 I have loved Metal Gear Solid since I was a kid. When I got a tiny ESP32-S3 board, one question stuck with me: could a PlayStation game run on something this small?
 
+![The Seeed Studio XIAO ESP32S3 Sense: 21 × 17.8 × 15 mm with its camera board attached (photo: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
+
+The board is the [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): a dual-core ESP32-S3 with 8 MB of PSRAM and 8 MB of flash, on a module of 21 × 17.8 mm. The Sense version adds an expansion board with a camera and a microSD slot, and that microSD slot is where the game's data lives.
+
 I spent a good while finding out. First I looked for a version of the game that had already been rebuilt as C code that runs on a PC, and then I checked whether all of that logic could fit in the ESP32-S3's flash and on a microSD card. It took several attempts, but in the end it worked. A wonderful game now runs on a microcontroller that costs about 10 USD.
 
 
@@ -331,10 +335,12 @@ A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixe
 
 The handheld is built from:
 
-- A XIAO ESP32S3 **Sense**, whose expansion board provides the microSD slot.
+- A [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), whose expansion board provides the microSD slot.
 - An ILI9341 SPI panel.
 - A drone-controller gimbal.
 - 8 buttons: 6 on a resistor ladder on one ADC pin, plus fire and aim on their own pins, because a ladder only registers one button at a time.
+
+![What comes in the XIAO ESP32S3 Sense box: the board with its camera, a Wi-Fi antenna, pin headers and heatsinks (photo: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-kit.webp)
 
 All 11 XIAO pins are used. The wiring is documented in the [hardware guide](https://github.com/davidmonterocrespo24/mgs_reversing/blob/esp32-port/esp32/hardware/HARDWARE.md). Bring-up notes:
 
