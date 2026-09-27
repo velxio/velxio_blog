@@ -19,7 +19,9 @@ ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
 ---
 ![The XIAO ESP32S3 handheld running Metal Gear Solid at the dock, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 
-Before this project, I had already ported Castlevania: Symphony of the Night (SOTN) to the same ESP32-S3 board, where it runs at 60 fps. Earlier I had also ported Tomb Raider (through OpenLara), Descent and Driver 2. To pick the next game, I surveyed which PlayStation games have a decompilation that builds portable C, and I chose Metal Gear Solid. SOTN is a 2D game. Metal Gear Solid is a 3D game, which makes it much heavier.
+I have loved Metal Gear Solid since I was a kid. When I got a tiny ESP32-S3 board, one question stuck with me: could a PlayStation game run on something this small?
+
+I spent a good while finding out. First I looked for a version of the game that had already been rebuilt as C code that runs on a PC, and then I checked whether all of that logic could fit in the ESP32-S3's flash and on a microSD card. It took several attempts, but in the end it worked. A wonderful game now runs on a microcontroller that costs about 10 USD.
 
 
 <div style="max-width: 360px; margin: 1.5rem auto;">
@@ -50,7 +52,6 @@ The code and related projects:
 
 - MGS port: [davidmonterocrespo24/mgs_reversing](https://github.com/davidmonterocrespo24/mgs_reversing/tree/esp32-port), branch `esp32-port`.
 - Handheld hardware guide: [HARDWARE.md](https://github.com/davidmonterocrespo24/mgs_reversing/blob/esp32-port/esp32/hardware/HARDWARE.md).
-- Companion SOTN port, which shares psyz, the rasterizer and the handheld: [davidmonterocrespo24/sotn-decomp](https://github.com/davidmonterocrespo24/sotn-decomp), branch `esp32-port`.
 - psyz fork: [davidmonterocrespo24/psyz](https://github.com/davidmonterocrespo24/psyz).
 
 You need your own disc. The repository contains nothing derived from the game, and `port/extract_disc.py` pulls the files out of your own disc image.
@@ -66,7 +67,6 @@ The ESP32-S3 has two Xtensa cores at 240 MHz and 512 KB of internal SRAM. Both b
 | Game data | microSD, or a trimmed `STAGE.DIR` in flash | microSD (full `STAGE.DIR`) |
 | Input | keyboard over serial (`play.py`) | drone-gimbal stick, 6-button resistor ladder, 2 direct buttons |
 
-The handheld is the same console that runs the SOTN port. Only the button mapping changes between the two games.
 
 
 ## Measuring the gap before writing code
@@ -75,7 +75,7 @@ Before writing any port code, I measured how far the decompilation was from buil
 
 - The engine libraries (libgv, libdg, libgcl, libhzd, libfs) compiled almost at once with `xtensa-esp32s3-elf-gcc` 14.2 against the psyz headers: 57 of 58 files.
 - None of them contain absolute `0x800xxxxx` addresses.
-- All graphics output goes through 11 libgpu calls (`DrawOTag`, `LoadImage`, `ClearOTagR` and so on). That is the same seam I had already replaced for SOTN.
+- All graphics output goes through 11 libgpu calls (`DrawOTag`, `LoadImage`, `ClearOTagR` and so on). That is exactly the layer psyz's software renderer replaces.
 
 I left the one failing file, `libdg/chanl.c`, failing on purpose. The cast that would have silenced it would also have silently changed the stride (see the ordering-table section below).
 
@@ -104,7 +104,7 @@ The layers, from the game down to the hardware:
 
 psyz, Xeeynamo's reimplementation of the PlayStation SDK, already modelled the whole GTE register file and every GTE operation in C, validated against the PCSX-Redux GTE test suite.
 
-My first estimate was that 64 to 70 macros were missing. That estimate was too high. MGS ships its own MIPS inline-asm headers (`inline_n.h`, `inline_x.h`), and `-fsyntax-only` does not check register names. Once those headers were diverted to psyz, the real gap was **41 macros**. I added them to psyz, using the game's own assembly as the spec for which COP2 registers each one touches. Then I rebuilt SOTN against the modified psyz to make sure nothing broke.
+My first estimate was that 64 to 70 macros were missing. That estimate was too high. MGS ships its own MIPS inline-asm headers (`inline_n.h`, `inline_x.h`), and `-fsyntax-only` does not check register names. Once those headers were diverted to psyz, the real gap was **41 macros**. I added them to psyz, using the game's own assembly as the spec for which COP2 registers each one touches. Then I rebuilt my other psyz-based projects against the modified psyz to make sure nothing broke.
 
 When you alias a GTE macro, check whether each constraint is an input or an output. For example, `gte_read_opz` has an `"=r"` output, so its alias has to take `&x`.
 
@@ -166,7 +166,7 @@ Internal SRAM is scarce and fast. PSRAM is plentiful and slow. Flash reads disab
     1. 32 KB stacks from internal SRAM made the fourth `xTaskCreate` fail silently (see "A priority deadlock that was a failed malloc").
     2. Stacks moved to PSRAM worked until a task called `fopen`. The flash driver disables the cache, the task loses its own stack, and the SoC resets without printing a panic.
     3. Stacks are now 20 KB in internal SRAM. High-water marks show five tasks using about 2 KB and one using 14,484 B.
-- **A stub with the wrong type ends up in read-only flash.** `_spu_transferCallback` is a function pointer. Declaring it as a function put it in `.text`, so the first `= 0` crashed. I found it by running `nm` on the working SOTN ELF and on this one, comparing them with `comm`, and listing symbols that are `B`/`D` there and `T` here.
+- **A stub with the wrong type ends up in read-only flash.** `_spu_transferCallback` is a function pointer. Declaring it as a function put it in `.text`, so the first `= 0` crashed. I found it by running `nm` on a working psyz-based ELF and on this one, comparing them with `comm`, and listing symbols that are `B`/`D` there and `T` here.
 
 One class of bug only exists on this memory map: **pointer tests based on the sign bit.** MGS tells a script-block pointer apart from a 16-bit proc id with `proc_id < 0`. PSX RAM is at `0x8xxxxxxx`, which is negative as a signed value. PSRAM is at `0x3Cxxxxxx`, which is positive. The result was `PROC 3C1987D2 NOT FOUND`, followed by a `LoadProhibited` at `EXCVADDR 0x00000003`. A `GCL_IS_BLOCK_PTR` macro fixes the site that was hit. Other sites with the same pattern still need an audit.
 
@@ -270,7 +270,7 @@ I had masked the codec off myself to avoid a crash, and that disabled every `rad
 
 ### The 17.6-minute freeze
 
-psyz's `VSync` truncated its result to 16 bits in every mode, but `VSync(-1)` must return the 32-bit field count. At 65,536 fields (17.6 minutes at 60 Hz), the mts clock wrapped from 64,800 to 1,064 while a task waited for 65,537, and it waited forever. The fix returns the full count for `mode < 0`. It also affects SOTN, which uses the same psyz. Bugs that depend on elapsed time never show up in 60-second tests.
+psyz's `VSync` truncated its result to 16 bits in every mode, but `VSync(-1)` must return the 32-bit field count. At 65,536 fields (17.6 minutes at 60 Hz), the mts clock wrapped from 64,800 to 1,064 while a task waited for 65,537, and it waited forever. The fix returns the full count for `mode < 0`. It affects every project built on psyz. Bugs that depend on elapsed time never show up in 60-second tests.
 
 ### The boot that looked hung
 
@@ -296,7 +296,7 @@ The current handling:
 
 ### Smaller bugs
 
-- **`PSX_W` was 256**, inherited from SOTN. MGS renders 320 columns, so one fifth of the image was lost. Audit every inherited constant.
+- **`PSX_W` was 256**, inherited from the code I reused. MGS renders 320 columns, so one fifth of the image was lost. Audit every inherited constant.
 - **Boot race:** the tick read USB serial before the driver was installed, causing `LoadProhibited` in 2 of 6 measured boots.
 - **Konami's frame dropper:** two actors read the skip flag at different moments, so buffers were swapped undrawn and the screen strobed. Both flags are forced to 0 under `__psyz`. Heavy scenes now run slower instead of strobing.
 - **"Broken collision":** wall pushes measured about 452 against a radius of 450, which is exactly right. At 8 to 10 fps, a 450-unit correction just looks like a jump.
@@ -307,13 +307,13 @@ Raster time is an `esp_timer` counter in the rasterizer, summed over 120 frames 
 
 The first pass was in s07a, a small room. Total raster time went from 923,000 to 903,900, then 794,000, then 741,700 us (7.69 to 6.18 ms per frame). The three steps:
 
-1. **`SOFT_RASTER_IRAM` was empty in the MGS build**, so the per-pixel loops ran from flash. SOTN defines it as `IRAM_ATTR`. Fixing it gave -2%.
+1. **`SOFT_RASTER_IRAM` was empty in the MGS build**, so the per-pixel loops ran from flash. It should be `IRAM_ATTR`. Fixing it gave -2%.
 2. **PSRAM and flash at 120 MHz gave -12%.** I first concluded that this board could not do it. The error "FLASH and PSRAM Mode configuration are not supported" only means `CONFIG_IDF_EXPERIMENTAL_FEATURES=y` is missing. Check `CONFIG_SPIRAM_SPEED 120` in the generated `sdkconfig.h`.
 3. **Scanout ran at 62.5 Hz for a 30 fps game.** Half the pushes resent the same image, each one reading about 120 KB of PSRAM and evicting the rasterizer's textures on the other core. Matching the game's rate gave -6.6%.
 
 **The dock (s00a)** is much heavier. A profile there measured 46,400 textured and 71,680 flat pixels per frame: 40.9 ms of rasterization plus about 25 ms of logic and GTE, which is about **15 fps**. The README currently gives about 15 fps for the dock with enemies. The status document gives 8 to 15 fps by scene, against a target of 30.
 
-A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixels, at about 207 cycles each**. SOTN reaches 60 fps with the same rasterizer because it is 2D: its tilemap path walks textures in a straight line, and one 64-byte cache line serves 128 pixels. In MGS's rotated triangles, U and V both change per pixel, and nearly every pixel is a cache miss. The data cache is already at its 64 KB maximum.
+A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixels, at about 207 cycles each**. A 2D game runs much faster on the same rasterizer: a tilemap walks textures in a straight line, and one 64-byte cache line serves 128 pixels. In MGS's rotated triangles, U and V both change per pixel, and nearly every pixel is a cache miss. The data cache is already at its 64 KB maximum.
 
 **The next step** is to move hot texture pages into internal SRAM, which the status document estimates at 40 times faster. That needs the roughly 90 KB trapped in oversized mts stacks (24 KB for the big task and 6 KB for the rest). Shrinking textures is not an option, because UVs are baked into the models.
 
@@ -374,7 +374,7 @@ MGS now boots on the handheld, mounts the card, loads the dock and plays without
 2. Measure 120/120 MHz memory clocks on the XIAO.
 3. Fix the `RADIO.DAT` index, then check whether the elevator follows.
 4. Implement streaming in the virtual CD, to get cutscenes and voices back.
-5. Reuse the SOTN port's software SPU for audio.
+5. Add audio through a software SPU.
 6. Remove the debug probes.
 
 ## Conclusion
