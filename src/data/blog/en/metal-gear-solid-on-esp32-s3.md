@@ -62,6 +62,8 @@ You need your own disc. The repository contains nothing derived from the game, a
 
 ## Hardware
 
+![Playing Metal Gear Solid on the handheld at the dock](/blog/blog-shots/ports/mgs-esp32/handheld-in-hand.webp)
+
 The ESP32-S3 has two Xtensa cores at 240 MHz and 512 KB of internal SRAM. Both boards used here also have 8 MB of PSRAM, which sits behind the same cache as the flash.
 
 | | Waveshare ESP32-S3-Touch-LCD-2 | DIY handheld (Seeed XIAO ESP32S3 Sense) |
@@ -96,6 +98,8 @@ The result was **497 of 497 C files compiled to Xtensa**. The ELF had 0 undefine
 ## Architecture
 
 The port has three layers between the game and the SoC:
+
+![The three layers of the port and the two cores: all mts tasks and the vblank tick on core 0, LCD scanout on core 1, and the LCD and microSD sharing SPI2](/blog/blog-shots/ports/mgs-esp32/architecture.svg)
 
 The layers, from the game down to the hardware:
 
@@ -162,6 +166,8 @@ The frame rate varies: 2 vblanks per frame in a corridor, 4 to 5 in an open room
 
 ### Memory placement
 
+![Where everything lives: task stacks and hot loops in internal SRAM, the game's RAM map and the 1 MB VRAM in PSRAM, firmware in flash, and STAGE.DIR on the microSD](/blog/blog-shots/ports/mgs-esp32/memory.svg)
+
 Internal SRAM is scarce and fast. PSRAM is plentiful and slow. Flash reads disable the cache that PSRAM also depends on.
 
 - **The game's RAM map** hangs off one define, `MEM_BOTTOM`. Both packet arenas, the heap and the libfs sector buffer come from it by subtraction. It is relocated onto a static PSRAM array (`mgs_main_ram[0xC9000]`, `EXT_RAM_BSS_ATTR`). It has to be static because `RESIDENT_BOTTOM` is used as a static initializer, which rules out `malloc`.
@@ -175,6 +181,8 @@ Internal SRAM is scarce and fast. PSRAM is plentiful and slow. Flash reads disab
 One class of bug only exists on this memory map: **pointer tests based on the sign bit.** MGS tells a script-block pointer apart from a 16-bit proc id with `proc_id < 0`. PSX RAM is at `0x8xxxxxxx`, which is negative as a signed value. PSRAM is at `0x3Cxxxxxx`, which is positive. The result was `PROC 3C1987D2 NOT FOUND`, followed by a `LoadProhibited` at `EXCVADDR 0x00000003`. A `GCL_IS_BLOCK_PTR` macro fixes the site that was hit. Other sites with the same pattern still need an audit.
 
 ### A virtual CD over FAT
+
+![The virtual CD: libfs asks for an absolute sector, virtual_cd.c turns it into a file and an offset on the microSD and hands back one sector at a time](/blog/blog-shots/ports/mgs-esp32/virtual-cd.svg)
 
 libfs works in absolute sectors. It reads the ISO9660 directory once and never uses a file name again. `port/virtual_cd.c` replaces the CD BIOS:
 
@@ -208,6 +216,8 @@ About a third of the obvious explanations in this project turned out to be wrong
 
 ## The bugs
 
+![In game on the handheld, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)
+
 ### Strict aliasing deleted a rotation
 
 - **Symptom:** every character had arms detached from the torso, a knee bent backwards and feet pointing different ways. The world was fine.
@@ -233,6 +243,8 @@ About a third of the obvious explanations in this project turned out to be wrong
 - **Cause 1:** `SetDrawStp` did `((u_long*)p)[1] = 0xE6000000 | stp`. In psyz, word 1 is `len`, and the command belongs in `code[0]`. The reader saw a packet billions of words long, dropped it and resumed **mid-primitive**, decoding vertices as commands. It fired in combat, because muzzle flashes and smoke are what turn on semi-transparency. psyz had already fixed the same mistake in its own `setDrawTPage`, but nobody had reviewed the game-side twin. After the fix: 0 dropped, 0 desync.
 - **Cause 2:** `DG_MakePrim` never initialized the length. It is fixed in one place by deriving `len = psize/4 - 2` and checking the result against the psyz macros (FT4 gives 9, GT4 gives 12, TILE gives 3).
 - **Cause 3, the missing hardware rule:** once textured primitives were included, the probe showed `[cover] code 3E abe 1 tex 1 box -1024,-1024..142,66`, which is the GTE saturation limit. Polygons crossing behind the camera get pinned there as screen-spanning quads. **The PSX GPU refuses any polygon larger than 1023x511**, and the game depends on that. Our rasterizer drew them: 27.8 M texels per 120 frames, about three screens per frame, and 142 ms of rasterization. The size test now runs in `soft_raster.inc.c` **before** clipping, because clipping would shrink the polygon to screen size and hide the very property under test.
+
+![The GPU size rule: a polygon pinned at the GTE's -1024 saturation limit reaches into the 320x240 screen; the PlayStation GPU refuses anything larger than 1023x511, the software rasterizer drew it](/blog/blog-shots/ports/mgs-esp32/gpu-size-rule.svg)
 
 The culling fix from hypothesis 4 was real, even though it was not the cause. The bounding-box test treated a box that crosses the near plane the same as one entirely behind it. Separating the two cases took `kept-saturated` from 16,090 to 4,947. An earlier attempt keyed on saturated coordinates, and it rescued 97% of everything the screen test rejected (+40% rasterization), because a big, distant wall saturates too. Asking about Z directly (`SZ <= H/2`) gave 1,440 instead of 15,000.
 
@@ -315,6 +327,8 @@ The first pass was in s07a, a small room. Total raster time went from 923,000 to
 2. **PSRAM and flash at 120 MHz gave -12%.** I first concluded that this board could not do it. The error "FLASH and PSRAM Mode configuration are not supported" only means `CONFIG_IDF_EXPERIMENTAL_FEATURES=y` is missing. Check `CONFIG_SPIRAM_SPEED 120` in the generated `sdkconfig.h`.
 3. **Scanout ran at 62.5 Hz for a 30 fps game.** Half the pushes resent the same image, each one reading about 120 KB of PSRAM and evicting the rasterizer's textures on the other core. Matching the game's rate gave -6.6%.
 
+![Frame time: rasterization in s07a dropping from 7.69 to 6.18 ms over three steps, and a dock frame of 40.9 ms rasterization plus about 25 ms of logic, about 15 fps against a 33.3 ms target](/blog/blog-shots/ports/mgs-esp32/performance.svg)
+
 **The dock (s00a)** is much heavier. A profile there measured 46,400 textured and 71,680 flat pixels per frame: 40.9 ms of rasterization plus about 25 ms of logic and GTE, which is about **15 fps**. The README currently gives about 15 fps for the dock with enemies. The status document gives 8 to 15 fps by scene, against a target of 30.
 
 A 32-bit fast path for flat fills gained only 2%. The cost is in **textured pixels, at about 207 cycles each**. A 2D game runs much faster on the same rasterizer: a tilemap walks textures in a straight line, and one 64-byte cache line serves 128 pixels. In MGS's rotated triangles, U and V both change per pixel, and nearly every pixel is a cache miss. The data cache is already at its 64 KB maximum.
@@ -363,8 +377,6 @@ All 11 XIAO pins are used. The wiring is documented in the [hardware guide](http
 
 MGS now boots on the handheld, mounts the card, loads the dock and plays without panics, at a frame rate the README describes as similar to the Waveshare board.
 
-![Playing Metal Gear Solid on the handheld at the dock](/blog/blog-shots/ports/mgs-esp32/handheld-in-hand.webp)
-
 ## What does not work yet
 
 - **Codec calls.** The 417,792-byte face group now loads from a static PSRAM reserve, because the game's pool refuses the allocation. The `RADIO.DAT` index is still wrong: the computed start sector is 31,392, and the file has 867 sectors. The input value is bad; the arithmetic is fine. Enabling the real codec screen also panics inside a `printf`.
@@ -387,4 +399,3 @@ MGS now boots on the handheld, mounts the card, loads the dock and plays without
 
 A PlayStation tolerates type punning, division by zero, reads past arrays and sign-tested pointers. A modern compiler and CPU tolerate none of them. The approach that worked on this port was to design every measurement so that it can fail.
 
-![In game on the handheld, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)
