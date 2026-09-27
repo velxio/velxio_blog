@@ -25,7 +25,7 @@ I have loved Metal Gear Solid since I was a kid. When I got a tiny ESP32-S3 boar
 
 The board is the [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): a dual-core ESP32-S3 with 8 MB of PSRAM and 8 MB of flash, on a module of 21 × 17.8 mm. The Sense version adds an expansion board with a camera and a microSD slot, and that microSD slot is where the game's data lives.
 
-I spent a good while finding out. First I looked for a version of the game that had already been rebuilt as C code that runs on a PC, and then I checked whether all of that logic could fit in the ESP32-S3's flash and on a microSD card. It took several attempts, but in the end it worked. A wonderful game now runs on a microcontroller that costs about 10 USD.
+I spent a good while finding out. First I looked for a version of the game that had already been rebuilt as C code that runs on a PC, and then I checked whether all of that logic could fit in the ESP32-S3's flash and on a microSD card. It took several attempts, but in the end it worked. A wonderful game now runs on a microcontroller board that costs about 15 USD.
 
 
 <div style="max-width: 360px; margin: 1.5rem auto;">
