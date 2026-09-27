@@ -15,8 +15,9 @@ tags:
   - handheld
   - xiao
 description: "This article describes a native port of Metal Gear Solid (PlayStation, 1998) to the ESP32-S3 SoC. It covers the platform layer that replaces the PlayStation hardware, memory placement, the debugging method, the main bugs, performance, and a DIY handheld that runs the game."
+ogImage: "/blog/blog-shots/ports/mgs-esp32/cover-wide.webp"
 ---
-![The XIAO ESP32S3 handheld running Metal Gear Solid at the dock, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
+![Metal Gear Solid running on an ESP32-S3: the original PlayStation game ported to a XIAO ESP32S3 Sense microcontroller](/blog/blog-shots/ports/mgs-esp32/cover.webp)
 
 Before this project, I had already ported Castlevania: Symphony of the Night (SOTN) to the same ESP32-S3 board, where it runs at 60 fps. Earlier I had also ported Tomb Raider (through OpenLara), Descent and Driver 2. To pick the next game, I surveyed which PlayStation games have a decompilation that builds portable C, and I chose Metal Gear Solid. SOTN is a 2D game. Metal Gear Solid is a 3D game, which makes it much heavier.
 
