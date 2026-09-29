@@ -4234,12 +4234,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/metal-gear-solid-on-esp32-s3.md",
       "targetFile": "src/data/blog/ja/metal-gear-solid-on-esp32-s3.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-09-28T06:00:05.111Z",
       "nextAttemptAt": "2026-09-28T06:00:05.111Z",
-      "completedAt": null
+      "completedAt": "2026-09-29T06:01:12.641Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "metal-gear-solid-on-esp32-s3",
@@ -4247,12 +4248,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/metal-gear-solid-on-esp32-s3.md",
       "targetFile": "src/data/blog/ru/metal-gear-solid-on-esp32-s3.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-09-28T06:00:05.111Z",
       "nextAttemptAt": "2026-09-28T06:00:05.111Z",
-      "completedAt": null
+      "completedAt": "2026-09-29T06:02:08.604Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
