@@ -213,6 +213,17 @@ libfsは絶対セクタで動作します。ISO9660ディレクトリを一度�
 - **不正な書き込み側にはハードウェアウォッチポイントを使え。** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` により、約230件のGPUデシンクが `DG_PcxRead4Bpp` から来ていることが判明した。これはテクスチャデコーダで、そのスクラッチバッファがライブパケットと重なっていた。
 - **突然の改善は疑え。** カードのマウントに失敗すると、ボードはフラッシュ内の9ステージにフォールバックし、ロード時間は693から21 vblanksに短縮された。これは35倍の高速化に見えるが、カードが欠けていることを意味する。まず `microSD mounted` と `table_size 1152 -> 96 stages` を確認せよ。
 
+### ボードに書き込まずに各ビルドを実行する
+
+この手法は試行のコストが低いときにしか機能しません。何時間も試行錯誤を続けると、変更のたびにボードへ書き込むのは安くありませんでした。USB で XIAO にイメージを書き込み、再起動を待ち、シリアルログを読み、また最初から。そこで各ビルドの実行と確認には [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs) のコマンドラインクライアント `velxio-cli` を使いました。ツールチェーンが生成したのと同じ `.bin` を受け取り、Velxio のシミュレートされた ESP32-S3 上で決まったシミュレーション時間だけ実行し、シリアル出力を返します。おかげで上記のプローブをハードウェアに触れずに読めました。ボードに新しいイメージを書き込むのは、そのビルドにその価値があるときだけでした。
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+インストールと最初の実行は数分で済みます。[velxio-cli クイックスタート](https://velxio.dev/docs/ja/ci/quickstart/?utm_source=blog&utm_campaign=mgs)を参照してください。
+
 ## バグ
 
 ![携帯機でのゲームプレイ、右上にレーダー表示](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)

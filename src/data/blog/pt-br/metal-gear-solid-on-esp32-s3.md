@@ -216,6 +216,17 @@ Cerca de um terço das explicações óbvias neste projeto acabaram se revelando
 - **Use watchpoints de hardware para escritores rebeldes.** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` mostrou que cerca de 230 dessincronizações da GPU vinham de `DG_PcxRead4Bpp`, um decodificador de textura cujo buffer de rascunho se sobrepunha a pacotes ativos.
 - **Desconfie de melhorias repentinas.** Quando o cartão falhou ao montar, a placa caiu para 9 estágios na flash, e os tempos de carregamento caíram de 693 para 21 vblanks. Isso parece um ganho de velocidade de 35x, mas significa que o cartão está faltando. Verifique primeiro `microSD mounted` e `table_size 1152 -> 96 stages`.
 
+### Rodar cada build sem gravar a placa
+
+Esse método só funciona quando testar algo é barato, e depois de várias horas de tentativa e erro, gravar a placa a cada mudança não era: escrever a imagem na XIAO por USB, esperar o reboot, ler o log serial, repetir. Então, para rodar e conferir cada build, usei o `velxio-cli`, o cliente de linha de comando do [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs). Ele recebe o mesmo `.bin` que o meu toolchain gerou, executa no ESP32-S3 simulado do Velxio por um tempo simulado fixo e devolve a saída serial, então eu conseguia ler as sondas acima sem tocar no hardware. A placa só recebia uma imagem nova quando um build valia a pena.
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+Instalar e fazer a primeira execução leva poucos minutos: veja o [guia rápido do velxio-cli](https://velxio.dev/docs/pt-br/ci/quickstart/?utm_source=blog&utm_campaign=mgs).
+
 ## Os bugs
 
 ![No jogo no portátil, com o radar no canto superior direito](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)

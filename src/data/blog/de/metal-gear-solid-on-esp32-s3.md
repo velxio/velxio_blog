@@ -216,6 +216,17 @@ Etwa ein Drittel der naheliegenden Erklärungen in diesem Projekt erwies sich al
 - **Nutze Hardware-Watchpoints für ausreißende Schreiber.** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` zeigte, dass etwa 230 GPU-Desyncs von `DG_PcxRead4Bpp` stammten, einem Textur-Decoder, dessen Scratch-Puffer mit aktiven Paketen überlappte.
 - **Sei misstrauisch bei plötzlichen Verbesserungen.** Als die Karte nicht gemountet werden konnte, fiel das Board auf 9 Stages im Flash zurück, und die Ladezeiten sanken von 693 auf 21 vblanks. Das sieht wie eine 35-fache Beschleunigung aus, bedeutet aber, dass die Karte fehlt. Prüfe zuerst auf `microSD mounted` und `table_size 1152 -> 96 stages`.
 
+### Jeden Build ausführen, ohne das Board zu flashen
+
+Diese Methode funktioniert nur, wenn ein Versuch wenig kostet, und nach mehreren Stunden Versuch und Irrtum war das Flashen nach jeder Änderung alles andere als billig: Image per USB auf den XIAO schreiben, auf den Neustart warten, das serielle Log lesen, von vorn. Deshalb habe ich jeden Build mit `velxio-cli` ausgeführt und geprüft, dem Kommandozeilen-Client von [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs). Er nimmt dieselbe `.bin`, die meine Toolchain erzeugt, führt sie eine feste simulierte Zeit lang auf Velxios simuliertem ESP32-S3 aus und liefert die serielle Ausgabe zurück. So konnte ich die Messpunkte oben lesen, ohne die Hardware anzufassen. Das Board bekam nur dann ein neues Image, wenn sich ein Build dafür lohnte.
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+Installation und erster Lauf dauern ein paar Minuten: siehe den [velxio-cli-Schnellstart](https://velxio.dev/docs/de/ci/quickstart/?utm_source=blog&utm_campaign=mgs).
+
 ## Die Bugs
 
 ![Im Spiel auf dem Handheld, mit dem Radar in der oberen rechten Ecke](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)

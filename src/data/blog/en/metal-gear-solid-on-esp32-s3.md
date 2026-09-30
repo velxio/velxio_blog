@@ -214,6 +214,17 @@ About a third of the obvious explanations in this project turned out to be wrong
 - **Use hardware watchpoints for rogue writers.** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` showed that about 230 GPU desyncs came from `DG_PcxRead4Bpp`, a texture decoder whose scratch buffer overlapped live packets.
 - **Be suspicious of sudden improvements.** When the card failed to mount, the board fell back to 9 stages in flash, and load times dropped from 693 to 21 vblanks. That looks like a 35x speedup, but it means the card is missing. Check for `microSD mounted` and `table_size 1152 -> 96 stages` first.
 
+### Running each build without flashing the board
+
+That method only works when trying something is cheap, and after several hours of trial and error, flashing the board after every change was not: write the image to the XIAO over USB, wait for the reboot, read the serial log, repeat. So to run and check each build I used `velxio-cli`, the command-line client of [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs). It takes the same `.bin` my toolchain produced, runs it on Velxio's simulated ESP32-S3 for a fixed amount of simulated time and hands back the serial output, so I could read the probes above without touching the hardware. The board only got a new image when a build was worth it.
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+Installing it and doing a first run takes a few minutes: see the [velxio-cli quickstart](https://velxio.dev/docs/ci/quickstart/?utm_source=blog&utm_campaign=mgs).
+
 ## The bugs
 
 ![In game on the handheld, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)

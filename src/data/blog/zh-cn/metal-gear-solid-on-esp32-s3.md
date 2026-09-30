@@ -216,6 +216,17 @@ libfs 以绝对扇区为单位工作。它读取一次 ISO9660 目录，之后�
 - **用硬件观察点抓流氓写入者。** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` 显示大约 230 次 GPU 失同步来自 `DG_PcxRead4Bpp`，这是一个纹理解码器，其暂存缓冲区与活动数据包重叠了。
 - **对突然的改善保持怀疑。** 当存储卡挂载失败时，开发板回退到 flash 中的 9 个阶段，加载时间从 693 个 vblank 降到 21 个。这看起来像是 35 倍的加速，但这意味着存储卡不见了。先检查 `microSD mounted` 和 `table_size 1152 -> 96 stages`。
 
+### 不烧录开发板也能运行每一次构建
+
+这种方法只有在尝试成本很低时才奏效。经过几个小时的反复试错，每次改动后都去烧录开发板的成本并不低：通过 USB 把镜像写入 XIAO，等待重启，读取串口日志，然后再来一遍。所以我用 [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs) 的命令行客户端 `velxio-cli` 来运行和检查每一次构建。它接收我的工具链生成的同一个 `.bin`，在 Velxio 模拟的 ESP32-S3 上运行固定的模拟时长，并返回串口输出，这样上面那些探针都能在不碰硬件的情况下读到。只有当某次构建值得时，开发板才会被写入新的镜像。
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+安装并完成第一次运行只需几分钟：参见 [velxio-cli 快速入门](https://velxio.dev/docs/zh-cn/ci/quickstart/?utm_source=blog&utm_campaign=mgs)。
+
 ## 那些 bug
 
 ![掌机上的游戏画面，雷达位于右上角](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)

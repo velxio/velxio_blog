@@ -216,6 +216,17 @@ Environ un tiers des explications évidentes de ce projet se sont révélées fa
 - **Utilisez les points de surveillance matériels pour les écrivains indésirables.** `esp_cpu_set_watchpoint(0, addr, 4, STORE)` a montré qu'environ 230 désynchronisations GPU venaient de `DG_PcxRead4Bpp`, un décodeur de texture dont le tampon de travail chevauchait des paquets actifs.
 - **Méfiez-vous des améliorations soudaines.** Quand la carte n'a pas pu être montée, la carte est passée à 9 étapes en flash, et les temps de chargement sont tombés de 693 à 21 vblanks. Cela ressemble à une accélération de 35x, mais cela signifie que la carte est absente. Vérifiez d'abord `microSD mounted` et `table_size 1152 -> 96 stages`.
 
+### Exécuter chaque build sans flasher la carte
+
+Cette méthode ne fonctionne que si essayer coûte peu, et après plusieurs heures d'essais et d'erreurs, flasher la carte après chaque modification ne coûtait pas peu : écrire l'image sur la XIAO en USB, attendre le redémarrage, lire le log série, recommencer. Pour exécuter et vérifier chaque build, j'ai donc utilisé `velxio-cli`, le client en ligne de commande de [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=mgs). Il prend le même `.bin` que produit ma chaîne de compilation, l'exécute sur l'ESP32-S3 simulé de Velxio pendant une durée simulée fixe et renvoie la sortie série : je pouvais lire les sondes ci-dessus sans toucher au matériel. La carte ne recevait une nouvelle image que lorsqu'un build le méritait.
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+L'installation et un premier lancement prennent quelques minutes : voir le [démarrage rapide de velxio-cli](https://velxio.dev/docs/fr/ci/quickstart/?utm_source=blog&utm_campaign=mgs).
+
 ## Les bugs
 
 ![En jeu sur la console portable, avec le radar dans le coin supérieur droit](/blog/blog-shots/ports/mgs-esp32/dock-final.webp)
