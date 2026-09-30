@@ -158,7 +158,7 @@ The report was "I can't jump." Three bugs were stacked:
 
 The goal was a handheld console. The parts:
 
-- **Seeed XIAO ESP32S3 Sense**: the same ESP32-S3 SoC with 8 MB PSRAM, 8 MB flash, and a microSD slot on its expansion board.
+- **[Seeed XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=sotn-esp32)**: the same ESP32-S3 SoC with 8 MB PSRAM, 8 MB flash, and a microSD slot on its expansion board.
 - **ILI9341 320×240 SPI panel**: the PlayStation's native resolution, so no scaling is needed.
 - **An analog stick** taken from a drone controller.
 - **Eight buttons.**

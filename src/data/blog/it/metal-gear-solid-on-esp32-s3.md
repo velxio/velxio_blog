@@ -23,7 +23,7 @@ Amo Metal Gear Solid da quando ero bambino. Quando ho ricevuto una minuscola sch
 
 ![Il Seeed Studio XIAO ESP32S3 Sense: 21 × 17,8 × 15 mm con la sua scheda camera collegata (foto: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-La scheda è il [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): un ESP32-S3 dual-core con 8 MB di PSRAM e 8 MB di flash, su un modulo di 21 × 17,8 mm. La versione Sense aggiunge una scheda di espansione con una camera e uno slot microSD, e quello slot microSD è dove risiedono i dati del gioco.
+La scheda è il [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32): un ESP32-S3 dual-core con 8 MB di PSRAM e 8 MB di flash, su un modulo di 21 × 17,8 mm. La versione Sense aggiunge una scheda di espansione con una camera e uno slot microSD, e quello slot microSD è dove risiedono i dati del gioco.
 
 Ci ho messo un bel po' a scoprirlo. Prima ho cercato una versione del gioco che fosse già stata ricostruita come codice C eseguibile su PC, poi ho verificato se tutta quella logica potesse stare nella flash dell'ESP32-S3 e su una scheda microSD. Ci sono voluti diversi tentativi, ma alla fine ha funzionato. Un gioco meraviglioso ora gira su una scheda microcontroller che costa circa 15 USD.
 
@@ -362,7 +362,7 @@ Un percorso veloce a 32 bit per i riempimenti piatti ha guadagnato solo il 2%. I
 
 L'handheld è costruito con:
 
-- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), la cui scheda di espansione fornisce lo slot microSD.
+- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), la cui scheda di espansione fornisce lo slot microSD.
 - Un pannello SPI ILI9341.
 - Un gimbal di un controller per droni.
 - 8 pulsanti: 6 su una scala di resistori su un pin ADC, più fuoco e mira sui propri pin, perché una scala registra un solo pulsante alla volta.

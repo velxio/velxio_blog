@@ -23,7 +23,7 @@ Ich liebe Metal Gear Solid seit meiner Kindheit. Als ich ein winziges ESP32-S3-B
 
 ![Das Seeed Studio XIAO ESP32S3 Sense: 21 × 17,8 × 15 mm mit aufgesetztem Kamera-Board (Foto: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-Das Board ist das [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): ein Dual-Core-ESP32-S3 mit 8 MB PSRAM und 8 MB Flash, auf einem Modul von 21 × 17,8 mm. Die Sense-Version fügt ein Erweiterungsboard mit einer Kamera und einem microSD-Slot hinzu, und in diesem microSD-Slot liegen die Spieldaten.
+Das Board ist das [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32): ein Dual-Core-ESP32-S3 mit 8 MB PSRAM und 8 MB Flash, auf einem Modul von 21 × 17,8 mm. Die Sense-Version fügt ein Erweiterungsboard mit einer Kamera und einem microSD-Slot hinzu, und in diesem microSD-Slot liegen die Spieldaten.
 
 Ich habe eine ganze Weile damit verbracht, das herauszufinden. Zuerst suchte ich nach einer Version des Spiels, die bereits als C-Code neu aufgebaut worden war und auf einem PC läuft, und dann prüfte ich, ob all diese Logik in den Flash des ESP32-S3 und auf eine microSD-Karte passt. Es brauchte mehrere Anläufe, aber am Ende hat es funktioniert. Ein wunderbares Spiel läuft jetzt auf einem Mikrocontroller-Board, das etwa 15 USD kostet.
 
@@ -362,7 +362,7 @@ Ein 32-Bit-Fast-Path für flache Füllungen brachte nur 2%. Die Kosten liegen be
 
 Das Handheld besteht aus:
 
-- Einem [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), dessen Erweiterungsboard den microSD-Slot bereitstellt.
+- Einem [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), dessen Erweiterungsboard den microSD-Slot bereitstellt.
 - Einem ILI9341-SPI-Panel.
 - Einem Drohnencontroller-Gimbal.
 - 8 Tasten: 6 auf einer Widerstandsleiter an einem ADC-Pin, plus Feuer und Zielen an eigenen Pins, weil eine Leiter nur jeweils eine Taste registriert.

@@ -23,7 +23,7 @@ Me ha encantado Metal Gear Solid desde que era un crío. Cuando conseguí una pl
 
 ![La Seeed Studio XIAO ESP32S3 Sense: 21 × 17,8 × 15 mm con su placa de cámara acoplada (foto: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-La placa es la [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): un ESP32-S3 de doble núcleo con 8 MB de PSRAM y 8 MB de flash, en un módulo de 21 × 17,8 mm. La versión Sense añade una placa de expansión con cámara y una ranura microSD, y esa ranura microSD es donde viven los datos del juego.
+La placa es la [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32): un ESP32-S3 de doble núcleo con 8 MB de PSRAM y 8 MB de flash, en un módulo de 21 × 17,8 mm. La versión Sense añade una placa de expansión con cámara y una ranura microSD, y esa ranura microSD es donde viven los datos del juego.
 
 Tardé un buen rato en averiguarlo. Primero busqué una versión del juego que ya se hubiera reconstruido como código C que se ejecutara en un PC, y luego comprobé si toda esa lógica cabría en la flash del ESP32-S3 y en una tarjeta microSD. Hicieron falta varios intentos, pero al final funcionó. Un juego maravilloso se ejecuta ahora en una placa de microcontrolador que cuesta unos 15 USD.
 
@@ -359,7 +359,7 @@ Una ruta rápida de 32 bits para rellenos planos solo ganó un 2%. El coste est�
 
 La consola portátil está construida con:
 
-- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), cuya placa de expansión proporciona la ranura microSD.
+- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), cuya placa de expansión proporciona la ranura microSD.
 - Un panel SPI ILI9341.
 - Un gimbal de mando de dron.
 - 8 botones: 6 en una escalera de resistencias en un pin ADC, más disparo y apuntado en sus propios pines, porque una escalera solo registra un botón a la vez.

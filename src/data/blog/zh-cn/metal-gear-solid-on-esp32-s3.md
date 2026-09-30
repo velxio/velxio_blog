@@ -23,7 +23,7 @@ ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
 
 ![Seeed Studio XIAO ESP32S3 Sense：21 × 17.8 × 15 毫米，附带摄像头扩展板（照片：Seeed Studio）](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-这块板子是 [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)：双核 ESP32-S3，8 MB PSRAM 和 8 MB flash，模块尺寸仅 21 × 17.8 毫米。Sense 版本还附带一块带摄像头和 microSD 卡槽的扩展板，而游戏数据就存放在那张 microSD 卡里。
+这块板子是 [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32)：双核 ESP32-S3，8 MB PSRAM 和 8 MB flash，模块尺寸仅 21 × 17.8 毫米。Sense 版本还附带一块带摄像头和 microSD 卡槽的扩展板，而游戏数据就存放在那张 microSD 卡里。
 
 我花了很长时间才搞清楚。首先，我寻找一个已经被重构成可在 PC 上运行的 C 代码版本的游戏，然后检查所有这些逻辑能否装进 ESP32-S3 的 flash 和一张 microSD 卡里。经过多次尝试，最终成功了。一款美妙的游戏如今能在一块售价约 15 美元的微控制器开发板上运行。
 
@@ -362,7 +362,7 @@ psyz 的 `VSync` 在所有模式下都把结果截断为 16 位，但 `VSync(-1)
 
 掌机由以下部分组成：
 
-- 一块 [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)，其扩展板提供 microSD 卡槽。
+- 一块 [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32)，其扩展板提供 microSD 卡槽。
 - 一块 ILI9341 SPI 面板。
 - 一个无人机遥控器云台。
 - 8 个按钮：6 个接在一个 ADC 引脚上的电阻梯，加上开火和瞄准各自独立的引脚，因为电阻梯一次只能识别一个按钮。

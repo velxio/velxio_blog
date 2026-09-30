@@ -23,7 +23,7 @@ J'adore Metal Gear Solid depuis que je suis gamin. Quand j'ai reçu une minuscul
 
 ![Le Seeed Studio XIAO ESP32S3 Sense : 21 × 17,8 × 15 mm avec sa carte caméra attachée (photo : Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-La carte est le [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html) : un ESP32-S3 double cœur avec 8 Mo de PSRAM et 8 Mo de flash, sur un module de 21 × 17,8 mm. La version Sense ajoute une carte d'extension avec une caméra et un emplacement microSD, et c'est dans cet emplacement microSD que résident les données du jeu.
+La carte est le [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32) : un ESP32-S3 double cœur avec 8 Mo de PSRAM et 8 Mo de flash, sur un module de 21 × 17,8 mm. La version Sense ajoute une carte d'extension avec une caméra et un emplacement microSD, et c'est dans cet emplacement microSD que résident les données du jeu.
 
 J'ai passé un bon moment à chercher. D'abord, j'ai cherché une version du jeu qui avait déjà été reconstruite en code C tournant sur PC, puis j'ai vérifié si toute cette logique pouvait tenir dans la flash de l'ESP32-S3 et sur une carte microSD. Il a fallu plusieurs tentatives, mais au final, ça a marché. Un jeu merveilleux tourne désormais sur une carte microcontrôleur qui coûte environ 15 USD.
 
@@ -362,7 +362,7 @@ Un chemin rapide 32 bits pour les remplissages plats n'a gagné que 2%. Le coût
 
 La console portable est construite à partir de :
 
-- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), dont la carte d'extension fournit le slot microSD.
+- Un [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), dont la carte d'extension fournit le slot microSD.
 - Un écran SPI ILI9341.
 - Un joystick de manette de drone.
 - 8 boutons : 6 sur une échelle de résistances sur une broche ADC, plus tir et visée sur leurs propres broches, car une échelle n'enregistre qu'un bouton à la fois.

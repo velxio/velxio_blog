@@ -23,7 +23,7 @@ ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
 
 ![Seeed Studio XIAO ESP32S3 Sense — カメラボードを取り付けた状態で21 × 17.8 × 15 mm（写真 — Seeed Studio）](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-使用したボードは[Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)です。デュアルコアESP32-S3に8 MBのPSRAMと8 MBのフラッシュを搭載し、モジュールサイズは21 × 17.8 mmです。SenseバージョンにはカメラとmicroSDスロットを備えた拡張ボードが付属しており、ゲームのデータはこのmicroSDスロットに置かれています。
+使用したボードは[Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32)です。デュアルコアESP32-S3に8 MBのPSRAMと8 MBのフラッシュを搭載し、モジュールサイズは21 × 17.8 mmです。SenseバージョンにはカメラとmicroSDスロットを備えた拡張ボードが付属しており、ゲームのデータはこのmicroSDスロットに置かれています。
 
 答えを見つけるまでにかなりの時間を費やしました。まず、PC上で動作するCコードとしてすでに再構築されたバージョンのゲームを探し、次にそのロジック全体がESP32-S3のフラッシュとmicroSDカードに収まるかどうかを確認しました。何度か試行錯誤しましたが、最終的にはうまくいきました。素晴らしいゲームが、約15米ドルのマイコンボード上で動作するようになったのです。
 
@@ -359,7 +359,7 @@ psyzの`VSync`はすべてのモードで結果を16ビットに切り詰めて�
 
 携帯機は以下から構成されています。
 
-- [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)。その拡張ボードがmicroSDスロットを提供します。
+- [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32)。その拡張ボードがmicroSDスロットを提供します。
 - ILI9341 SPIパネル。
 - ドローンコントローラのジンバル。
 - 8つのボタン。6つは1つのADCピン上の抵抗ラダーに、加えてfireとaimは専用ピンに配置しました。ラダーは同時に1つのボタンしか認識しないためです。

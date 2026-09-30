@@ -23,7 +23,7 @@ Eu amo Metal Gear Solid desde criança. Quando consegui uma placa ESP32-S3 minú
 
 ![O Seeed Studio XIAO ESP32S3 Sense: 21 × 17,8 × 15 mm com sua placa de câmera acoplada (foto: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-A placa é a [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): um ESP32-S3 dual-core com 8 MB de PSRAM e 8 MB de flash, em um módulo de 21 × 17,8 mm. A versão Sense adiciona uma placa de expansão com câmera e um slot de microSD, e é nesse slot de microSD que os dados do jogo ficam.
+A placa é a [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32): um ESP32-S3 dual-core com 8 MB de PSRAM e 8 MB de flash, em um módulo de 21 × 17,8 mm. A versão Sense adiciona uma placa de expansão com câmera e um slot de microSD, e é nesse slot de microSD que os dados do jogo ficam.
 
 Passei um bom tempo descobrindo. Primeiro procurei uma versão do jogo que já tivesse sido reconstruída como código C que roda em um PC, e depois verifiquei se toda aquela lógica caberia na flash do ESP32-S3 e em um cartão microSD. Foram várias tentativas, mas no final deu certo. Um jogo maravilhoso agora roda em uma placa de microcontrolador que custa cerca de 15 dólares.
 
@@ -362,7 +362,7 @@ Um caminho rápido de 32 bits para preenchimentos planos ganhou apenas 2%. O cus
 
 O portátil é construído com:
 
-- Um [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), cuja placa de expansão fornece o slot de microSD.
+- Um [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), cuja placa de expansão fornece o slot de microSD.
 - Um painel SPI ILI9341.
 - Um gimbal de controle de drone.
 - 8 botões: 6 em uma escada de resistores em um pino ADC, mais fire e aim em pinos próprios, porque uma escada só registra um botão por vez.

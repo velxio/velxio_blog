@@ -23,7 +23,7 @@ ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
 
 ![Seeed Studio XIAO ESP32S3 Sense: 21 × 17,8 × 15 мм с прикреплённой платой камеры (фото: Seeed Studio)](/blog/blog-shots/ports/mgs-esp32/xiao-esp32s3-sense-size.webp)
 
-Эта плата — [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html): двухъядерный ESP32-S3 с 8 МБ PSRAM и 8 МБ флеш-памяти, на модуле размером 21 × 17,8 мм. Версия Sense добавляет плату расширения с камерой и слотом microSD, и именно в этом слоте microSD хранятся данные игры.
+Эта плата — [Seeed Studio XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32): двухъядерный ESP32-S3 с 8 МБ PSRAM и 8 МБ флеш-памяти, на модуле размером 21 × 17,8 мм. Версия Sense добавляет плату расширения с камерой и слотом microSD, и именно в этом слоте microSD хранятся данные игры.
 
 Я потратил немало времени на выяснение. Сначала я искал версию игры, которая уже была пересобрана в виде C-кода, работающего на ПК, а затем проверил, поместится ли вся эта логика во флеш-память ESP32-S3 и на карту microSD. Потребовалось несколько попыток, но в конце концов всё заработало. Замечательная игра теперь работает на плате микроконтроллера стоимостью около 15 долларов.
 
@@ -359,7 +359,7 @@ velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log
 
 Портативная консоль собрана из:
 
-- [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), чья плата расширения предоставляет слот microSD.
+- [XIAO ESP32S3 **Sense**](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=mgs-esp32), чья плата расширения предоставляет слот microSD.
 - Панели ILI9341 SPI.
 - Подвеса дрона-контроллера.
 - 8 кнопок: 6 на резисторной лестнице на одном выводе ADC, плюс огонь и прицеливание на своих выводах, потому что лестница регистрирует только одну кнопку за раз.
