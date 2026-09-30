@@ -246,6 +246,17 @@ Two lessons from this stretch:
 - **My serial listener was resetting the board.** Opening the port the default way asserts DTR/RTS, which on the S3's native USB are reset and boot-select. Every time I connected to inspect a frozen screen, I rebooted the board and read a healthy log. The fix is to build the port object, lower both lines, and then open it.
 - **Measure the whole operation.** My first scanout timing split "wait" and "convert" but left out the draw call itself, which blocks when the SPI queue is full. It reported 5 ms for a frame that took 24 ms.
 
+### Running each build without flashing the board
+
+After several hours of trial and error, flashing the board after every change was the slowest part of the loop: write the image over USB, wait for the reboot, reconnect the serial port without resetting the board again, read the log, repeat. So to run and check each build I used `velxio-cli`, the command-line client of [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=sotn). It takes the same `.bin` my toolchain produced, runs it on Velxio's simulated ESP32-S3 for a fixed amount of simulated time and hands back the serial output, so I could read counters and timings without touching the hardware. The board only got a new image when a build was worth it.
+
+```bash
+# velxio.toml, next to the build: board = "xiao-esp32-s3", firmware = the merged .bin
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
+Installing it and doing a first run takes a few minutes: see the [velxio-cli quickstart](https://velxio.dev/docs/ci/quickstart/?utm_source=blog&utm_campaign=sotn).
+
 ## Adding a stage: the memory budget, again
 
 Walking out of the Alchemy Lab leads to the Castle Entrance (NP3). Adding it overflowed internal RAM by 160 KB. The stage's compressed graphics, palettes, tile maps and sprite tables were declared writable, so they were copied into RAM at boot. Marking them `const` moved them to flash. The upstream PC port had already added NP3, and that commit came across cleanly.
