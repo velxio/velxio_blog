@@ -3,7 +3,7 @@ author: Velxio
 pubDatetime: 2026-10-02T20:14:25Z
 title: "Castlevania: Symphony of the Night running natively on the ESP32-S3"
 translationKey: castlevania-sotn-on-esp32-s3
-featured: false
+featured: true
 draft: false
 tags:
   - esp32
