@@ -178,7 +178,9 @@ The report was "I can't jump." Three bugs were stacked:
 
 ![The finished handheld from above: ILI9341 panel, drone-gimbal stick, buttons and the XIAO on perfboard](/blog/blog-shots/ports/sotn-esp32/handheld-top-view.webp)
 
-![The back of the handheld: point-to-point wiring on the perfboard, the panel's own SD slot (unused) and the XIAO's camera module, removed](/blog/blog-shots/ports/sotn-esp32/handheld-back-wiring.webp)
+![The back of the handheld: point-to-point wiring on the perfboard and the panel's own SD slot (unused). The XIAO's camera module, removed, sits beside it](/blog/blog-shots/ports/sotn-esp32/handheld-back-camera-removed.webp)
+
+![The front of the handheld next to the XIAO's camera module, which the port doesn't use and was taken off](/blog/blog-shots/ports/sotn-esp32/handheld-front-camera-removed.webp)
 
 The goal was a handheld console. It is the same hardware that later ran [Metal Gear Solid](/blog/posts/metal-gear-solid-on-esp32-s3/): SOTN was the first game on it. The parts:
 
