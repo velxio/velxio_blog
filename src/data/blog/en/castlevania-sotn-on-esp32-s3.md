@@ -1,10 +1,10 @@
 ---
 author: Velxio
-pubDatetime: 2026-09-27T20:17:27Z
+pubDatetime: 2026-10-02T20:14:25Z
 title: "Castlevania: Symphony of the Night running natively on the ESP32-S3"
 translationKey: castlevania-sotn-on-esp32-s3
 featured: false
-draft: true
+draft: false
 tags:
   - esp32
   - esp32-s3
@@ -14,11 +14,16 @@ tags:
   - debugging
   - handheld
   - xiao
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
 description: "This article describes a native port of Castlevania: Symphony of the Night to the ESP32-S3, built on the game's community decompilation. It covers the architecture, fitting the game into memory, a software rasterizer that reaches 60 fps, the latent bugs the port exposed, and a handheld console built around a XIAO ESP32S3 Sense."
 ---
-![TODO: hero photo: handheld and Waveshare board side by side](/blog/blog-shots/ports/sotn-esp32/hero.webp)
+![The XIAO ESP32S3 handheld running Castlevania: Symphony of the Night in the Alchemy Laboratory](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)
 
-Before this project, I had already ported other games to the same Waveshare ESP32-S3 board: Tomb Raider (through the OpenLara engine), Descent, and Driver 2. I chose Castlevania: Symphony of the Night (SOTN) next because its community decompilation builds as portable C, which makes a native port possible where emulation is not.
+In the [Metal Gear Solid article](/blog/posts/metal-gear-solid-on-esp32-s3/) I showed the handheld console I built around a XIAO ESP32S3 Sense. Castlevania: Symphony of the Night (SOTN) is the other PlayStation game it runs, and the one that came first: it was running at 60 fps on a Waveshare ESP32-S3 development board before the handheld existed, and later moved onto it.
+
+It was possible for the same reason as Metal Gear Solid. SOTN's community decompilation builds as portable C, so the game can be compiled for the ESP32-S3 instead of emulated.
+
+<!-- YOUTUBE: gameplay and build video goes here -->
 
 This article covers how the port is structured, how the game fits into the SoC's memory, how the software rasterizer reached 60 fps, the bugs the original hardware had been hiding, and a handheld console I built around a Seeed XIAO ESP32S3 Sense.
 
@@ -51,7 +56,7 @@ The layers, from the game down to the hardware:
 3. **Platform layer (esp32/main)**: VSync, root counters, input, FAT files, audio, LCD scanout
 4. **ESP32-S3 hardware**: LX7 cores, SRAM, PSRAM, flash, SPI LCD
 
-![TODO: diagram: game / psyz / platform layer / hardware](/blog/blog-shots/ports/sotn-esp32/architecture.webp)
+![The layers of the port and the two cores: the game and the rasterizer on core 0, LCD scanout and audio on core 1, and the panel and microSD sharing SPI2 on the handheld](/blog/blog-shots/ports/sotn-esp32/architecture.svg)
 
 - **Game**: the decompiled engine (`src/dra`), the player and weapon code, and each castle area ("stage"). These are unchanged except for bug fixes.
 - **psyz**: the SDK reimplementation. I added a third renderer to it, `PSYZ_RENDERER=soft`. It is a packet parser plus a rasterizer core with no SDL dependency, so the same file compiles on Windows (for testing against the GPU reference) and on the SoC.
@@ -64,6 +69,8 @@ Two design decisions shaped everything else.
 **Stages are linked statically.** On a PC, each castle area is a DLL loaded on demand. The ESP32-S3 has no dynamic linker, so every area is compiled into the firmware, and a small table maps a stage name to its init function. That decision caused problems twice, as described in "Bugs the PlayStation forgives" and "Adding a stage" below.
 
 ## Fitting a PlayStation game into 512 KB
+
+![Alucard next to one of the laboratory's statues](/blog/blog-shots/ports/sotn-esp32/handheld-statue.webp)
 
 The first link failed by 3.34 MB of internal RAM. Most of that was not the game's fault:
 
@@ -83,6 +90,8 @@ After 28 rounds of linking, the numbers were:
 - About 100 KB of internal heap free at runtime.
 
 ## The software rasterizer, and getting to 60 fps
+
+![The laboratory's flames: semi-transparent effects drawn by the software rasterizer](/blog/blog-shots/ports/sotn-esp32/handheld-flames.webp)
 
 SOTN is a 2D game, and its primitive mix is small: textured and Gouraud quads, 16×16 sprites for the tile layers, rectangles, and lines. There is no 3D and no geometry transform engine, which made a software rasterizer realistic.
 
@@ -107,7 +116,7 @@ The change to scan out from the finished buffer needs some explanation. The obvi
 
 The PlayStation has no memory protection. A stray read returns whatever is there, and a stray write lands in memory that often nobody checks. The PC build mostly hides these bugs too, because its statics are large and forgiving. The ESP32-S3 has an MMU, tight memory, and neighbors that matter, so porting to it turned out to be a very good way to find latent bugs.
 
-![TODO: screenshot: a crash backtrace, or the GDB session](/blog/blog-shots/ports/sotn-esp32/gdb.webp)
+![Fighting in the Alchemy Laboratory on the handheld](/blog/blog-shots/ports/sotn-esp32/handheld-combat-1.webp)
 
 ### How I found them
 
@@ -136,6 +145,8 @@ Doors and breakable walls write to the room's tile map. With the generated maps 
 
 ### The enemy name
 
+![The enemy-name box at the bottom of the screen, drawn by the same BottomCornerText code that used to overrun the stack](/blog/blog-shots/ports/sotn-esp32/handheld-combat-2.webp)
+
 With the Faerie Scroll relic, the game prints the name of the enemy you hit. `BottomCornerText` scans the string for the PlayStation's `FF 00` terminator. PC strings are plain C strings, so the scan ran off the end and overwrote a 64-byte stack buffer. The symptom was "it freezes as soon as I touch an enemy." The fix bounds the scan.
 
 ### A race that didn't exist on the PlayStation
@@ -154,9 +165,11 @@ The report was "I can't jump." Three bugs were stacked:
 
 ## The handheld: hardware bring-up on a XIAO ESP32S3 Sense
 
-![TODO: photo: the handheld internals / wiring](/blog/blog-shots/ports/sotn-esp32/handheld-inside.webp)
+![The finished handheld from above: ILI9341 panel, drone-gimbal stick, buttons and the XIAO on perfboard](/blog/blog-shots/ports/sotn-esp32/handheld-top-view.webp)
 
-The goal was a handheld console. The parts:
+![The back of the handheld: point-to-point wiring on the perfboard, the panel's own SD slot (unused) and the XIAO's camera module, removed](/blog/blog-shots/ports/sotn-esp32/handheld-back-wiring.webp)
+
+The goal was a handheld console. It is the same hardware that later ran [Metal Gear Solid](/blog/posts/metal-gear-solid-on-esp32-s3/): SOTN was the first game on it. The parts:
 
 - **[Seeed XIAO ESP32S3 Sense](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html?utm_source=velxio&utm_medium=blog&utm_campaign=sotn-esp32)**: the same ESP32-S3 SoC with 8 MB PSRAM, 8 MB flash, and a microSD slot on its expansion board.
 - **ILI9341 320×240 SPI panel**: the PlayStation's native resolution, so no scaling is needed.
@@ -169,7 +182,7 @@ Six of the buttons share one ADC pin through a **resistor ladder**: a 10k pull-u
 
 The full wiring diagram, parts list and button map are in the [hardware guide](https://github.com/davidmonterocrespo24/sotn-decomp/blob/esp32-port/esp32/hardware/HARDWARE.md) in the repository.
 
-![TODO: wiring diagram image: esp32/hardware/wiring.svg](/blog/blog-shots/ports/sotn-esp32/wiring.webp)
+![Wiring of the handheld, drawn with Velxio's part art: XIAO ESP32S3 Sense, ILI9341 panel, analog stick, six-button resistor ladder and two direct buttons](/blog/blog-shots/ports/sotn-esp32/wiring-velxio-parts.svg)
 
 Bring-up was its own list of lessons. Before touching the game, I wrote a separate shakedown firmware that draws color bars and shows every button and the stick on screen:
 
@@ -204,6 +217,8 @@ The first build flickered. I assumed the SPI clock was too slow and raised it fr
 - The game produced one every 16.7 ms.
 - So **the game lapped the panel**: it swapped buffers and started redrawing the one the DMA was still transmitting.
 
+![Timeline: the game draws a frame every 16.7 ms into buffers A and B while the panel takes about 24 ms to receive one, so the game redraws a buffer the DMA is still sending](/blog/blog-shots/ports/sotn-esp32/flicker.svg)
+
 This was a buffer coherence problem. The fix was the copy path the Waveshare port had kept as a safety net: copy the finished frame, then send the copy. My first version of it had two bugs:
 
 - It copied only the rows of the rasterizer's *current clip rectangle*, which an effect can shrink to a few rows. The screen froze while the game kept running.
@@ -211,7 +226,6 @@ This was a buffer coherence problem. The fix was the copy path the Waveshare por
 
 Even after both fixes the rectangles stayed. Dropping the SPI clock back to 40 MHz made them vanish: **the jumper wires couldn't hold 80 MHz**, and a byte slip shifts a whole 8-line band. The S3's SPI clock divides an 80 MHz source, so the only options are 80 and 40 MHz, with nothing in between.
 
-![TODO: photo: screen with the sliding bands, if you have one](/blog/blog-shots/ports/sotn-esp32/bands.webp)
 
 With the wires as the bottleneck, the remaining option was to send less data. Each 8-line band is fingerprinted as it is converted to RGB565, and bands identical to what the panel already shows are skipped. Dropped frames went from about 40% to 6%. That gives roughly **55 fps on screen** when the camera is still, while the game logic stays at full speed.
 
@@ -229,6 +243,8 @@ AddPrim ← MenuDrawImg ← MenuDrawChar ← MenuDrawStr ← MenuDrawStats ← M
 ```
 
 The pause menu takes the next free sprite with `&g_CurrentBuffer->sprite[g_GpuUsage.sp]` and never checks the bound. `sprite[]` is the last field of a GPU buffer, and the second buffer starts right after it, beginning with its `next` link. Drawing the stats text pushed past 512 sprites, and `AddPrim` wrote a primitive header over the link. The same game checks `g_GpuUsage.sp < MAX_SPRT_COUNT` elsewhere, but the menu didn't. Two lines fixed it.
+
+![The two GPU buffers sit back to back in memory; the pause menu's 513th sprite lands on the next buffer's next link, which a hardware watchpoint caught](/blog/blog-shots/ports/sotn-esp32/sprite-overflow.svg)
 
 ### The shared SPI bus
 
@@ -277,6 +293,8 @@ The generated files are regenerated from each user's disc, so the `const` change
 - **The original hardware's tolerance hides bugs.** Expect to find some.
 
 ## Status and next steps
+
+![Another fight in the Alchemy Laboratory, on the handheld](/blog/blog-shots/ports/sotn-esp32/handheld-combat-3.webp)
 
 - **Waveshare board**: Alchemy Laboratory at 60 fps.
 - **Handheld**: game logic at full speed, screen around 55 fps when the camera is still.
