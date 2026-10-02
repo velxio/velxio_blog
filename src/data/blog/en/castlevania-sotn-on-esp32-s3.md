@@ -23,7 +23,18 @@ In the [Metal Gear Solid article](/blog/posts/metal-gear-solid-on-esp32-s3/) I s
 
 It was possible for the same reason as Metal Gear Solid. SOTN's community decompilation builds as portable C, so the game can be compiled for the ESP32-S3 instead of emulated.
 
-<!-- YOUTUBE: gameplay and build video goes here -->
+<div style="max-width: 360px; margin: 1.5rem auto;">
+  <div style="position: relative; aspect-ratio: 9 / 16;">
+    <iframe src="https://www.youtube-nocookie.com/embed/qYXikWOWIp0"
+            title="Castlevania: Symphony of the Night running on an ESP32-S3"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
+</div>
+
+Gameplay on the handheld: [watch it on YouTube](https://youtube.com/shorts/qYXikWOWIp0).
 
 This article covers how the port is structured, how the game fits into the SoC's memory, how the software rasterizer reached 60 fps, the bugs the original hardware had been hiding, and a handheld console I built around a Seeed XIAO ESP32S3 Sense.
 
