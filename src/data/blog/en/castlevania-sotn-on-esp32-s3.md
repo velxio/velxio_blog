@@ -25,7 +25,7 @@ It was possible for the same reason as Metal Gear Solid. SOTN's community decomp
 
 <div style="max-width: 360px; margin: 1.5rem auto;">
   <div style="position: relative; aspect-ratio: 9 / 16;">
-    <iframe src="https://www.youtube-nocookie.com/embed/qYXikWOWIp0"
+    <iframe src="https://www.youtube-nocookie.com/embed/2gOgHF8pE0o"
             title="Castlevania: Symphony of the Night running on an ESP32-S3"
             style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
             loading="lazy"
@@ -34,7 +34,7 @@ It was possible for the same reason as Metal Gear Solid. SOTN's community decomp
   </div>
 </div>
 
-Gameplay on the handheld: [watch it on YouTube](https://youtube.com/shorts/qYXikWOWIp0).
+Gameplay on the handheld: [watch it on YouTube](https://youtube.com/shorts/2gOgHF8pE0o).
 
 This article covers how the port is structured, how the game fits into the SoC's memory, how the software rasterizer reached 60 fps, the bugs the original hardware had been hiding, and a handheld console I built around a Seeed XIAO ESP32S3 Sense.
 
