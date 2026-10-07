@@ -10,10 +10,10 @@ tags:
   - python
   - tutorial
   - linux
+  - grove
   - sensors
-  - motors
-ogImage: "/blog/blog-shots/features/raspberry-pi-modes/card-robot.webp"
-description: "This tutorial builds two projects on an emulated Raspberry Pi in Velxio: a two-motor robot on a Raspberry Pi 5 in basic mode, and an I2C sensor rig on a Raspberry Pi 4 that moves from basic mode to Linux mode. It covers the wiring, the Python libraries that work in each mode, the Linux terminal, and the limits of both."
+ogImage: "/blog/blog-shots/features/raspberry-pi-modes/card-station.webp"
+description: "This tutorial builds two projects on an emulated Raspberry Pi in Velxio: a Grove alarm station on a Raspberry Pi 5 in basic mode, and an I2C sensor rig on a Raspberry Pi 4 that moves from basic mode to Linux mode. It covers the wiring, the Python libraries that work in each mode, the Linux terminal, and the limits of both."
 ---
 
 A Raspberry Pi in Velxio is a board on the canvas that runs a Python script against the circuit you wire around it. There is nothing to compile. You write the script, press Run, and one of two engines executes it:
@@ -21,7 +21,7 @@ A Raspberry Pi in Velxio is a board on the canvas that runs a Python script agai
 - **Basic mode** runs the script on a Python interpreter inside your browser tab. It starts in a few seconds and it is the mode you will use most of the time.
 - **Linux mode** boots a real Linux guest on Velxio's servers and connects it to the same circuit. You get a shell, the file system and the kernel's own device files for I2C, SPI, UART and GPIO. It takes about a minute to boot.
 
-This article builds two projects, one per mode, and shows every click along the way. The first is a two-wheel robot drive on a Raspberry Pi 5. The second is a sensor rig on a Raspberry Pi 4 with three I2C devices. Both scripts use the libraries that ship with Raspberry Pi OS, so they run unchanged on a real board.
+This article builds two projects, one per mode, and shows every click along the way. The first is an alarm station made of Grove modules on a Raspberry Pi 5: a motion sensor, a vibration switch and a DHT11 on the input side, a buzzer, two LEDs and a relay with a fan on the output side. The second is a sensor rig on a Raspberry Pi 4 with three I2C devices. Both scripts use the libraries that ship with Raspberry Pi OS, so they run unchanged on a real board.
 
 Before you start, two things about access. Anyone can place a Raspberry Pi on the canvas and wire a circuit around it. Running it needs a signed-in account: every free account gets three trial sessions of 15 minutes on the Raspberry Pi family, in either mode, and any paid plan removes the limit. The details are in the [What it costs](#what-it-costs) section near the end.
 
@@ -39,9 +39,9 @@ Before you start, two things about access. Anyone can place a Raspberry Pi on th
 
 The engine is chosen for you. A script that asks for something only Linux can do, such as `subprocess`, is sent to Linux mode and a chip in the toolbar tells you why. You can also force Linux mode yourself, which is what the second project does.
 
-## Project 1: a two-motor robot on a Raspberry Pi 5
+## Project 1: a Grove alarm station on a Raspberry Pi 5
 
-The circuit is a classic differential drive: an L293D dual H-bridge takes six GPIO lines from the Pi and drives two DC motors from a separate 9 V battery. Two PWM lines set the speed of each wheel and two direction lines per wheel pick forward or reverse.
+Grove modules are the fastest way to put sensors on a Pi: every module has the same four-pin socket, and in Velxio each one connects to the header with three wires, SIG, VCC and GND. This station watches a room with a PIR motion sensor and a vibration switch, reads the air with a DHT11, and answers through a buzzer, a green LED for "all quiet", a blue LED for "alarm", and a relay that runs a fan when the room gets warm.
 
 ### Step 1: start a project on the Raspberry Pi 5
 
@@ -55,121 +55,131 @@ Click the blue **Add** button at the right end of the toolbar. It opens the part
 
 ![The toolbar with the Add button highlighted](/blog/blog-shots/features/raspberry-pi-modes/a2-add-button.webp)
 
-Type a name in the search field and click the card to drop the part on the canvas. Add these four parts, one at a time:
+Type a name in the search field and click the card to drop the part on the canvas. The Grove modules are all listed under their Seeed names, so "Grove PIR" or "Grove relay" finds them. Add these eight parts, one at a time:
 
-1. **L293D (Dual H-Bridge Motor Driver)**
-2. **DC Motor / Fan**
-3. **DC Motor / Fan** again, for the second wheel
-4. **9V Battery**
+1. **Grove - PIR Motion Sensor**
+2. **Grove - Vibration Sensor (SW-420)**
+3. **Grove - Temperature & Humidity Sensor (DHT11)**
+4. **Grove - Piezo Buzzer**
+5. **Grove - Green LED**
+6. **Grove - Blue LED**
+7. **Grove - Relay**
+8. **DC Motor / Fan**
 
-![The Add Component dialog with L293D typed in the search field and the L293D card highlighted](/blog/blog-shots/features/raspberry-pi-modes/a2-picker-l293d.webp)
+![The Add Component dialog with Grove PIR typed in the search field and the PIR motion sensor card highlighted](/blog/blog-shots/features/raspberry-pi-modes/a2-picker-grove-pir.webp)
 
-Parts can be dragged anywhere on the canvas. Leaving the Pi at the bottom and the driver above its header keeps the wires short.
+Parts can be dragged anywhere on the canvas. Leaving the Pi at the bottom and the modules above its header keeps the wires short.
 
 ### Step 3: wire it
 
-To draw a wire, click a pin, then click the pin at the other end. The pin names appear when you hover a part. This is the full list:
+To draw a wire, click a pin, then click the pin at the other end. The pin names appear when you hover a part. Every Grove module takes the same three wires: SIG to a GPIO, VCC to 3V3, GND to GND. The relay is the exception on the supply side, its coil wants 5 V.
 
-| From (Raspberry Pi 5) | To | Role |
-|---|---|---|
-| GPIO18 | L293D EN1 | Left motor speed (PWM) |
-| GPIO23 | L293D IN1 | Left motor direction |
-| GPIO24 | L293D IN2 | Left motor direction |
-| GPIO25 | L293D EN2 | Right motor speed (PWM) |
-| GPIO17 | L293D IN3 | Right motor direction |
-| GPIO27 | L293D IN4 | Right motor direction |
-| 5V | L293D VCC1 | Logic supply of the driver |
-| GND | L293D GND | Common ground |
+| Module | SIG | VCC | GND |
+|---|---|---|---|
+| PIR motion sensor | GPIO17 | 3V3 | GND |
+| Vibration sensor (SW-420) | GPIO27 | 3V3 | GND |
+| DHT11 | GPIO4 | 3V3 | GND |
+| Buzzer | GPIO24 | 3V3 | GND |
+| Green LED | GPIO5 | 3V3 | GND |
+| Blue LED | GPIO6 | 3V3 | GND |
+| Relay | GPIO23 | 5V | GND |
 
-| From | To | Role |
-|---|---|---|
-| Battery + | L293D VCC2 | Motor supply |
-| Battery - | L293D GND | Motor supply return |
-| L293D OUT1, OUT2 | Left motor 1, 2 | Left motor |
-| L293D OUT3, OUT4 | Right motor 1, 2 | Right motor |
+The fan has no signal wire of its own. It sits on the relay's switched contacts, the way a load does on a bench: the supply goes into COM and comes out of NO only while the coil is energised.
 
-![The wired robot: the Raspberry Pi 5 at the bottom, the L293D above its header, one DC motor on each side and the 9 V battery under the driver, with call-outs on the driver, the left motor, the battery and the header pins](/blog/blog-shots/features/raspberry-pi-modes/a3-robot-wiring.webp)
+| From | To |
+|---|---|
+| Raspberry Pi 5V | Relay COM |
+| Relay NO | Fan + |
+| Fan - | Raspberry Pi GND |
 
-The battery matters. The L293D has two supplies: VCC1 feeds its logic from the Pi's 5 V pin, and VCC2 feeds the motors. If you leave VCC2 unconnected the motors stay still, exactly as on a bench.
+![The wired station: the Raspberry Pi 5 at the bottom, the PIR, vibration sensor, DHT11 and buzzer in a row above its header, the two LEDs and the relay with its fan below them, with call-outs on each module](/blog/blog-shots/features/raspberry-pi-modes/a3-station-wiring.webp)
 
 ### Step 4: the script
 
 The file explorer on the left already holds a file called `script.py` with a short blink script. Keep that name. Basic mode runs the first `.py` file it finds, but Linux mode runs `script.py` specifically, so a project whose main file keeps that name works in both.
 
-![The code editor with script.py selected in the file explorer](/blog/blog-shots/features/raspberry-pi-modes/a4-robot-code.webp)
+![The code editor with script.py selected in the file explorer](/blog/blog-shots/features/raspberry-pi-modes/a4-station-code.webp)
 
-Paste this script. The moves run in a loop, so the robot keeps moving while you look at it:
+Replace its contents with this script:
 
 ```python
-import RPi.GPIO as GPIO
+"""Grove alarm station on a Raspberry Pi 5.
+
+A PIR sensor and a vibration switch watch the room, a DHT11 reads the air,
+and the actuators answer: a buzzer and a blue LED for the alarm, a green LED
+while all is quiet, and a relay that runs a fan when the room gets warm.
+Every module hangs off the header with a Grove cable, one signal pin each.
+
+Wiring, BCM numbers (VCC and GND of each module to 3V3 and GND):
+    PIR motion sensor   SIG GPIO17   HIGH while motion is seen
+    vibration SW-420    SIG GPIO27   LOW while shaking, HIGH at rest
+    DHT11               SIG GPIO4
+    buzzer              SIG GPIO24
+    green LED GPIO5, blue LED GPIO6
+    relay               SIG GPIO23, VCC on 5V; the contacts switch the fan:
+                        5V to COM, NO to the fan's +, the fan's - to GND
+"""
 import time
 
-# Mobile robot drive: Raspberry Pi 5 -> L293D -> two DC motors.
-# Differential drive: LEFT motor on channel A, RIGHT motor on channel B.
-# BCM pin numbering.
+import adafruit_dht
+import board
+from gpiozero import LED, Button, Buzzer, MotionSensor
 
-EN_LEFT  = 18   # PWM -> L293D EN1  (left motor speed)
-IN1      = 23   # L293D IN1 (left direction)
-IN2      = 24   # L293D IN2 (left direction)
-EN_RIGHT = 25   # PWM -> L293D EN2  (right motor speed)
-IN3      = 17   # L293D IN3 (right direction)
-IN4      = 27   # L293D IN4 (right direction)
+FAN_ON_AT = 28   # degrees C
+HOLD = 2.5       # seconds the alarm light stays on after the beeps
 
-PWM_FREQ = 1000  # Hz
-
-GPIO.setmode(GPIO.BCM)
-GPIO.setwarnings(False)
-for pin in (EN_LEFT, IN1, IN2, EN_RIGHT, IN3, IN4):
-    GPIO.setup(pin, GPIO.OUT)
-
-pwm_left = GPIO.PWM(EN_LEFT, PWM_FREQ)
-pwm_right = GPIO.PWM(EN_RIGHT, PWM_FREQ)
-pwm_left.start(0)
-pwm_right.start(0)
+pir = MotionSensor(17)
+shaker = Button(27, pull_up=True)   # the SW-420 pulls SIG low while it vibrates
+dht = adafruit_dht.DHT11(board.D4, use_pulseio=False)
+buzzer = Buzzer(24)
+quiet_led = LED(5)
+alarm_led = LED(6)
+fan = LED(23)                        # the relay coil: on() closes COM to NO
 
 
-def motor(speed, in_a, in_b, pwm):
-    """Drive one motor. speed in -100..100; the sign selects the direction."""
-    speed = max(-100, min(100, int(speed)))
-    GPIO.output(in_a, speed >= 0)
-    GPIO.output(in_b, speed < 0)
-    pwm.ChangeDutyCycle(abs(speed))
+def alarm(reason, beeps, beep_time):
+    print(f"ALARM: {reason}")
+    quiet_led.off()
+    alarm_led.on()
+    buzzer.beep(on_time=beep_time, off_time=0.1, n=beeps, background=False)
+    time.sleep(HOLD)
+    alarm_led.off()
+    quiet_led.on()
 
 
-def drive(left, right):
-    """Set both wheels. Positive = forward, negative = reverse."""
-    motor(left, IN1, IN2, pwm_left)
-    motor(right, IN3, IN4, pwm_right)
+quiet_led.on()
+motion_seen = False
+shaking = False
+next_reading = 0
+print("Station armed")
 
+while True:
+    if pir.motion_detected and not motion_seen:
+        alarm("motion in the room", beeps=3, beep_time=0.15)
+    motion_seen = pir.motion_detected
 
-def stop():
-    drive(0, 0)
+    if shaker.is_pressed and not shaking:
+        alarm("vibration on the door", beeps=1, beep_time=0.6)
+    shaking = shaker.is_pressed
 
+    if time.monotonic() >= next_reading:
+        next_reading = time.monotonic() + 2
+        try:
+            temperature, humidity = dht.temperature, dht.humidity
+        except RuntimeError as err:   # a DHT11 misses a reading now and then
+            print(f"DHT11: {err}")
+        else:
+            fan.value = temperature >= FAN_ON_AT
+            print(f"{temperature:.0f} C  {humidity:.0f} %RH  fan {'on' if fan.value else 'off'}")
 
-MOVES = [
-    ("forward", 60, 60, 3),
-    ("turn left (right wheel faster)", 20, 60, 2),
-    ("turn right (left wheel faster)", 60, 20, 2),
-    ("reverse", -50, -50, 3),
-    ("stop", 0, 0, 1),
-]
-
-try:
-    while True:
-        for name, left, right, seconds in MOVES:
-            print(f"Robot: {name}")
-            drive(left, right)
-            time.sleep(seconds)
-except KeyboardInterrupt:
-    pass
-finally:
-    stop()
-    pwm_left.stop()
-    pwm_right.stop()
-    GPIO.cleanup()
+    time.sleep(0.1)
 ```
 
-Nothing in it is specific to Velxio. `RPi.GPIO`, BCM numbering and `GPIO.PWM` are what a Raspberry Pi tutorial would use.
+Three things in it are worth a look, because they are the same on real hardware:
+
+- The SW-420 is wired the way its datasheet describes: SIG is HIGH while the module sits still and goes LOW while it shakes. A gpiozero `Button` with a pull-up reads that as "pressed" during a shake, which is why the script does not need any inversion logic.
+- The relay is driven as an `LED`. gpiozero has no relay class; an output device that is on or off is all a relay coil needs.
+- `adafruit_dht` raises `RuntimeError` when a read fails, and a DHT11 does fail a read every so often. The `try` block is not defensive decoration, it is how the library is meant to be used.
 
 ### Step 5: run it
 
@@ -177,15 +187,19 @@ On the toolbar, click the green triangle to run the project. The Serial Monitor 
 
 ![The toolbar with the Run button highlighted](/blog/blog-shots/features/raspberry-pi-modes/a5-run-button.webp)
 
-On the canvas, each motor shows a curved arrow for its direction and a label with its speed in rpm. During the "turn left" move the right wheel spins faster than the left one, and during "reverse" both arrows flip. The red square next to the Run button stops the script.
+The script prints `Station armed`, then a temperature and humidity line every two seconds. The DHT11 on the canvas starts at 31 C, so the relay closes at once and the fan spins up: the motor shows a direction arrow and its speed in rpm, and the relay's own indicator lights. Now interact with the sensors:
 
-![The robot running in basic mode: both motors show a direction arrow and an rpm label, and the Serial Monitor shows the ready line and the Robot: forward and turn left messages](/blog/blog-shots/features/raspberry-pi-modes/a5-robot-running.webp)
+- Click the PIR's dome, or press **Motion** in its sensor panel. SIG goes HIGH for five seconds, the script prints `ALARM: motion in the room`, the blue LED comes on and the buzzer beeps three times.
+- Click the vibration sensor, or toggle **Vibration** in its panel. One long beep, and `ALARM: vibration on the door`.
+- Drag the DHT11's temperature slider below 28 C. On the next reading the relay opens and the fan coasts to a stop.
 
-That is basic mode in full. The script runs in your tab, the pins reach the canvas directly, and the whole loop from Run to a spinning motor takes seconds.
+![The station running in basic mode: the fan spins behind the relay, the blue LED is on after a click on the PIR dome, and the Serial Monitor shows the readings and the ALARM line](/blog/blog-shots/features/raspberry-pi-modes/a5-station-running.webp)
+
+The red square next to the Run button stops the script. That is basic mode in full: the script runs in your tab, the pins reach the canvas directly, and the whole loop from Run to a reacting circuit takes seconds.
 
 ## Project 2: an I2C sensor rig on a Raspberry Pi 4, then Linux mode
 
-The second project puts three I2C devices on the header bus and uses the real `smbus2` to talk to them: an ADS1115 analog-to-digital converter with two potentiometers, an SHT31 temperature and humidity sensor, and an SSD1306 OLED. A button and an LED on plain GPIO complete it. The same circuit works on a Raspberry Pi 5 without changing a wire or a line: the header is the same.
+The second project puts three I2C devices on the header bus and uses the real `smbus2` to talk to them: a Grove ADS1115 analog-to-digital converter with two potentiometers, a Grove SHT31 temperature and humidity sensor, and an SSD1306 OLED. A button and an LED on plain GPIO complete it. The same circuit works on a Raspberry Pi 5 without changing a wire or a line: the header is the same.
 
 The ADS1115 is there for a reason that catches many people: a Raspberry Pi has no analog input. A potentiometer wired straight to a GPIO only ever reads high or low, on the real board and in Velxio, so the knobs go through the ADC.
 
@@ -207,8 +221,8 @@ Then wire them. All three I2C devices share GPIO2 (SDA) and GPIO3 (SCL):
 | GPIO3 (SCL) | SCL of the ADS1115, the SHT31 and the OLED |
 | 3V3 | VCC of the ADS1115, the SHT31, the OLED and both potentiometers |
 | GND | GND of the ADS1115, the SHT31, the OLED and both potentiometers |
-| GPIO17 | LED anode; LED cathode to 220 Ω, then GND |
-| GPIO24 | Pushbutton; the other side of the button to GND |
+| GPIO27 | LED anode; LED cathode to 220 Ω, then GND |
+| GPIO22 | Pushbutton; the other side of the button to GND |
 
 | From | To |
 |---|---|
@@ -233,7 +247,7 @@ the display.
 Wiring, on the 40-pin header:
     I2C   : ADS1115, SHT31 and OLED on GPIO2 (SDA) and GPIO3 (SCL), 3V3, GND
     ADC   : one potentiometer on ADS1115 A0, another on A1
-    GPIO  : LED through 220 ohm on GPIO17, button between GPIO24 and GND
+    GPIO  : LED through 220 ohm on GPIO27, button between GPIO22 and GND
 """
 import time
 
@@ -246,9 +260,18 @@ from luma.oled.device import ssd1306
 ADS1115, SHT31, OLED = 0x48, 0x44, 0x3C
 NAMES = {ADS1115: "ADS1115", SHT31: "SHT31", OLED: "SSD1306 OLED"}
 
+# ADS1115 config register, field by field (datasheet, table 8)
+ADS_START = 0x8000       # OS: begin one conversion
+ADS_MUX_SINGLE = 0x4000  # AINx against GND; the channel goes in bits 12 and 13
+ADS_PGA_4V = 0x0200      # +/-4.096 V full scale
+ADS_ONE_SHOT = 0x0100    # power down between conversions
+ADS_128_SPS = 0x0080     # 128 samples per second
+ADS_NO_COMP = 0x0003     # comparator off
+ADS_LSB_VOLTS = 4.096 / 32768
+
 bus = smbus2.SMBus(1)
-led = LED(17)
-button = Button(24, pull_up=True)
+led = LED(27)
+button = Button(22, pull_up=True)
 
 
 def present(address):
@@ -261,16 +284,16 @@ def present(address):
 
 
 def read_ads1115(channel):
-    """One single-shot conversion, +/-4.096 V range, 128 samples per second."""
-    mux = 0x4000 + (channel << 12)
-    config = 0x8000 | mux | 0x0200 | 0x0100 | 0x0080 | 0x0003
+    """One single-shot conversion on AIN0..AIN3, returned in volts."""
+    config = (ADS_START | ADS_MUX_SINGLE | (channel << 12)
+              | ADS_PGA_4V | ADS_ONE_SHOT | ADS_128_SPS | ADS_NO_COMP)
     bus.write_i2c_block_data(ADS1115, 0x01, [config >> 8, config & 0xFF])
     time.sleep(0.01)
     hi, lo = bus.read_i2c_block_data(ADS1115, 0x00, 2)
     raw = (hi << 8) | lo
     if raw & 0x8000:
         raw -= 0x10000
-    return raw, raw * 4.096 / 32768
+    return raw * ADS_LSB_VOLTS
 
 
 def read_sht31():
@@ -293,27 +316,28 @@ print()
 oled = ssd1306(i2c(port=1, address=OLED))
 
 while True:
-    raw0, v0 = read_ads1115(0)
-    raw1, v1 = read_ads1115(1)
+    knob_a = read_ads1115(0)
+    knob_b = read_ads1115(1)
     temperature, humidity = read_sht31()
-    led.value = button.is_pressed
-    print(f"A0 {v0:5.3f} V   A1 {v1:5.3f} V   {temperature:4.1f} C  {humidity:3.0f} %RH"
-          + ("   button pressed" if button.is_pressed else ""))
+    pressed = button.is_pressed
+    led.value = pressed
+    print(f"A0 {knob_a:5.3f} V   A1 {knob_b:5.3f} V   {temperature:4.1f} C  {humidity:3.0f} %RH"
+          + ("   button pressed" if pressed else ""))
     with canvas(oled) as draw:
-        draw.text((0, 0), f"A0 {v0:5.3f} V", fill="white")
-        draw.text((0, 14), f"A1 {v1:5.3f} V", fill="white")
-        draw.text((0, 30), f"{temperature:4.1f} C  {humidity:3.0f} %RH", fill="white")
-        draw.text((0, 48), "button " + ("down" if button.is_pressed else "up"), fill="white")
+        draw.text((0, 0), "Pi 4 sensor rig", fill="white")
+        draw.text((0, 16), f"A0 {knob_a:.2f}V  A1 {knob_b:.2f}V", fill="white")
+        draw.text((0, 32), f"{temperature:.1f} C   {humidity:.0f} %RH", fill="white")
+        draw.text((0, 48), "button " + ("down" if pressed else "up"), fill="white")
     time.sleep(2)
 ```
 
-Three details are worth a look. The ADS1115 is read register by register, the way its datasheet describes a single-shot conversion. The SHT31 is read with `i2c_rdwr` because its measurement command is two bytes with no register address, which plain SMBus calls cannot express. And `luma.oled` is the same display library that Raspberry Pi tutorials install with pip; here it is preinstalled, like `smbus2` and `gpiozero`.
+Three details are worth a look. The ADS1115 is configured field by field, the way its datasheet lays out the config register, so each constant can be checked against table 8 of that document. The SHT31 is read with `i2c_rdwr` because its measurement command is two bytes with no register address, which plain SMBus calls cannot express. And `luma.oled` is the same display library that Raspberry Pi tutorials install with pip; here it is preinstalled, like `smbus2` and `gpiozero`.
 
 ### Run it in basic mode first
 
 Press Run. The probe finds the three chips, the loop prints the readings, and the OLED shows them. Turn a potentiometer and the A0 or A1 voltage follows; click the SHT31 and you can set the temperature and humidity it reports; hold the pushbutton and the LED lights.
 
-![The sensor rig running in basic mode: the OLED shows the two voltages, the temperature and humidity and the button state, and the Serial Monitor shows the readings](/blog/blog-shots/features/raspberry-pi-modes/b2-rig-instant.webp)
+![The sensor rig running in basic mode: the OLED shows the two voltages, the temperature and humidity and the button state, and the Serial Monitor shows the three devices found and the readings](/blog/blog-shots/features/raspberry-pi-modes/b2-rig-instant.webp)
 
 Everything so far ran in the browser. The next steps run the very same project on a Linux machine.
 
@@ -343,15 +367,15 @@ This is what Linux mode is for. Click inside the terminal, press Ctrl+C to stop 
 ```bash
 cat /etc/os-release | head -2
 ls /dev/i2c* /dev/spidev* /dev/gpiochip*
-gpioset gpiochip0 17=1
+gpioset gpiochip0 27=1
 ls -la /home/pi
 ```
 
 The second line lists the header buses as device nodes: `/dev/i2c-0`, `/dev/i2c-1`, `/dev/spidev0.0`, `/dev/spidev0.1` and `/dev/gpiochip0`. They answer the same system calls as on a Raspberry Pi, so a library that opens them itself, a C program, or your own `ioctl` code talks to the parts on the canvas.
 
-The third line is the modern way to drive a pin from the shell, with the libgpiod tools that Raspberry Pi OS Bookworm ships. The moment you press Enter, the LED on the canvas lights. The guest has libgpiod version 1, so the chip is a positional argument, as written above, and the version 2 spelling with `--chip` is not understood.
+The third line is the modern way to drive a pin from the shell, with the libgpiod tools that Raspberry Pi OS Bookworm ships. The moment you press Enter, the LED on GPIO27 lights on the canvas. The guest has libgpiod version 1, so the chip is a positional argument, as written above, and the version 2 spelling with `--chip` is not understood.
 
-![The Linux shell after the script was interrupted: the gpioset command is highlighted, the LED on the canvas is lit, and the Exit Linux terminal button is highlighted](/blog/blog-shots/features/raspberry-pi-modes/b7-linux-shell.webp)
+![The Linux shell after the script was interrupted: the gpioset command is highlighted and the LED on the canvas is lit](/blog/blog-shots/features/raspberry-pi-modes/b7-linux-shell.webp)
 
 To run the script again by hand, type `python3 script.py`. To go back to the browser engine, click **Exit Linux terminal** in the same title bar. The choice is not saved with the project: reopen it tomorrow and Run goes back to basic mode.
 
@@ -366,6 +390,7 @@ The table below is the short version of the [Raspberry Pi page in the documentat
 | `RPi.GPIO`, `gpiozero` | Preinstalled | Preinstalled |
 | `smbus2`, `spidev` | Preinstalled, the real libraries | Preinstalled, the real libraries over the kernel nodes |
 | `serial` (pyserial) | The Pi UART paths only | The real pyserial on a real tty, `/dev/serial0` |
+| `adafruit_dht`, `Adafruit_DHT` | Preinstalled | Preinstalled |
 | `w1thermsensor`, the 1-Wire sysfs tree | Preinstalled | Through `requirements.txt`; the sysfs tree is there |
 | `luma.oled`, `RPLCD`, `ST7789`, Adafruit Blinka | Preinstalled | Preinstalled |
 | `gpiod` and the `gpio*` tools | No character device in the browser | Preinstalled |
@@ -398,8 +423,9 @@ Trial sessions are the same on both engines, so a script that only needs basic m
 ## Where to go next
 
 - Gallery examples for the Pi: [a button and an LED on a Pi 4](https://velxio.dev/example/pi4-button-led), [a PIR motion alarm on a Pi 5](https://velxio.dev/example/pi5-pir-motion-alarm), [an MPU6050 over smbus2](https://velxio.dev/example/pi4-mpu6050-smbus2), and [every bus at once on a Pi 4](https://velxio.dev/example/pi4-all-buses-dashboard).
+- The Grove catalog: the [Grove modules article](/blog/posts/grove-modules-in-the-browser/) walks through what a module looks like on the canvas and how it is emulated.
 - The documentation: the [Raspberry Pi family page](https://velxio.dev/docs/boards/raspberry-pi/) with the full compatibility tables, and the pinouts of the [Raspberry Pi 4](https://velxio.dev/docs/boards/reference/raspberry-pi-4/) and the [Raspberry Pi 5](https://velxio.dev/docs/boards/reference/raspberry-pi-5/).
 
 ## Summary
 
-Two projects, two engines. The robot drive ran in basic mode on a Raspberry Pi 5, from an empty canvas to spinning motors in a few minutes, with unmodified `RPi.GPIO` code. The sensor rig ran first in basic mode on a Raspberry Pi 4, then in Linux mode, where the same script talked to the ADS1115, the SHT31 and the OLED through the kernel's `/dev/i2c-1`, and a `gpioset` command typed at the prompt lit an LED on the canvas. Basic mode covers most of what a Raspberry Pi tutorial asks for; Linux mode is there for the terminal, the files and the system tools, at the price of a minute's boot.
+Two projects, two engines. The Grove alarm station ran in basic mode on a Raspberry Pi 5, from an empty canvas to a reacting circuit in a few minutes, with the gpiozero and Adafruit DHT code a Raspberry Pi tutorial would use. The sensor rig ran first in basic mode on a Raspberry Pi 4, then in Linux mode, where the same script talked to the ADS1115, the SHT31 and the OLED through the kernel's `/dev/i2c-1`, and a `gpioset` command typed at the prompt lit an LED on the canvas. Basic mode covers most of what a Raspberry Pi tutorial asks for; Linux mode is there for the terminal, the files and the system tools, at the price of a minute's boot.
