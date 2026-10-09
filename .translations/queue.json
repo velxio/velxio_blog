@@ -4458,12 +4458,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/raspberry-pi-4-and-5-basic-and-linux-mode.md",
       "targetFile": "src/data/blog/ja/raspberry-pi-4-and-5-basic-and-linux-mode.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-08T06:00:06.592Z",
       "nextAttemptAt": "2026-10-08T06:00:06.592Z",
-      "completedAt": null
+      "completedAt": "2026-10-09T06:00:44.991Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "raspberry-pi-4-and-5-basic-and-linux-mode",
@@ -4471,12 +4472,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/raspberry-pi-4-and-5-basic-and-linux-mode.md",
       "targetFile": "src/data/blog/ru/raspberry-pi-4-and-5-basic-and-linux-mode.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-08T06:00:06.592Z",
       "nextAttemptAt": "2026-10-08T06:00:06.592Z",
-      "completedAt": null
+      "completedAt": "2026-10-09T06:01:20.813Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
