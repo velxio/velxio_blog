@@ -29,11 +29,16 @@ type Props = {
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
   /**
-   * Map of locale → URL for hreflang alternates. If omitted, alternates
-   * are derived by re-localizing the current pathname for every locale.
-   * Only set this on post detail pages (where slugs differ per language).
+   * Map of locale → URL for hreflang alternates. If omitted, alternates are
+   * derived by re-localizing the current pathname for every locale, which is
+   * only correct for pages that exist in all of them. When set it is the
+   * COMPLETE set: locales absent from it get no hreflang at all. Set it on
+   * post detail pages (slugs differ per language) and on tag pages (a tag
+   * only has a page in the locales whose posts use it).
    */
   alternates?: Partial<Record<Locale, string>>;
+  /** Emit `robots: noindex, follow` — for pages that must never be indexed. */
+  noindex?: boolean;
 };
 
 const {
@@ -47,6 +52,7 @@ const {
   modDatetime,
   scrollSmooth = false,
   alternates,
+  noindex = false,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
@@ -54,9 +60,15 @@ const socialImageURL = new URL(ogImage, Astro.url);
 const currentLocale = getLocaleFromPath(Astro.url.pathname);
 const localeMeta = LOCALE_META[currentLocale];
 
-// Build hreflang alternates.
+// Build hreflang alternates. A locale missing from an explicit `alternates`
+// map has no page, so re-localizing the current path for it would vouch for a
+// URL that was never built — Search Console filed 266 such tag URLs as soft
+// 404 on 2026-10-11, every one of them reached through this cluster.
 const basePath = stripLocaleFromPath(Astro.url.pathname);
-const hreflangs = LOCALES.map(loc => {
+const hreflangLocales = alternates
+  ? LOCALES.filter(loc => alternates[loc])
+  : LOCALES;
+const hreflangs = hreflangLocales.map(loc => {
   const href = alternates?.[loc] ?? localizedPath(basePath, loc);
   return {
     locale: loc,
@@ -64,16 +76,16 @@ const hreflangs = LOCALES.map(loc => {
     hreflang: LOCALE_META[loc].htmlLang,
   };
 });
-const xDefaultHref = new URL(
-  alternates?.[DEFAULT_LOCALE] ?? localizedPath(basePath, DEFAULT_LOCALE),
-  Astro.site ?? Astro.url.origin
-).href;
+const xDefaultPath = alternates
+  ? alternates[DEFAULT_LOCALE]
+  : localizedPath(basePath, DEFAULT_LOCALE);
+const xDefaultHref = xDefaultPath
+  ? new URL(xDefaultPath, Astro.site ?? Astro.url.origin).href
+  : undefined;
 
 const rssHref = new URL(
   withBase(
-    currentLocale === DEFAULT_LOCALE
-      ? "/rss.xml"
-      : `/${currentLocale}/rss.xml`
+    currentLocale === DEFAULT_LOCALE ? "/rss.xml" : `/${currentLocale}/rss.xml`
   ),
   Astro.site ?? Astro.url.origin
 ).href;
@@ -120,6 +132,7 @@ const structuredData = {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
     <!-- hreflang alternates for i18n SEO -->
@@ -128,7 +141,11 @@ const structuredData = {
         <link rel="alternate" hreflang={hreflang} href={href} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+    {
+      xDefaultHref && (
+        <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+      )
+    }
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content={title} />
@@ -138,7 +155,10 @@ const structuredData = {
     <meta property="og:locale" content={localeMeta.ogLocale} />
     {
       LOCALES.filter(l => l !== currentLocale).map(l => (
-        <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+        <meta
+          property="og:locale:alternate"
+          content={LOCALE_META[l].ogLocale}
+        />
       ))
     }
 
@@ -203,7 +223,17 @@ const structuredData = {
          truth. Path=/ + Max-Age=1y + SameSite=Lax + Secure (HTTPS only). -->
     <script is:inline>
       (function () {
-        var locales = ["en", "es", "pt-br", "it", "fr", "zh-cn", "de", "ja", "ru"];
+        var locales = [
+          "en",
+          "es",
+          "pt-br",
+          "it",
+          "fr",
+          "zh-cn",
+          "de",
+          "ja",
+          "ru",
+        ];
         var defaultLocale = "en";
         var base = "/blog";
         var path = window.location.pathname;
@@ -299,13 +329,20 @@ const structuredData = {
             if (path.indexOf("/blog") !== 0) return;
             if (path === lastPath) return; // astro:page-load + direct call dedupe
             lastPath = path;
-            var seg = path
-              .slice("/blog".length)
-              .replace(/^\/+|\/+$/g, "");
+            var seg = path.slice("/blog".length).replace(/^\/+|\/+$/g, "");
             seg = seg ? seg.split("/") : [];
             // Mirrors src/i18n/config.ts NON_DEFAULT_LOCALES — same
             // duplication precedent as scripts/translate/locales.mjs.
-            var LOCALES = ["es", "pt-br", "it", "fr", "zh-cn", "de", "ja", "ru"];
+            var LOCALES = [
+              "es",
+              "pt-br",
+              "it",
+              "fr",
+              "zh-cn",
+              "de",
+              "ja",
+              "ru",
+            ];
             var locale = "en";
             if (seg.length && LOCALES.indexOf(seg[0]) !== -1) {
               locale = seg[0];
@@ -325,7 +362,9 @@ const structuredData = {
                 sid =
                   window.crypto && crypto.randomUUID
                     ? crypto.randomUUID()
-                    : Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e12).toString(36);
+                    : Date.now().toString(36) +
+                      "-" +
+                      Math.floor(Math.random() * 1e12).toString(36);
                 sessionStorage.setItem(KEY, sid);
               }
             } catch (e) {

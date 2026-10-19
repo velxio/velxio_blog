@@ -1,17 +1,20 @@
 ---
 import IconLanguage from "@/assets/icons/IconLanguage.svg";
+import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
 import {
-  LOCALES,
-  LOCALE_META,
-  type Locale,
-} from "@/i18n/config";
-import { getLocaleFromPath, localizedPath, stripLocaleFromPath } from "@/utils/i18n";
+  getLocaleFromPath,
+  localizedPath,
+  stripLocaleFromPath,
+} from "@/utils/i18n";
 import { t } from "@/i18n/ui";
 
 type Props = {
   /**
-   * Optional: per-translation URL overrides (used on post detail pages
-   * because slugs differ per language). Maps locale → href.
+   * Optional: the locales this page actually exists in, mapped to their URL.
+   * Used on post detail pages (slugs differ per language) and tag pages (a
+   * tag only has a page in the locales whose posts use it). When set it is
+   * the COMPLETE set — locales absent from it are left out of the menu
+   * instead of being offered as a link to a page that was never built.
    */
   alternates?: Partial<Record<Locale, string>>;
 };
@@ -22,7 +25,13 @@ const currentLocale = getLocaleFromPath(Astro.url.pathname);
 const basePath = stripLocaleFromPath(Astro.url.pathname);
 const strings = t(currentLocale);
 
-const links = LOCALES.map(loc => ({
+// Offering a language whose page does not exist sends the reader — and
+// Googlebot — to the blog's 404. Pages that pass no map exist in every
+// locale, so there the re-localized path is right.
+const availableLocales = alternates
+  ? LOCALES.filter(loc => alternates[loc])
+  : LOCALES;
+const links = availableLocales.map(loc => ({
   locale: loc,
   meta: LOCALE_META[loc],
   href: alternates?.[loc] ?? localizedPath(basePath, loc),
@@ -41,7 +50,7 @@ const links = LOCALES.map(loc => ({
     title={strings.changeLanguage}
   >
     <IconLanguage class="inline-block size-6 sm:size-5" />
-    <span class="text-sm sm:text-xs uppercase">{currentLocale}</span>
+    <span class="text-sm uppercase sm:text-xs">{currentLocale}</span>
   </button>
   <ul
     id="language-menu"
@@ -61,7 +70,7 @@ const links = LOCALES.map(loc => ({
             lang={meta.htmlLang}
             class:list={[
               "flex items-center justify-between px-4 py-2 text-sm hover:text-accent",
-              { "text-accent font-semibold": current },
+              { "font-semibold text-accent": current },
             ]}
           >
             <span>{meta.nativeName}</span>

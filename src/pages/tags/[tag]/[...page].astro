@@ -9,19 +9,24 @@ import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import getPostsByTag from "@/utils/getPostsByTag";
+import {
+  buildTagLocaleIndex,
+  getTagAlternates,
+} from "@/utils/getTagAlternates";
 import { SITE } from "@/config";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { t } from "@/i18n/ui";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = await getCollection("blog");
+  const tagLocales = buildTagLocaleIndex(posts);
   const tags = getUniqueTags(posts, DEFAULT_LOCALE);
 
   return tags.flatMap(({ tag, tagName }) => {
     const tagPosts = getPostsByTag(posts, tag, DEFAULT_LOCALE);
     return paginate(tagPosts, {
       params: { tag },
-      props: { tagName },
+      props: { tagName, tagPageCounts: tagLocales.get(tag) ?? {} },
       pageSize: SITE.postPerPage,
     });
   });
@@ -29,12 +34,19 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
 const params = Astro.params;
 const { tag } = params;
-const { page, tagName } = Astro.props;
+const { page, tagName, tagPageCounts } = Astro.props;
 const strings = t(DEFAULT_LOCALE);
+
+// Only the locales whose posts use this tag have a page for it; see
+// getTagAlternates for why both surfaces need the explicit map.
+const alternates = getTagAlternates(tagPageCounts, tag, page.currentPage);
 ---
 
-<Layout title={`${strings.tagPrefix} ${tagName} | ${SITE.title}`}>
-  <Header />
+<Layout
+  title={`${strings.tagPrefix} ${tagName} | ${SITE.title}`}
+  alternates={alternates}
+>
+  <Header alternates={alternates} />
   <Main
     pageTitle={[strings.tagPrefix, `${tagName}`]}
     titleTransition={tag}

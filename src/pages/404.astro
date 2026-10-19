@@ -4,15 +4,27 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { SITE } from "@/config";
-import { DEFAULT_LOCALE } from "@/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 import { localizedPath } from "@/utils/i18n";
 import { t } from "@/i18n/ui";
 
 const strings = t(DEFAULT_LOCALE);
+
+// nginx serves this one file for every unknown /blog/ path, so the language
+// menu's usual "same path, other locale" links would point at /es/404 and
+// friends — URLs that are never built. Offer each locale's blog home instead:
+// the reader landed on a dead page, so the home is where they want to go, and
+// every link is real. Layout gets an empty map, which suppresses hreflang
+// altogether (a noindex 404 has no business declaring alternates).
+const localeHomes: Partial<Record<Locale, string>> = Object.fromEntries(
+  LOCALES.map(loc => [loc, localizedPath("/", loc)])
+);
 ---
 
-<Layout title={`404 | ${SITE.title}`}>
-  <Header />
+<!-- noindex: nginx serves this file for every unknown /blog/ path, so without
+  it Google indexes the 404 under whatever URL it was reached by. -->
+<Layout title={`404 | ${SITE.title}`} noindex alternates={{}}>
+  <Header alternates={localeHomes} />
 
   <main
     id="main-content"
