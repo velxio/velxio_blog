@@ -23,7 +23,7 @@ I use Claude every day, and the question I ask most often is not about code. It 
 
 The M5Stack Basic is a good fit. It is a finished device: a 2-inch 320×240 screen, three buttons, a battery and an ESP32 in a 54 mm case. No breadboard, no soldering.
 
-This article describes the dashboard: what it shows, how the data gets from Claude to the screen, how the device connects without any setup, and the steps to build your own. The UI was designed on the M5Stack Core in [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=claude-usage-m5stack) before it touched the hardware, and that is the route I recommend if you want to build one.
+This article describes the dashboard: what it shows, how the data gets from Claude to the screen, how the device connects without any setup, and the steps to build your own. The UI was designed on the M5Stack Core in [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=claude-usage-m5stack) before it touched the hardware, and that is the route I recommend if you want to build one. You can also [run this firmware in your browser](https://velxio.dev/example/m5stack-core-claude-usage?utm_source=blog&utm_campaign=claude-usage-m5stack), on demo data, without the device.
 
 <div style="max-width: 360px; margin: 1.5rem auto;">
   <div style="position: relative; aspect-ratio: 9 / 16;">
@@ -290,16 +290,20 @@ The repository's README has the same tour as tables, plus troubleshooting.
 
 The order I recommend: design the screens in Velxio, then flash the board, then connect the bridge.
 
-### 1. Design the UI on the M5Stack Core in Velxio
+### 1. Run it and change it on the M5Stack Core in Velxio
 
-Velxio simulates the M5Stack Core with its 320×240 screen and the A, B and C buttons. Laying out a 2-inch screen is a lot of small adjustments (a label two pixels too low, a number that doesn't fit its card), and each one takes seconds in the browser instead of a flash cycle.
+Velxio simulates the M5Stack Core with its 320×240 screen, the A, B and C buttons and the battery chip. Laying out a 2-inch screen is a lot of small adjustments (a label two pixels too low, a number that doesn't fit its card), and each one takes seconds in the browser instead of a flash cycle.
 
-1. Open [M5Stack Core: Hello LCD + Buttons](https://velxio.dev/example/m5stack-core-hello?utm_source=blog&utm_campaign=claude-usage-m5stack) and click the play button. No sign-up is needed.
-2. Replace the sketch with your dashboard's drawing code. Start with one view and hard-coded numbers, like the demo accounts in this article.
-3. Read the buttons and switch views with them. In the simulator, you click the A, B and C buttons on the board.
-4. When the layout is right, keep the drawing code separate from the code that receives data. Then the same code works with demo values in Velxio and with real snapshots on the board.
+The dashboard is in Velxio's example gallery, with the same source files as the repository:
 
-Velxio's M5Stack examples use M5Stack's libraries. My firmware draws with LovyanGFX. M5GFX is built on LovyanGFX and shares its drawing API, so the drawing calls carry over.
+1. Open [M5Stack Core: Claude usage dashboard (m5claude)](https://velxio.dev/example/m5stack-core-claude-usage?utm_source=blog&utm_campaign=claude-usage-m5stack) and click the play button. No sign-up is needed. It starts on the demo accounts from this article.
+2. Click A and C to pick an account and B to step through the views. The simulator runs the firmware slower than the board, so to open the settings, hold C for a few seconds.
+3. To see your own numbers, run `m5claude-bridge snapshot` on your PC and paste the line it prints into the serial monitor. The first comment in the sketch has a sample line you can edit.
+4. Change the screens in `ui.cpp` and run again. When they look right, flash the board.
+
+Two things differ from the board: Velxio has no Bluetooth, so that link is left out and the serial monitor is the only link, and the speaker code uses the newer ESP32 Arduino core's calls. Each change is marked in the sketch.
+
+To start a dashboard of your own from an empty screen, [M5Stack Core: Hello LCD + Buttons](https://velxio.dev/example/m5stack-core-hello?utm_source=blog&utm_campaign=claude-usage-m5stack) is the smallest example. It uses M5Stack's M5GFX, which is built on LovyanGFX and shares its drawing API, so code moves between the two.
 
 ### 2. Flash the firmware
 
