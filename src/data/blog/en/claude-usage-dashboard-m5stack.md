@@ -118,6 +118,18 @@ Holding **C** opens the settings. **A** and **C** move, **B** changes a value, a
 
 ![The overview in Spanish](/blog/blog-shots/projects/claude-usage-m5stack/overview-es.webp)
 
+### Making 110 mAh last
+
+The first firmware drained the battery in well under an hour. The CPU ran at 240 MHz, the screen repainted every second, and the radio transmitted at full power with a 15–30 ms connection interval. None of that is needed to show a number that changes once a minute. On battery, the firmware now does this:
+
+- **CPU at 80 MHz**, the lowest speed Bluetooth supports. It returns to 240 MHz on USB power.
+- **Backlight**: it dims after 20 seconds without a button press, and turns off after the time chosen in the settings.
+- **Standby**: 15 seconds after the screen goes off, the radio shuts down and the ESP32 enters light sleep. RAM is kept, so any button brings the screen back at once with the last data, and the bridge reconnects within seconds. Every 10 minutes a timer wakes it for up to 45 seconds with the screen still off. It fetches fresh data, and if a limit crossed the alert threshold, it lights the screen and plays the alert.
+- **Radio**: 0 dBm instead of +9, advertising every 0.5–1 s, and a 100–200 ms connection interval with slave latency. A 600-byte snapshot a minute needs little more.
+- **Repaints** happen only when the minute changes or new data arrives, and there are no idle animations on battery.
+
+For all-day use away from the desk, the [Battery Module 13.2](https://shop.m5stack.com/products/battery-module-13-2-1500mah?ref=ehphcrsn) stacks under the Basic and adds 1500 mAh.
+
 ## How it works
 
 ![Data flows from Claude Code's login and transcripts and from the Admin API into the Python bridge, then over USB or Bluetooth LE to the M5Stack, which only draws what it is sent](/blog/blog-shots/projects/claude-usage-m5stack/architecture.svg)
