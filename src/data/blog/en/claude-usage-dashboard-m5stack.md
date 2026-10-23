@@ -13,7 +13,7 @@ tags:
   - dashboard
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
 description: "How I turned an M5Stack Basic v2.7 into a desk dashboard for Claude: the 5-hour session and weekly limits of Pro and Max accounts, spend for API organizations, and tokens per day. It covers the PC bridge that collects the data, the zero-configuration USB and Bluetooth links, the firmware, and the DMA race that drew diagonal streaks across the screen."
 ---
 
