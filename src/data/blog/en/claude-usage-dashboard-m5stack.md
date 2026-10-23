@@ -52,8 +52,10 @@ The board is the [M5Stack Basic Core IoT Development Kit v2.7](https://shop.m5st
 - A 2-inch 320×240 IPS panel with an ILI9342C controller, behind glass on the v2.7.
 - Three buttons (A, B, C) on GPIO 39, 38 and 37.
 - A CH9102 USB-to-serial chip, Wi-Fi and Bluetooth LE.
+- A 1 W speaker on GPIO 25.
+- An IP5306 power chip with a 110 mAh battery, readable over I2C.
 
-Nothing else is needed: the dashboard uses only what is in the case.
+Nothing else is needed: the dashboard uses only what is in the case. The board has no IMU, microphone, LEDs or real-time clock, so the dashboard uses everything else: the screen and buttons, the speaker for alerts, the backlight to save battery, and the power chip to show the charge.
 
 ## What the screen shows
 
@@ -64,7 +66,9 @@ The dashboard works with two kinds of Claude accounts, and with several of each:
 
 For both, it shows tokens per day for the last week, split into input, output, cache reads and cache writes, and by model.
 
-There are four views. **B** moves to the next one, **A** and **C** switch between accounts, and holding **B** asks the PC for fresh data.
+There are four views. **B** moves to the next one, **A** and **C** switch between accounts, holding **B** asks the PC for fresh data, and holding **C** opens the settings. This is every screen, with the animation each view plays when it opens:
+
+![An animated tour of every screen: the overview with three accounts, the limits, tokens and breakdown views, an API organization, the single-account overview, the battery charging, the settings in English and Spanish, the approval prompt and the waiting screen](/blog/blog-shots/projects/claude-usage-m5stack/tour.gif)
 
 **Overview.** One card per account. The layout adapts to how many accounts there are: one account fills the screen, two get taller cards with a row for today's usage, and three or more become a scrolling list.
 
@@ -89,6 +93,30 @@ There are four views. **B** moves to the next one, **A** and **C** switch betwee
 ![The breakdown view on the device: almost all of a week's 296M tokens are cache reads, split between Opus and Fable](/blog/blog-shots/projects/claude-usage-m5stack/desk-breakdown.webp)
 
 The dot next to the clock shows the link: green while data is fresh, amber when it is stale, red when no PC is connected. The photos show my own account. The screenshots use demo accounts.
+
+### Battery, sound and settings
+
+Next to the clock is the battery, drawn the way phones draw it: the level, and a lightning bolt with a fill that climbs while it charges. The IP5306 power chip reports only four steps (25, 50, 75 and 100%), so the number moves in steps of 25.
+
+![The header while charging: 75% with a lightning bolt and a green battery, next to the link dot and the clock](/blog/blog-shots/projects/claude-usage-m5stack/battery-charging.webp)
+
+The speaker is used for alerts. When a session or weekly limit crosses 90% (or 80%, if you choose), the device plays a short double chime and shows which account and which limit. When a limit resets, it plays a rising chime. Approval requests from a new computer also make a sound. Button clicks are optional.
+
+Holding **C** opens the settings. **A** and **C** move, **B** changes a value, and holding **B** closes the screen. The settings are saved on the device.
+
+![The settings screen: language, brightness, sounds, alert threshold, screen off on battery, dim at night, paired computers and the firmware version](/blog/blog-shots/projects/claude-usage-m5stack/settings.webp)
+
+- **Language.** English or Spanish. Every string on the screen lives in one table, so adding a language is one more entry.
+- **Brightness.** 25, 50, 75 or 100%.
+- **Sounds.** Off, alerts only, or alerts and button clicks.
+- **Alert at.** 80%, 90% or off.
+- **Screen off on battery.** Never, after one minute or after five. Any button wakes it, and the press that wakes it does nothing else. With a 110 mAh battery, this matters.
+- **Dim at night.** Lowers the backlight from 22:00 to 07:00, using the PC's clock.
+- **Paired computers.** How many are approved, and **B** forgets them after a confirmation.
+
+![The same screens in Spanish: the settings and the overview](/blog/blog-shots/projects/claude-usage-m5stack/settings-es.webp)
+
+![The overview in Spanish](/blog/blog-shots/projects/claude-usage-m5stack/overview-es.webp)
 
 ## How it works
 
@@ -193,13 +221,16 @@ Download the code with `git clone https://github.com/velxio/m5claude.git`, or as
 - The panel configuration: ILI9342C on VSPI, its pins, rotation and color inversion.
 - The USB link. It reads the serial port and writes replies.
 - The Bluetooth link. It is a NimBLE GATT service with a characteristic the PC writes to and one the device notifies on. Bytes received in NimBLE's callbacks go into a stream buffer and are processed in `loop()`, so the rest of the code never runs on the Bluetooth task.
-- The list of approved PCs, kept in NVS with `Preferences`.
+- The list of approved PCs and the settings, kept in NVS with `Preferences`.
+- The battery: every two seconds it reads the IP5306's level, charging and charge-complete bits over I2C.
+- The speaker: a small sequencer plays the alert, reset and pairing tones with LEDC square waves at a low duty cycle, then holds the pin low so the speaker doesn't hiss between sounds.
 
 **`src/app/app.cpp`: the protocol, independent of the link.**
 
 - Every link (USB or Bluetooth) gets its own line buffer and state. It parses a line at each newline, and repeats the greeting every two seconds until data arrives.
 - An untrusted link goes through approval: the device asks the UI, remembers the answer and replies `pair: ok` or `denied`.
 - It turns a long press of B into `{"req":"refresh"}`.
+- It keeps a copy of the previous snapshot, so the UI can tell when a limit crossed the alert threshold or reset.
 - It keeps the clock: the time of the last snapshot plus the seconds since it arrived.
 
 **`src/model/`: the data.**
@@ -210,7 +241,8 @@ Download the code with `git clone https://github.com/velxio/m5claude.git`, or as
 
 **`src/ui/`: the screens.**
 
-- `ui.cpp` draws the four views and the approval prompt. It handles the buttons: a click, or a long press after 650 ms. It runs the half-second animations and renders in bands with two DMA buffers.
+- `ui.cpp` draws the four views, the settings and the approval prompt. It handles the buttons: a click, or a long press after 650 ms. It runs the half-second animations, decides the backlight level (chosen brightness, night dimming, off when idle on battery), raises the limit alerts, and renders in bands with two DMA buffers.
+- `i18n.h` holds every string on the screen, in English and Spanish, including the weekday names and the bridge's error messages.
 - `gfx.h` holds the colors and the drawing helpers: rounded bars, the anti-aliased ring, and the offset that lets the same drawing code fill any band.
 - `fonts_gen.h` contains the Inter fonts. They are generated by `tools/make_fonts.py`.
 
@@ -220,8 +252,11 @@ The bridge lives in `bridge/m5claude_bridge/`. Its only dependencies are `pyseri
 
 **`__main__.py`: the command line and the main loop.**
 
-- The commands are `run`, `snapshot`, `accounts`, `init` and `add-api`.
+- The commands are `run`, `snapshot`, `accounts`, `init`, `add-api` and `autostart`.
+- Before running, it takes a lock (a listening socket on localhost), so only one bridge runs at a time.
 - `run` collects a snapshot every 60 seconds, or immediately when a device asks for one, and hands it to the hub.
+
+**`autostart.py`** registers the bridge to start at login without a window: the `Run` registry key with `pythonw` on Windows, a LaunchAgent on macOS, a systemd user unit on Linux.
 
 **`config.py`: the accounts.**
 
@@ -286,9 +321,11 @@ The scripts build for the M5Stack Core with a partition scheme that leaves room 
 
 ```bash
 pip install -e bridge                # from the repository root; installs pyserial and bleak
-m5claude-bridge                      # USB, Bluetooth, every 60 seconds
 m5claude-bridge accounts             # which accounts it found
+m5claude-bridge autostart on         # start now, and at every login
 ```
+
+`autostart on` registers the bridge to start when you log in, with no window. On Windows it adds a value under the user's `Run` registry key that launches `pythonw`. On macOS it installs a LaunchAgent, and on Linux a systemd user service. `autostart status` shows whether it is running and the last lines of its log, in `~/.m5claude/bridge.log`. Only one bridge runs at a time: a second one would compete for the USB port and the Bluetooth connection, so it exits with a message. Running `m5claude-bridge` on its own keeps it in the foreground, with the log in the terminal.
 
 Pro and Max accounts are found from Claude Code's config directories. To add a second subscription, log it in under its own directory:
 
@@ -314,8 +351,9 @@ Plug in the USB cable, or leave the device on the desk and let Bluetooth find it
 
 ## What's next
 
-- Start the bridge with Windows, with a tray icon showing the link state.
-- A small alert when the session crosses 90%, using the Basic's speaker.
+- A tray icon on the PC showing the link state.
+- A history on the microSD card, for charts longer than seven days.
+- An RGB LED on the Grove port that turns red past 90%, visible from across the room.
 - An optional Wi-Fi link, configured from the bridge over USB or Bluetooth, so the device can sit in another room.
 
 The code is at [github.com/velxio/m5claude](https://github.com/velxio/m5claude). Issues and pull requests are welcome.
