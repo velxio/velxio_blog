@@ -44,7 +44,7 @@ All the code, the firmware and the PC bridge, is on GitHub under the MIT license
 
 ![The M5Stack Basic v2.7: an ESP32 with a 2-inch 320x240 IPS screen, three buttons, USB-C, a microSD slot and a 110 mAh battery](/blog/blog-shots/projects/claude-usage-m5stack/m5stack-basic-v27.webp)
 
-The board is the [M5Stack Basic Core IoT Development Kit v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7):
+The board is the [M5Stack Basic Core IoT Development Kit v2.7](https://shop.m5stack.com/products/esp32-basic-core-lot-development-kit-v2-7?ref=ehphcrsn):
 
 - ESP32-D0WDQ6-V3, two cores at 240 MHz.
 - 520 KB of SRAM and **no PSRAM**. That constraint shapes the firmware.
@@ -363,3 +363,5 @@ Plug in the USB cable, or leave the device on the desk and let Bluetooth find it
 The code is at [github.com/velxio/m5claude](https://github.com/velxio/m5claude). Issues and pull requests are welcome.
 
 Thanks to M5Stack for a board that is ready to use out of the box, and to the authors of LovyanGFX, NimBLE-Arduino, ArduinoJson and bleak.
+
+*Links to the M5Stack store on this page are affiliate links: if you buy through them, Velxio earns a small commission at no extra cost to you, and it helps keep the simulator free.*
