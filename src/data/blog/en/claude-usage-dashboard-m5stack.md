@@ -3,7 +3,7 @@ author: Velxio
 pubDatetime: 2026-10-23T17:30:00Z
 title: "A Claude usage dashboard on the M5Stack Basic: plan limits and API spend on your desk"
 translationKey: claude-usage-dashboard-m5stack
-featured: false
+featured: true
 draft: false
 tags:
   - esp32
