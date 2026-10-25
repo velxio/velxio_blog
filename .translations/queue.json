@@ -4570,12 +4570,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/claude-usage-dashboard-m5stack.md",
       "targetFile": "src/data/blog/ja/claude-usage-dashboard-m5stack.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-24T06:00:05.924Z",
       "nextAttemptAt": "2026-10-24T06:00:05.924Z",
-      "completedAt": null
+      "completedAt": "2026-10-25T07:01:00.354Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "claude-usage-dashboard-m5stack",
@@ -4583,12 +4584,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/claude-usage-dashboard-m5stack.md",
       "targetFile": "src/data/blog/ru/claude-usage-dashboard-m5stack.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-24T06:00:05.924Z",
       "nextAttemptAt": "2026-10-24T06:00:05.924Z",
-      "completedAt": null
+      "completedAt": "2026-10-25T07:01:50.923Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
