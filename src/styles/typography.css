@@ -28,7 +28,10 @@
     }
 
     a {
-      @apply wrap-break-word text-foreground decoration-dashed underline-offset-4 hover:text-accent focus-visible:no-underline;
+      /* Links in a post must stand out from the prose: their own colour and
+         a solid underline that thickens on hover (a dashed underline in the
+         text colour was easy to miss). */
+      @apply wrap-break-word text-link decoration-link/50 decoration-1 underline-offset-4 hover:decoration-link hover:decoration-2 focus-visible:no-underline;
     }
 
     ul {
