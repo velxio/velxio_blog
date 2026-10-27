@@ -95,27 +95,27 @@ The emulator includes a command-line tool, `facetool`, that renders the robot's 
 
 **Calm and thinking** (16): normal, curious, focused, skeptical, bored, confused and listening, among others.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-normal.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Calm and thinking: 16 robot faces animating at the same time, normal, curious, focused, skeptical, bored, confused and listening, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-normal.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-normal-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Calm and thinking: 16 robot faces animating at the same time, normal, curious, focused, skeptical, bored, confused and listening, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Happy** (15): from a small smile to laughing, love and starstruck.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-happy.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Happy: 15 robot faces animating at the same time, from a small smile to laughing, love and starstruck" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-happy.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-happy-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Happy: 15 robot faces animating at the same time, from a small smile to laughing, love and starstruck" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Sad** (8): worried, pleading, crying, lonely and guilty, among others.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sad.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="140" aria-label="Sad: 8 robot faces animating at the same time, worried, pleading, crying, lonely and guilty, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sad.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sad-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="140" aria-label="Sad: 8 robot faces animating at the same time, worried, pleading, crying, lonely and guilty, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Angry** (6): from annoyed to furious, and disgust.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-angry.mp4" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Angry: 6 robot faces animating at the same time, from annoyed to furious, and disgust" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-angry.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-angry-poster.webp" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Angry: 6 robot faces animating at the same time, from annoyed to furious, and disgust" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Surprised and alert** (7): surprised, scared, dizzy, knocked out and hypnotised, among others.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-alert.mp4" autoplay loop muted playsinline preload="metadata" width="812" height="140" aria-label="Surprised and alert: 7 robot faces animating at the same time, surprised, scared, dizzy, knocked out and hypnotised, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-alert.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-alert-poster.webp" autoplay loop muted playsinline preload="metadata" width="812" height="140" aria-label="Surprised and alert: 7 robot faces animating at the same time, surprised, scared, dizzy, knocked out and hypnotised, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Sleepy** (4): sleepy, yawning, asleep and tired.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sleepy.mp4" autoplay loop muted playsinline preload="metadata" width="470" height="140" aria-label="Sleepy: 4 robot faces animating at the same time, sleepy, yawning, asleep and tired" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sleepy.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sleepy-poster.webp" autoplay loop muted playsinline preload="metadata" width="470" height="140" aria-label="Sleepy: 4 robot faces animating at the same time, sleepy, yawning, asleep and tired" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 ### Animations
 
@@ -123,23 +123,23 @@ Animations, called acts in the code, are short scenes, many with an object drawn
 
 **Body language** (9): nodding, shaking the head, rolling the eyes, sneezing.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-body.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Body language: 9 robot faces animating at the same time, nodding, shaking the head, rolling the eyes, sneezing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-body.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-body-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Body language: 9 robot faces animating at the same time, nodding, shaking the head, rolling the eyes, sneezing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Screen effects** (5): a glitch, a reboot, a scanner line, falling code.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-screen.mp4" autoplay loop muted playsinline preload="metadata" width="584" height="140" aria-label="Screen effects: 5 robot faces animating at the same time, a glitch, a reboot, a scanner line, falling code" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-screen.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-screen-poster.webp" autoplay loop muted playsinline preload="metadata" width="584" height="140" aria-label="Screen effects: 5 robot faces animating at the same time, a glitch, a reboot, a scanner line, falling code" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **With objects** (18): hearts, rain, fireworks, bubbles, a ball, dancing.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-props.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="400" aria-label="With objects: 18 robot faces animating at the same time, hearts, rain, fireworks, bubbles, a ball, dancing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-props.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-props-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="400" aria-label="With objects: 18 robot faces animating at the same time, hearts, rain, fireworks, bubbles, a ball, dancing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Everyday things** (9): a book, headphones, coffee, a rocket, snow.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-everyday.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Everyday things: 9 robot faces animating at the same time, a book, headphones, coffee, a rocket, snow" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-everyday.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-everyday-poster.webp" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Everyday things: 9 robot faces animating at the same time, a book, headphones, coffee, a rocket, snow" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 **Games and round-screen effects** (6): Pac-Man, Pong, a rainbow, a radar, an aquarium.
 
-<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-games.mp4" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Games and round-screen effects: 6 robot faces animating at the same time, Pac-Man, Pong, a rainbow, a radar, an aquarium" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-games.mp4" poster="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-games-poster.webp" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Games and round-screen effects: 6 robot faces animating at the same time, Pac-Man, Pong, a rainbow, a radar, an aquarium" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 The same grids, as animated GIFs, are in the [repository README](https://github.com/velxio/cute-desktop-robot/tree/main/vocat-eyes).
 
