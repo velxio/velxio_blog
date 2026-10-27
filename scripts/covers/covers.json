@@ -1,0 +1,38 @@
+[
+  {
+    "out": "public/blog-shots/projects/cute-desktop-robot/card-hero-wide.webp",
+    "photo": "public/blog-shots/projects/cute-desktop-robot/robot-3d-large.webp",
+    "focus_x": 0.35,
+    "eyebrow": "ESP-VoCat  →  your browser",
+    "title": "Cute Desktop Robot",
+    "subtitle": "a face that listens and talks back",
+    "description": "56 expressions, voice conversations through Gemini Live, and its firmware running in the page."
+  },
+  {
+    "out": "public/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp",
+    "photo": "public/blog-shots/projects/claude-usage-m5stack/desk-overview.webp",
+    "focus_x": 0.5,
+    "eyebrow": "Claude  →  M5Stack Basic",
+    "title": "Claude usage dashboard",
+    "subtitle": "plan limits and API spend on your desk",
+    "description": "A PC bridge, zero-configuration USB and Bluetooth links, and an ESP32 firmware with LovyanGFX."
+  },
+  {
+    "out": "public/blog-shots/ports/mgs-esp32/blog-hero-wide.webp",
+    "photo": "public/blog-shots/ports/mgs-esp32/blog-hero.webp",
+    "focus_y": 0.35,
+    "eyebrow": "PlayStation (1998)  →  ESP32-S3",
+    "title": "Metal Gear Solid",
+    "subtitle": "running natively on a microcontroller",
+    "description": "A DIY handheld on a XIAO ESP32S3 Sense, compiled from the game's decompilation."
+  },
+  {
+    "out": "public/blog-shots/ports/sotn-esp32/card-wide.webp",
+    "photo": "public/blog-shots/ports/sotn-esp32/handheld-flames.webp",
+    "focus_x": 0.6,
+    "eyebrow": "PlayStation (1997)  →  ESP32-S3",
+    "title": "Castlevania",
+    "subtitle": "Symphony of the Night, running on a microcontroller",
+    "description": "A DIY handheld on a XIAO ESP32S3 Sense, compiled from the game's decompilation."
+  }
+]
