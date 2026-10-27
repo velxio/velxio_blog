@@ -1,7 +1,7 @@
 ---
 author: Velxio
 pubDatetime: 2026-10-27T16:00:00Z
-title: "Cute Desktop Robot: a face that listens, on the ESP-VoCat, and you can play with it right here"
+title: "Cute Desktop Robot: a face that listens on the ESP-VoCat, with its emulator in your browser"
 translationKey: cute-desktop-robot-vocat-eyes
 featured: true
 draft: false
@@ -9,25 +9,33 @@ tags:
   - esp32
   - esp32-s3
   - robot
-  - gemini
-  - webassembly
-  - raylib
-  - emulator
+  - ai
+  - simulation
+  - display
 ogImage: "/blog/blog-shots/projects/cute-desktop-robot/card-hero-wide.webp"
-description: "VoCat Eyes is a desk robot on Espressif's ESP-VoCat board: 56 expressions, 47 animations, eyes that turn toward whoever speaks, and a spoken conversation through the Gemini Live API. The same C++ runs on the robot, in a desktop emulator and, compiled to WebAssembly, in this page. This post covers the hardware, the firmware, the voice pipeline and how the emulator reached the browser."
+description: "VoCat Eyes is an open-source desk robot for the Espressif ESP-VoCat board: it shows 56 expressions, turns its eyes toward a voice and holds spoken conversations through the Gemini Live API. This article explains its hardware, firmware and voice pipeline, and lets you try the same firmware in the browser."
 ---
 
-![The VoCat Eyes robot in the emulator's 3D view: Espressif's blue cat-eared enclosure with the robot's live face on its round screen](/blog/blog-shots/projects/cute-desktop-robot/robot-3d.webp)
+Most desk gadgets show information. I wanted one that reacts to people: a robot that looks at you when you speak, answers you, and does something amusing when nobody is around. The **Espressif ESP-VoCat v1.2** has the hardware for that. It combines an ESP32-S3 SoC, a round 360×360 touch screen, two microphones, a speaker and a battery in a case with cat ears.
 
-I wanted a small robot on my desk that looks at me when I talk and answers back. Espressif's **ESP-VoCat v1.2** has everything that needs: an ESP32-S3, a round 360×360 touch screen, two microphones, a speaker and a battery, in a case with cat ears. I gave it a face. **VoCat Eyes** is the first robot of a series I am calling **Cute Desktop Robot**.
+**VoCat Eyes** is the face I wrote for it, and the first robot of a series called **Cute Desktop Robot**. Its main features are:
 
-It has 56 facial expressions and 47 short animations. It decides on its own what to do, gets bored, falls asleep and snores. Its eyes turn toward a voice, and when you say "Hi ESP" it holds a conversation through the Gemini Live API. The Wi-Fi, the volume and the voice are all set on its own screen.
+- 56 facial expressions and 47 short animations
+- A small state machine that decides what the robot does: play, react, get bored, fall asleep
+- Eyes that turn toward the person who is speaking
+- Spoken conversations through the Gemini Live API, started with the wake word "Hi ESP" or a tap
+- Wi-Fi, volume, brightness and voice settings on the robot's own screen
+- An emulator that runs the same code on a PC and in this page
 
-All of it is plain C++. The same code builds the firmware for the robot, a desktop emulator, and the copy of that emulator that runs below. The firmware, the emulator and this post's tooling are open source in [velxio/cute-desktop-robot](https://github.com/velxio/cute-desktop-robot).
+The firmware, the emulator and the tools are open source in the [cute-desktop-robot repository](https://github.com/velxio/cute-desktop-robot).
 
-## Play with it
+![The VoCat Eyes robot in the emulator's 3D view: the cat-eared ESP-VoCat enclosure in blue, with the robot's face on its round screen](/blog/blog-shots/projects/cute-desktop-robot/robot-3d.webp)
 
-This is the real firmware, not a recording. The face engine, the brain and the screens are the same code that runs on the ESP32-S3, compiled to WebAssembly together with the desktop emulator's window.
+The image above is the emulator's 3D view: the enclosure model that Espressif published, with the live screen of the emulated robot inside it.
+
+## Try the robot in your browser
+
+The emulator below runs the robot's C++ code compiled to WebAssembly: the same face engine, state machine and screens that run on the ESP32-S3. Only the hardware layer is replaced by simulated parts. It needs no account and no installation. Only the voice conversation needs the real robot, because the emulator has no network.
 
 <div style="position: relative; width: 100%; aspect-ratio: 1380 / 900; margin: 1.5rem 0 0.75rem; border-radius: 10px; overflow: hidden; background: #0d1016;">
   <iframe src="/blog/blog-shots/projects/cute-desktop-robot/emulator/index.html"
@@ -36,140 +44,162 @@ This is the real firmware, not a recording. The face engine, the brain and the s
           loading="lazy" allowfullscreen></iframe>
 </div>
 
-[Open the emulator full screen](/blog/blog-shots/projects/cute-desktop-robot/emulator/index.html). It needs about 1.5 MB, including the 3D model.
+If the frame is too small, [open the emulator in a full window](/blog/blog-shots/projects/cute-desktop-robot/emulator/index.html).
 
-Things to try:
+The window has three parts. On the left is the robot in 3D, below it is the state machine, and on the right is a panel with the emotion graph and the sensors. To try it:
 
-- **Touch the screen** of the 3D robot. A tap plays the next animation, a long press shows the clock and the battery, and a tap on the clock opens the settings. Dragging across the screen is petting.
-- **Turn the robot**: drag anywhere off the screen, and use the mouse wheel to come closer. `M` switches to a flat view of the screen.
-- **Talk from a direction**: in the panel on the right, `talk [V]` makes a pretend voice speak from the angle on the slider, and the eyes follow it. `bang [S]` is a loud noise and `Hi ESP [W]` is the wake word.
-- **Watch it think.** The graph shows the 56 expressions and the routes between them. The state machine below shows what the robot is doing, why, and every timer that can change its mind.
-- **Pick an act** with `‹` `›` and `PLAY`, or the keyboard: `1`-`9` faces, `Y` yes, `U` no, `H` hello. Click the emulator first so it gets the keys.
+1. **Tap the robot's screen.** Click once on the round screen of the 3D robot. The robot plays its next animation.
+2. **Open the settings.** Click and hold on the screen until the clock and battery appear, then click once on the clock. A settings menu opens. Click the left half of a row to lower a value and the right half to raise it. Click and hold to close the menu.
+3. **Speak from one side.** In the right-hand panel, under **SENSORS**, drag the slider next to **from** to an angle, then click **talk [V]**. A purple dot on the floor shows where the simulated voice comes from, and the robot's eyes turn toward it.
+4. **Watch the state machine.** Each time the robot changes its activity, the matching box lights up in the state machine, and the bars at the bottom show the timers that can change it next.
+5. **Turn the robot.** Drag anywhere outside the screen to rotate the 3D view, and use the mouse wheel to zoom. Press `M` to switch to a flat view of the screen.
 
-There is no network in the browser, so the microphone icon starts a pretend conversation.
+The keyboard also works once you click the emulator: `1` to `9` show expressions, `Y` nods, `U` shakes the head, and `H` shows a speech balloon. The tap and the settings work the same way on the real robot.
+
+The next screenshot shows the whole emulator window as it looks on a desktop PC:
 
 ![The full desktop emulator: the robot in 3D, the emotion graph, the sensors with their sliders, and the state machine with its timers](/blog/blog-shots/projects/cute-desktop-robot/emulator-desktop.webp)
 
-## The board
+## The hardware
 
-The ESP-VoCat is a finished product: the case, the battery and the screen come assembled. One ESP32-S3 module does all the work. It has 16 MB of flash and 16 MB of PSRAM, and the PSRAM is what makes a 360×360 face possible. One full frame in 16-bit colour is 253 KB, which does not fit in the chip's internal RAM.
+The ESP-VoCat comes assembled, with the case, battery and screen in place. The [ESP-VoCat user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/index.html) describes the board in detail. One ESP32-S3 module does all the work. It has 16 MB of flash memory and 16 MB of PSRAM (external RAM). The PSRAM makes a 360×360 face possible: one full frame in 16-bit colour takes 253 KB, more than the SoC's internal RAM can hold.
+
+The following diagram shows the parts the firmware uses and the bus that connects each one to the ESP32-S3:
 
 ![Block diagram: the ESP32-S3 drives the ST77916 round LCD over QSPI, reads the CST816S touch and the BQ27220 battery gauge over I2C, gets the microphones through the ES7210 and plays through the ES8311 and its amplifier over I2S TDM, and talks to Gemini Live over Wi-Fi](/blog/blog-shots/projects/cute-desktop-robot/hardware.svg)
 
-Two details that cost me an evening each:
+Two parts needed extra work:
 
-- **The screen** came up lit but black. The init sequence I took from Espressif's driver was missing the two last commands: the pixel format (`0x3A`) and display on (`0x29`).
-- **The microphones** read pure zeros until the I2S bus ran as 4-slot TDM in **both** directions. The codecs share the bit and word clocks, so a standard-mode output and a TDM input disagree about the frame. The two microphones end up in slots 0 and 2, and slot 1 carries the speaker's echo reference.
+- **The screen** turned on its backlight but stayed black. The initialization sequence I adapted from the vendor driver was missing two final commands: the pixel format (`0x3A`) and display on (`0x29`).
+- **The microphones** returned only zeros at first. The microphone ADC (ES7210) and the speaker DAC (ES8311) share the same I2S clock lines. The I2S bus therefore has to use the same frame format in both directions: TDM (time-division multiplexing) with four 16-bit slots. With that change, the two microphones appear in slots 0 and 2, and slot 1 carries a copy of the speaker signal for echo reference.
 
-## One frame of the face
+## How the robot draws its face
 
-Every 33 ms the main loop does the same five steps:
+The robot redraws its face every 33 ms, about 30 times per second. The diagram below follows one of those frames from the sensors to the screen:
 
 ![The frame pipeline: Sensors produce a SensorState for the Brain, the Brain picks an expression for the FaceEngine, the FaceEngine draws shapes into the Canvas, the Canvas finds the changed 24-pixel tiles and VocatLcd sends only those over QSPI. The Listener task feeds voice, bangs and the wake word into the Sensors, and the conversation feeds set_face and play_act into the Brain](/blog/blog-shots/projects/cute-desktop-robot/frame.svg)
 
-The **Brain** is a small state machine: awake, showing an act, reacting, dozing, sleeping, the info screen, and manual. Each state has its reasons to leave, such as a touch, a noise, the time of day or how long the robot has been alone. The emulator's state view draws exactly that machine, with a bar for every timer. Moods move slowly. A robot that is petted often drifts toward the happy faces, and one that is poked too much gets annoyed.
+Each block in the diagram is one module of the firmware:
 
-The **FaceEngine** never jumps between faces. The 56 expressions sit on a graph, and changing face means walking the shortest route over it, so happy becomes sad through a believable middle. An eye is a few parameters: size, corner radius, slope, lids, pupils and colour. The engine interpolates them between expressions.
+- **Sensors** collects touches, the battery level, the time and sound events into one structure.
+- **Brain** is a state machine with the states awake, show, reacting, dozing, sleeping, info and manual. Each state leaves on specific events, such as a touch, a loud noise, the time of day or a long time alone. The Brain also tracks slow moods: a robot that is often petted drifts toward happy faces, and one that is poked too often becomes annoyed.
+- **FaceEngine** moves between expressions along a graph. The 56 expressions are its nodes, and a change of face follows the shortest path, so the robot goes from happy to sad through intermediate faces. Each eye is described by a few parameters, such as size, corner radius, slope, eyelids and colour, and the engine interpolates them.
+- **Canvas** draws the frame in PSRAM and records which 24×24 tiles changed. A blink changes a few tiles, so the display bus sends a few kilobytes instead of the full 253 KB.
+- **VocatLcd** sends the changed tiles to the ST77916 display over QSPI (a four-line SPI bus).
 
-The **Canvas** keeps the frame in PSRAM and remembers which 24×24 tiles changed. A blink touches a few tiles, so the QSPI bus sends a few kilobytes instead of 253.
+## All the expressions and animations
 
-## Every face and every animation
-
-These are captured from the same engine with the emulator's `facetool`, which renders the round screen to GIF without opening a window. Each grid plays every face of a group at once: the transition into the face, then a moment of it. The same grids are in the [repository's README](https://github.com/velxio/cute-desktop-robot/tree/main/vocat-eyes).
+The emulator includes a command-line tool, `facetool`, that renders the robot's screen without opening a window. The videos below come from it. Each one plays all the faces of a group at the same time: first the change into each face, then the face itself.
 
 ### Expressions
 
-**Calm and thinking** (16). Normal, curious, focused, skeptical, bored, confused, listening.
+**Calm and thinking** (16): normal, curious, focused, skeptical, bored, confused and listening, among others.
 
-![Calm and thinking expressions of the robot, all moving at once: Normal, curious, focused, skeptical, bored, confused, listening](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-normal.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-normal.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Calm and thinking: 16 robot faces animating at the same time, normal, curious, focused, skeptical, bored, confused and listening, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Happy** (15). From a small smile to starstruck, love and laughing.
+**Happy** (15): from a small smile to laughing, love and starstruck.
 
-![Happy expressions of the robot, all moving at once: From a small smile to starstruck, love and laughing](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-happy.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-happy.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Happy: 15 robot faces animating at the same time, from a small smile to laughing, love and starstruck" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Sad** (8). Worried, pleading, crying, lonely, guilty.
+**Sad** (8): worried, pleading, crying, lonely and guilty, among others.
 
-![Sad expressions of the robot, all moving at once: Worried, pleading, crying, lonely, guilty](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sad.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sad.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="140" aria-label="Sad: 8 robot faces animating at the same time, worried, pleading, crying, lonely and guilty, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Angry** (6). Annoyed up to furious, plus disgust.
+**Angry** (6): from annoyed to furious, and disgust.
 
-![Angry expressions of the robot, all moving at once: Annoyed up to furious, plus disgust](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-angry.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-angry.mp4" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Angry: 6 robot faces animating at the same time, from annoyed to furious, and disgust" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Surprised and alert** (7). Surprised, scared, dizzy, knocked out, hypnotised.
+**Surprised and alert** (7): surprised, scared, dizzy, knocked out and hypnotised, among others.
 
-![Surprised and alert expressions of the robot, all moving at once: Surprised, scared, dizzy, knocked out, hypnotised](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-alert.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-alert.mp4" autoplay loop muted playsinline preload="metadata" width="812" height="140" aria-label="Surprised and alert: 7 robot faces animating at the same time, surprised, scared, dizzy, knocked out and hypnotised, among others" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Sleepy** (4). Sleepy, yawning, asleep, tired.
+**Sleepy** (4): sleepy, yawning, asleep and tired.
 
-![Sleepy expressions of the robot, all moving at once: Sleepy, yawning, asleep, tired](/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sleepy.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/faces-sleepy.mp4" autoplay loop muted playsinline preload="metadata" width="470" height="140" aria-label="Sleepy: 4 robot faces animating at the same time, sleepy, yawning, asleep and tired" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 ### Animations
 
-Acts are short pieces of choreography with props: rain clouds, a coffee cup, a pac-man, a radar. The brain plays them when it is idle, and a tap on the screen plays the next one.
+Animations, called acts in the code, are short scenes, many with an object drawn next to the eyes: a rain cloud, a coffee cup, a radar screen. The Brain plays them when the robot is idle, and a tap on the screen plays the next one.
 
-**Body language** (9)
+**Body language** (9): nodding, shaking the head, rolling the eyes, sneezing.
 
-![Body language: 9 animations of the robot, all playing at once](/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-body.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-body.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Body language: 9 robot faces animating at the same time, nodding, shaking the head, rolling the eyes, sneezing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Screen effects** (5)
+**Screen effects** (5): a glitch, a reboot, a scanner line, falling code.
 
-![Screen effects: 5 animations of the robot, all playing at once](/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-screen.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-screen.mp4" autoplay loop muted playsinline preload="metadata" width="584" height="140" aria-label="Screen effects: 5 robot faces animating at the same time, a glitch, a reboot, a scanner line, falling code" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**With props** (18)
+**With objects** (18): hearts, rain, fireworks, bubbles, a ball, dancing.
 
-![With props: 18 animations of the robot, all playing at once](/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-props.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-props.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="400" aria-label="With objects: 18 robot faces animating at the same time, hearts, rain, fireworks, bubbles, a ball, dancing" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Everyday things** (9)
+**Everyday things** (9): a book, headphones, coffee, a rocket, snow.
 
-![Everyday things: 9 animations of the robot, all playing at once](/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-everyday.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-everyday.mp4" autoplay loop muted playsinline preload="metadata" width="926" height="270" aria-label="Everyday things: 9 robot faces animating at the same time, a book, headphones, coffee, a rocket, snow" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-**Games and effects made for the round screen** (6)
+**Games and round-screen effects** (6): Pac-Man, Pong, a rainbow, a radar, an aquarium.
 
-![Games and effects made for the round screen: 6 animations of the robot, all playing at once](/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-games.gif)
+<video src="/blog/blog-shots/projects/cute-desktop-robot/gallery/acts-games.mp4" autoplay loop muted playsinline preload="metadata" width="698" height="140" aria-label="Games and round-screen effects: 6 robot faces animating at the same time, Pac-Man, Pong, a rainbow, a radar, an aquarium" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-## Talking
+The same grids, as animated GIFs, are in the [repository README](https://github.com/velxio/cute-desktop-robot/tree/main/vocat-eyes).
 
-Gemini Live takes a stream of audio and answers with a stream of audio, over one WebSocket. The robot sends 16 kHz PCM from one microphone in 100 ms chunks. Gemini answers with 24 kHz speech, which the robot resamples 3:2 and plays.
+## How the robot talks
+
+The conversation uses the [Gemini Live API](https://ai.google.dev/gemini-api/docs/live), which receives a stream of audio and answers with a stream of audio over one WebSocket connection. At the time of writing, the robot uses the `gemini-2.5-flash-native-audio` model. The diagram below shows the path of the audio:
 
 ![The voice pipeline: the ES7210 microphones feed the Listener task at 16 kHz, the GeminiLive task sends 100 ms chunks to the Gemini Live API and receives 24 kHz audio, which is resampled for the Player and the speaker. Tool calls go to Talk, which changes the face. The Player mutes the Listener while it plays](/blog/blog-shots/projects/cute-desktop-robot/voice.svg)
 
-It is **half duplex**. The speaker is centimetres from the microphones, so the robot mutes the microphone while it speaks and the model never hears its own voice. Gemini's voice activity detection decides when you have finished talking.
+The robot sends the sound of one microphone as 16 kHz PCM audio, in chunks of 100 ms. Gemini answers with 24 kHz speech, which the robot converts to 16 kHz and plays.
 
-The model also gets four **tools**: `set_face`, `play_act`, `look` and `show_text`. Ask it about something sad and it calls `set_face("sad")`. Ask it to say yes and it nods with `play_act("yes")`. The first turn of every session is a text message with the local time, so it can answer "what time is it?".
+The conversation is half duplex: the robot either listens or speaks, never both at once. The speaker sits a few centimetres from the microphones, so the robot mutes the microphone stream while it plays an answer. Otherwise Gemini would hear its own voice. Gemini decides on its side when the person has finished speaking.
 
-Three problems took most of the time:
+Gemini also receives four tools, functions that it can call during the conversation: `set_face`, `play_act`, `look` and `show_text`. When the conversation turns sad, Gemini can call `set_face("sad")`. When you ask the robot to agree, it can call `play_act("yes")` and the robot nods. Each session starts with a short text message that contains the local time and date, so Gemini can answer questions about them.
 
-1. **TLS.** `setInsecure()` in the ArduinoWebsockets library only clears the CA pointer on the ESP32, and the handshake then fails. The firmware embeds Google's two root certificates, GTS Root R1 and R4, which are valid until 2036. It also waits for NTP, because a certificate check needs the real date.
-2. **Internal RAM.** The "Hi ESP" wake word runs on ESP-SR, which keeps about 100 KB of internal RAM. mbedTLS insists on internal RAM for the handshake, and the first attempt failed with `SSL - Memory allocation failed`. Now the robot stops ESP-SR when a conversation starts, which frees 107 KB, and loads it again when the conversation ends. The reload takes about 1.2 seconds.
-3. **The microphone that never arrived.** For a day the robot would greet you and then ignore everything you said. The eyes still followed my voice, which hid the bug: the stream to Gemini was never switched on. The console now prints Gemini's transcription of what it heard, `you: ...`, and that line would have found the bug in a minute.
+Three problems took most of the development time:
 
-## Settings on the glass
+1. **The secure connection.** The robot connects to Gemini over TLS. The `setInsecure()` function of the ArduinoWebsockets library has no effect on the ESP32-S3, so the TLS handshake failed. The firmware now includes Google's two root certificates (GTS Root R1 and R4, valid until 2036). It also waits for the clock to synchronise over NTP, because checking a certificate needs the current date.
+2. **Internal RAM.** The "Hi ESP" wake word runs on ESP-SR, the Espressif speech recognition library, which keeps about 100 KB of internal RAM. The TLS library needs internal RAM for the handshake, and the first attempts failed with `SSL - Memory allocation failed`. The robot now stops ESP-SR when a conversation starts, which frees 107 KB, and loads it again when the conversation ends. Loading ESP-SR takes about 1.2 seconds.
+3. **The missing microphone stream.** For one day, the robot greeted the user and then ignored everything that followed. Its eyes still followed my voice, so the microphones clearly worked. The cause was that the firmware never enabled the audio stream to Gemini. The serial console now prints Gemini's transcription of what it heard, so the same problem would be visible at once.
 
-A robot on a shelf should not need a laptop. A long press shows the clock and the Wi-Fi state, and a tap there opens the settings. They cover the volume, brightness, Gemini's voice (eight to choose from), the wake word, the face's sounds, whether it does things on its own, and how long a silence ends a conversation. Tap the left half of a row to lower a value and the right half to raise it.
+Using Gemini needs an API key from [Google AI Studio](https://aistudio.google.com/app/apikey), and the API is billed per use according to Google's [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing). The key stays in a local `secrets.h` file that is never committed to the repository.
 
-The Wi-Fi row opens a scan of the networks around and an on-screen keyboard with capitals, numbers and symbols. One trap is the ESP32's own: it refuses to scan while it is trying to connect. The scan therefore runs inside the network task, which pauses its reconnection, scans, and resumes. If the password is wrong, the clock screen says so.
+## Settings on the robot's screen
 
-## One codebase, three places to run it
+The robot needs no computer once it is set up. A long press on the screen shows the clock, the battery level and the Wi-Fi state. A tap on the clock opens the settings, where you can change:
+
+- Volume and screen brightness
+- Gemini's voice, from eight voices
+- The "Hi ESP" wake word, on or off
+- The sounds that accompany the expressions
+- Whether the robot plays and sleeps on its own
+- How many seconds of silence end a conversation
+
+The Wi-Fi row opens a list of the networks in range and an on-screen keyboard with capital letters, numbers and symbols. The ESP32-S3 cannot scan for networks while it is connecting to one, so the firmware pauses the connection attempts during the scan and resumes them afterwards. If the password is wrong, the clock screen shows that as the reason. The ESP32-S3 only supports 2.4 GHz networks.
+
+## One code base for the robot, the PC and the browser
+
+The robot's code does not call the display, touch or audio drivers directly. The face, the Brain and the screens go through a thin hardware layer in `src/hw` and `src/audio`. The emulator replaces that layer, so the rest of the code builds unchanged for three targets:
 
 ![The shared C++ in src/ compiles three ways: arduino-cli makes the ESP32-S3 firmware, g++ with mocked Arduino headers makes the raylib desktop emulator, and em++ makes the same emulator for the browser](/blog/blog-shots/projects/cute-desktop-robot/targets.svg)
 
-The robot's code never includes a display library or an I2S driver directly. Everything under the face goes through a thin layer (`src/hw`, `src/audio`). The emulator replaces that layer with mocks: `Arduino.h`, `Wire.h` and `SPI.h` stand-ins that write into an `EmuHw` struct. They hold 360×360 pixels of panel memory, the touch registers of the CST816S and the BQ27220's battery readings. The sketch, `vocat-eyes.ino`, is compiled as plain C++ by a one-line wrapper.
+In the emulator, small replacement versions of `Arduino.h`, `Wire.h` and `SPI.h` write into a structure that stands in for the hardware. It holds the display memory, the touch controller registers and the battery readings. The emulator window, written with the [raylib](https://www.raylib.com/) graphics library, draws that structure and lets you change the sensor values.
 
-Bringing the desktop emulator to the browser took three small changes:
+The browser version is the same emulator program compiled with [Emscripten](https://emscripten.org/), which turns C++ into WebAssembly. Three changes made that possible:
 
-1. **Raylib for the web.** raylib 5.5 builds with Emscripten (`-DPLATFORM_WEB`) into a static library, and draws through WebGL.
-2. **One frame per call.** The desktop `while` loop became a `frameOnce()` function. The browser calls it through `emscripten_set_main_loop`, and the desktop calls it in its loop.
-3. **A fixed window.** On the web the window is a fixed 1380×900 canvas and the page scales it with CSS. Emscripten's GLFW maps mouse positions back to canvas pixels. A resizable window grew the canvas to the browser's size and broke that mapping.
+1. **raylib for the web.** raylib builds with Emscripten into a static library that draws through WebGL.
+2. **One frame per call.** The desktop version ran in an endless loop. That loop became a function that draws one frame. The desktop version calls it in a loop, and the browser calls it once per screen refresh.
+3. **A fixed window size.** In the browser, the emulator draws into a 1380×900 canvas, and the page scales the canvas to fit. A resizable canvas broke the mapping between mouse and canvas coordinates.
 
-The **3D model** is Espressif's own. ESP-College published the EchoEar/ESP-VoCat enclosure as STL files on [OSHWHub](https://oshwhub.com/esp-college/echoear) under GPL-3.0. A short Python script with `trimesh` reduces the triangles and exports a 760 KB GLB, and raylib loads that directly. The emulator renders the live screen into a texture and maps it onto a disc in the round window of the lid. A ray from the mouse to that disc turns a click into a touch at the right pixel.
+The 3D enclosure comes from Espressif. ESP-College published the ESP-VoCat (EchoEar) case as STL files on [OSHWHub](https://oshwhub.com/esp-college/echoear) under the GPL-3.0 license. A short Python script converts the STL files into one 3D model file and reduces its detail so that the browser loads it quickly. The emulator draws the live screen onto a disc in the round window of the case. When you click the 3D screen, the emulator finds the clicked point on that disc and turns it into a touch at the matching pixel.
 
 ## Build your own
 
-You need an [ESP-VoCat v1.2](https://www.espressif.com/) and the Arduino core for ESP32 3.3. The [repository](https://github.com/velxio/cute-desktop-robot/tree/main/vocat-eyes) explains everything step by step:
+To build VoCat Eyes you need an ESP-VoCat v1.2 board and, at the time of writing, version 3.3 of the Arduino core for ESP32. The [VoCat Eyes README](https://github.com/velxio/cute-desktop-robot/tree/main/vocat-eyes) lists the libraries and the exact commands. In short:
 
-1. Copy `secrets.example.h` to `secrets.h` and put in your Gemini API key. The Wi-Fi can also be set later on the robot.
-2. Compile with the `esp_sr_16` partition scheme and the sketch's own `partitions.csv`, which gives the app 6 MB.
-3. Flash, together with `srmodels.bin`, the wake word model.
-4. Long-press the screen, tap, choose Wi-Fi, and say "Hi ESP".
+1. Copy `secrets.example.h` to `secrets.h` and add your Gemini API key. You can also enter the Wi-Fi network there, or set it later on the robot.
+2. Compile the sketch with the `esp_sr_16` partition scheme and the `partitions.csv` file in the sketch folder. This layout gives the application 6 MB of flash.
+3. Upload the firmware together with `srmodels.bin`, the model file for the "Hi ESP" wake word.
+4. On the robot, press and hold the screen, tap the clock, choose **Wi-Fi**, select your network and type its password.
+5. Say "Hi ESP", or tap the small microphone at the bottom of the screen, and start talking.
 
-If you only want to play, the emulator above is the whole robot, minus the network. If you design firmware for the ESP32-S3 or other boards, [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=cute-desktop-robot) simulates them in the browser before they touch hardware.
+If you are designing firmware for the ESP32-S3 or other boards, [Velxio](https://velxio.dev/?utm_source=blog&utm_campaign=cute-desktop-robot) can simulate it in the browser before you flash any hardware.
