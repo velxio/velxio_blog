@@ -34,5 +34,14 @@
     "title": "Castlevania",
     "subtitle": "Symphony of the Night, running on a microcontroller",
     "description": "A DIY handheld on a XIAO ESP32S3 Sense, compiled from the game's decompilation."
+  },
+  {
+    "out": "public/blog-shots/projects/halloween-2026/og-card.webp",
+    "photo": "public/blog-shots/projects/halloween-2026/eye-cover-photo.webp",
+    "focus_x": 0.5,
+    "eyebrow": "Arduino, Seeed, DFRobot, M5Stack, Pimoroni",
+    "title": "Seven Halloween projects",
+    "subtitle": "built and run in the browser",
+    "description": "A jump-scare skull, an eye that follows you, a radar portrait, a ghost detector and more, one click to run."
   }
 ]
