@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img" aria-labelledby="targets-title targets-desc">
+<title id="targets-title">One codebase, three places to run it</title>
+<desc id="targets-desc">The shared C++ sources in src/ compile three ways: with arduino-cli into the ESP32-S3 firmware, with g++ and mocked Arduino headers into the raylib desktop emulator, and with Emscripten into the same emulator as WebAssembly for the browser.</desc>
+<defs><pattern id="targets-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dde1e6"/></pattern><marker id="targets-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6572"/></marker><marker id="targets-arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e5aa8"/></marker><marker id="targets-ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2551f"/></marker></defs>
+<rect width="1080" height="560" fill="#f5f6f8"/><rect width="1080" height="560" fill="url(#targets-grid)"/>
+<text x="28" y="42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2330">One codebase, three places to run it</text>
+<text x="28" y="64" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5a6572">The face, the brain and the UI are plain C++. Only the thin layer under them changes.</text>
+<path d="M370,184 L370,212 Q370,220 362,220 L198,220 Q190,220 190,228 L190,260" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<path d="M540,184 L540,260" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<path d="M710,184 L710,212 Q710,220 718,220 L882,220 Q890,220 890,228 L890,260" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<path d="M190,380 L190,420" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<path d="M540,380 L540,420" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<path d="M890,380 L890,420" fill="none" stroke="#5a6572" stroke-width="1.6" marker-end="url(#targets-ar)"/>
+<rect x="197.0" y="230.5" width="83.7" height="17" fill="#f5f6f8"/>
+<text x="202" y="244" text-anchor="start" font-family="Consolas, Menlo, monospace" font-size="11" fill="#5a6572" letter-spacing=".04em">ARDUINO-CLI</text>
+<rect x="547.0" y="230.5" width="103.8" height="17" fill="#f5f6f8"/>
+<text x="552" y="244" text-anchor="start" font-family="Consolas, Menlo, monospace" font-size="11" fill="#5a6572" letter-spacing=".04em">G++ -DEMULATOR</text>
+<rect x="897.0" y="230.5" width="110.5" height="17" fill="#f5f6f8"/>
+<text x="902" y="244" text-anchor="start" font-family="Consolas, Menlo, monospace" font-size="11" fill="#5a6572" letter-spacing=".04em">EM++ -DEMULATOR</text>
+<rect x="200" y="92" width="680" height="92" fill="#f5f6f8"/>
+<rect x="200" y="92" width="680" height="92" rx="6" fill="#fbeee6" stroke="#c2551f" stroke-width="1.6"/>
+<text x="214" y="110" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#c2551f" letter-spacing=".08em">SHARED C++ · SRC/</text>
+<text x="214" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">core · face · brain · ui · voice · audio · hw</text>
+<text x="214" y="149" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">Canvas, 56 expressions, 47 acts, the state machine, settings, Wi-Fi UI</text>
+<rect x="40" y="260" width="300" height="120" fill="#f5f6f8"/>
+<rect x="40" y="260" width="300" height="120" rx="6" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
+<text x="54" y="278" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594" letter-spacing=".08em">ON THE ROBOT</text>
+<text x="54" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">ESP32-S3 firmware</text>
+<text x="54" y="317" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">Arduino_GFX · I2S TDM</text>
+<text x="54" y="333" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">ESP-SR wake word</text>
+<text x="54" y="349" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">WebSockets to Gemini</text>
+<rect x="390" y="260" width="300" height="120" fill="#f5f6f8"/>
+<rect x="390" y="260" width="300" height="120" rx="6" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
+<text x="404" y="278" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594" letter-spacing=".08em">ON THE DESK</text>
+<text x="404" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">Desktop emulator</text>
+<text x="404" y="317" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">mocked Arduino.h + EmuBus</text>
+<text x="404" y="333" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">raylib window</text>
+<text x="404" y="349" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">scripts · GIF capture</text>
+<rect x="740" y="260" width="300" height="120" fill="#f5f6f8"/>
+<rect x="740" y="260" width="300" height="120" rx="6" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
+<text x="754" y="278" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594" letter-spacing=".08em">IN THE PAGE</text>
+<text x="754" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">Browser emulator</text>
+<text x="754" y="317" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">the same main.cpp</text>
+<text x="754" y="333" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">raylib on WebGL</text>
+<text x="754" y="349" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">3D shell from Espressif</text>
+<rect x="40" y="420" width="300" height="64" fill="#f5f6f8"/>
+<rect x="40" y="420" width="300" height="64" rx="6" fill="#ffffff" stroke="#7b8594" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="54" y="442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">vocat-eyes.ino.bin</text>
+<text x="54" y="461" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">3.4 MB of a 6 MB partition</text>
+<rect x="390" y="420" width="300" height="64" fill="#f5f6f8"/>
+<rect x="390" y="420" width="300" height="64" rx="6" fill="#ffffff" stroke="#7b8594" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="404" y="442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">robot_emu.exe</text>
+<text x="404" y="461" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">Windows, w64devkit</text>
+<rect x="740" y="420" width="300" height="64" fill="#f5f6f8"/>
+<rect x="740" y="420" width="300" height="64" rx="6" fill="#ffffff" stroke="#7b8594" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="754" y="442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2330">index.wasm + .data</text>
+<text x="754" y="461" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#5a6572">550 KB + 760 KB model</text>
+<line x1="24" y1="512" x2="1056" y2="512" stroke="#c9cfd8"/>
+<rect x="28" y="524" width="16" height="12" rx="3" fill="#fbeee6" stroke="#c2551f" stroke-width="1.4"/>
+<text x="52" y="534" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#5a6572">written once</text>
+<rect x="161.2" y="524" width="16" height="12" rx="3" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
+<text x="185.2" y="534" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#5a6572">platform layer</text>
+<line x1="307.6" y1="530" x2="325.6" y2="530" stroke="#5a6572" stroke-width="1.6"/>
+<text x="331.6" y="534" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#5a6572">compiler</text>
+</svg>
