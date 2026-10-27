@@ -43,6 +43,10 @@ thresholds before you cut a single wire.
 Searching for `halloween` on the [examples page](https://velxio.dev/examples)
 lists all seven.
 
+The photo at the top of four of the sections is an illustration of how the
+finished prop could look, generated with AI. Every other picture in this
+article is a capture of the example running in Velxio.
+
 ## How to open and run any of them
 
 1. Click the project link in the table. The editor opens with the board, the
@@ -56,6 +60,11 @@ lists all seven.
    That is where the distance, light and presence sliders live.
 
 ## 1. Jump-scare skull (Arduino Uno)
+
+![An AI illustration of the finished jump-scare skull on a porch: red LED eyes, a servo pulling the jaw open, a PIR sensor in front and an Arduino Uno with a buzzer behind](/blog/blog-shots/projects/halloween-2026/skull-build.webp)
+
+*Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
+
 
 The classic porch prop. A PIR motion sensor on D2 watches the doorway. When
 someone walks past, two red LED eyes on D5 and D6 flare to full brightness, a
@@ -94,6 +103,11 @@ void scare() {
 ```
 
 ## 2. Trick-or-treat candy dispenser (Arduino Uno)
+
+![An AI illustration of the finished candy dispenser: a painted jack-o'-lantern box with a candy tube, an ultrasonic sensor over the bowl, a servo flap, an OLED and an Arduino Uno behind a side window](/blog/blog-shots/projects/halloween-2026/candy-build.webp)
+
+*Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
+
 
 A touch-free candy bowl. An HC-SR04 ultrasonic sensor points up from under the
 chute and looks for a hand closer than 10 cm. When it finds one, a servo opens
@@ -142,6 +156,11 @@ The pins are the shield's own, so the same sketch runs on the real stack.
 
 ## 4. Grove jack-o'-lantern that wakes at dusk (Seeed XIAO ESP32-S3)
 
+![An AI illustration of the finished Grove jack-o'-lantern: an LED ring glowing green and purple inside a carved pumpkin, with a XIAO board, a PIR and a light sensor on Grove cables beside it](/blog/blog-shots/projects/halloween-2026/pumpkin-build.webp)
+
+*Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
+
+
 Four Grove modules on a XIAO ESP32-S3 make an insert for a carved pumpkin. The
 Grove Light Sensor keeps the 42-LED Ultimate RGB LED Ring dark in daylight.
 Once it gets dark the ring flickers orange and yellow like a candle, each LED
@@ -161,6 +180,11 @@ that way) and keep the brightness low: 42 WS2813 LEDs at full white draw far
 more than a USB port likes to give.
 
 ## 5. Haunted portrait (DFRobot C4001 mmWave radar)
+
+![An AI illustration of the finished haunted portrait: an old painting in a gilded frame with glowing red eyes, and on the back of the canvas the mmWave radar, an ESP32 board and a buzzer](/blog/blog-shots/projects/halloween-2026/portrait-build.webp)
+
+*Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
+
 
 The painting whose eyes follow the room is an old fairground trick, and a
 radar makes it a better one. The DFRobot C4001 (SEN0610) is

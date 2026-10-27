@@ -37,8 +37,8 @@
   },
   {
     "out": "public/blog-shots/projects/halloween-2026/og-card.webp",
-    "photo": "public/blog-shots/projects/halloween-2026/eye-cover-photo.webp",
-    "focus_x": 0.5,
+    "photo": "public/blog-shots/projects/halloween-2026/skull-build.webp",
+    "focus_x": 0.38,
     "eyebrow": "Arduino, Seeed, DFRobot, M5Stack, Pimoroni",
     "title": "Seven Halloween projects",
     "subtitle": "built and run in the browser",
