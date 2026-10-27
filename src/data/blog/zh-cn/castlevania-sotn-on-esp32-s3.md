@@ -14,7 +14,7 @@ tags:
   - 调试
   - 掌机
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "本文介绍将《恶魔城：月下夜想曲》原生移植到 ESP32-S3 的过程，移植基于该游戏的社区反编译项目。内容涵盖整体架构、如何将游戏塞进内存、达到 60 fps 的软件光栅化器、移植过程中暴露出的潜在 bug，以及一台围绕 XIAO ESP32S3 Sense 打造的掌机。"
 ---
 ![XIAO ESP32S3 掌机在炼金实验室中运行《恶魔城：月下夜想曲》](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

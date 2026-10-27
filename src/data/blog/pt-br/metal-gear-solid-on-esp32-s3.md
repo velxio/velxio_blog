@@ -15,7 +15,7 @@ tags:
   - portátil
   - xiao
 description: "Este artigo descreve um port nativo de Metal Gear Solid (PlayStation, 1998) para o SoC ESP32-S3. Ele aborda a camada de plataforma que substitui o hardware do PlayStation, o posicionamento de memória, o método de depuração, os principais bugs, o desempenho e um portátil DIY que roda o jogo."
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![O portátil XIAO ESP32S3 rodando Metal Gear Solid na dock, com o radar no canto superior direito](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

@@ -15,7 +15,7 @@ tags:
   - handheld
   - xiao
 description: "This article describes a native port of Metal Gear Solid (PlayStation, 1998) to the ESP32-S3 SoC. It covers the platform layer that replaces the PlayStation hardware, memory placement, the debugging method, the main bugs, performance, and a DIY handheld that runs the game."
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![The XIAO ESP32S3 handheld running Metal Gear Solid at the dock, with the radar in the top-right corner](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

@@ -14,7 +14,7 @@ tags:
   - debugging
   - console-portatile
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "Questo articolo descrive un port nativo di Castlevania: Symphony of the Night per l'ESP32-S3, basato sulla decompilazione della community del gioco. Copre l'architettura, come far entrare il gioco in memoria, un rasterizzatore software che raggiunge i 60 fps, i bug latenti che il port ha portato alla luce e una console portatile costruita attorno a un XIAO ESP32S3 Sense."
 ---
 ![La console portatile XIAO ESP32S3 che esegue Castlevania: Symphony of the Night nel Laboratorio di Alchimia](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

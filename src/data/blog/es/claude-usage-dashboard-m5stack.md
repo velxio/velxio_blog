@@ -13,7 +13,7 @@ tags:
   - panel
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp"
 description: "Cómo convertí un M5Stack Basic v2.7 en un panel de escritorio para Claude: los límites de sesión de 5 horas y semanales de las cuentas Pro y Max, el gasto de las organizaciones de API y los tokens por día. Cubre el puente en el PC que recopila los datos, los enlaces USB y Bluetooth sin configuración, el firmware y la carrera de DMA que dibujaba rayas diagonales por la pantalla."
 ---
 

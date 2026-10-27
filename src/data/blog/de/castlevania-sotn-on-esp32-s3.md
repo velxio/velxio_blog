@@ -14,7 +14,7 @@ tags:
   - debugging
   - handheld
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "Dieser Artikel beschreibt einen nativen Port von Castlevania: Symphony of the Night auf den ESP32-S3, der auf der Community-Dekompilierung des Spiels basiert. Er behandelt die Architektur, das Unterbringen des Spiels im Speicher, einen Software-Rasterizer, der 60 fps erreicht, die latenten Bugs, die der Port aufgedeckt hat, und eine Handheld-Konsole, die um ein XIAO ESP32S3 Sense herum gebaut wurde."
 ---
 ![Der XIAO ESP32S3 Handheld läuft mit Castlevania: Symphony of the Night im Alchemy Laboratory](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

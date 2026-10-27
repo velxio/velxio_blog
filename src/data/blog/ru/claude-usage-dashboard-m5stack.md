@@ -13,7 +13,7 @@ tags:
   - дашборд
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp"
 description: "Как я превратил M5Stack Basic v2.7 в настольный дашборд для Claude — 5-часовую сессию и недельные лимиты аккаунтов Pro и Max, расходы для организаций API и токены за день. Здесь рассказывается о мосте на ПК, который собирает данные, о подключении по USB и Bluetooth без настройки, о прошивке и о гонке DMA, которая рисовала диагональные полосы по экрану."
 ---
 

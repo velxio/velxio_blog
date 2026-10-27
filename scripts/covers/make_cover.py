@@ -148,24 +148,28 @@ def make(spec):
     chip_logo(d, TEXT_X - 6, 40, 1.15)
     d.text((TEXT_X + 34, 44), 'Velxio', font=font('InterDisplay-SemiBold.ttf', 24), fill=TEXT)
 
-    # the text block, vertically centred
-    f_eye = font('Inter-Medium.ttf', 19)
-    f_title = font('InterDisplay-Bold.ttf', spec.get('title_size', 66))
-    f_sub = font('InterDisplay-Medium.ttf', 30)
+    # the text block, vertically centred. The listing card shows this image about
+    # 352 px wide, under a third of its size, so every line has to survive that:
+    # the eyebrow and the subtitle are drawn large, and the description is NOT
+    # drawn at all (at 20 px it came out at 6 px on the card, unreadable, and the
+    # card prints the post's description as text right beside the picture).
+    f_eye = font('Inter-SemiBold.ttf', 30)
+    f_title = font('InterDisplay-Bold.ttf', spec.get('title_size', 80))
+    f_sub = font('InterDisplay-Medium.ttf', 42)
     f_desc = font('Inter-Regular.ttf', 20)
     title = wrap(d, spec['title'], f_title, TEXT_W)
-    sub = wrap(d, spec.get('subtitle', ''), f_sub, 480) if spec.get('subtitle') else []
-    desc = wrap(d, spec.get('description', ''), f_desc, 440) if spec.get('description') else []
+    sub = wrap(d, spec.get('subtitle', ''), f_sub, TEXT_W) if spec.get('subtitle') else []
+    desc = []  # see above: spec['description'] stays in covers.json as a note only
     t_lh, s_lh, d_lh = int(f_title.size * 1.06), int(f_sub.size * 1.25), int(f_desc.size * 1.5)
-    block = 30 + len(title) * t_lh + 8 + len(sub) * s_lh + (34 + 4 + 28 if desc else 0) + len(desc) * d_lh
+    block = 48 + len(title) * t_lh + 12 + len(sub) * s_lh + (34 + 4 + 28 if desc else 0) + len(desc) * d_lh
     y = max(110, (H - block) // 2 + 20)
 
     d.text((TEXT_X, y), spec['eyebrow'].upper(), font=f_eye, fill=EYEBROW)
-    y += 34
+    y += 48
     for line in title:
         d.text((TEXT_X - 2, y), line, font=f_title, fill=TEXT)
         y += t_lh
-    y += 8
+    y += 12
     for line in sub:
         d.text((TEXT_X, y), line, font=f_sub, fill=(214, 214, 220))
         y += s_lh

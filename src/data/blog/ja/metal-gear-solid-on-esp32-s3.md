@@ -15,7 +15,7 @@ tags:
   - 携帯機
   - xiao
 description: "本記事では、Metal Gear Solid（PlayStation、1998年）をESP32-S3 SoCへネイティブ移植した事例を解説します。PlayStationのハードウェアを置き換えるプラットフォーム層、メモリ配置、デバッグ手法、主要なバグ、性能、そしてゲームを動作させるDIY携帯機について扱います。"
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![ドック上でMetal Gear Solidを動作させるXIAO ESP32S3携帯機、右上にレーダーが表示されている](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

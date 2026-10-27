@@ -13,7 +13,7 @@ tags:
   - tableau de bord
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp"
 description: "Comment j'ai transformé un M5Stack Basic v2.7 en tableau de bord de bureau pour Claude — les limites de session de 5 heures et hebdomadaires des comptes Pro et Max, les dépenses des organisations API, et les tokens par jour. Il couvre le pont PC qui collecte les données, les liaisons USB et Bluetooth sans configuration, le firmware, et la course DMA qui dessinait des traînées diagonales sur l'écran."
 ---
 

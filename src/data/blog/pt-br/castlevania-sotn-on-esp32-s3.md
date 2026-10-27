@@ -14,7 +14,7 @@ tags:
   - depuração
   - portátil
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "Este artigo descreve um port nativo de Castlevania: Symphony of the Night para o ESP32-S3, construído sobre a descompilação da comunidade do jogo. Ele aborda a arquitetura, como encaixar o jogo na memória, um rasterizador por software que alcança 60 fps, os bugs latentes que o port expôs e um console portátil construído em torno de um XIAO ESP32S3 Sense."
 ---
 ![O portátil XIAO ESP32S3 rodando Castlevania: Symphony of the Night no Laboratório de Alquimia](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

@@ -15,7 +15,7 @@ tags:
   - портативная-консоль
   - xiao
 description: "Эта статья описывает нативный порт Metal Gear Solid (PlayStation, 1998) на SoC ESP32-S3. Она охватывает платформенный слой, заменяющий аппаратное обеспечение PlayStation, размещение памяти, метод отладки, основные баги, производительность и самодельную портативную консоль, запускающую игру."
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![Портативная консоль XIAO ESP32S3 с запущенной Metal Gear Solid на док-станции, с радаром в правом верхнем углу](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

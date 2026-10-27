@@ -15,7 +15,7 @@ tags:
   - 掌机
   - xiao
 description: "本文介绍将《合金装备》（PlayStation，1998）原生移植到 ESP32-S3 SoC 的过程。内容涵盖替代 PlayStation 硬件的平台层、内存布局、调试方法、主要 bug、性能表现，以及一台能运行该游戏的 DIY 掌机。"
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![XIAO ESP32S3 掌机在底座上运行《合金装备》，右上角显示雷达](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

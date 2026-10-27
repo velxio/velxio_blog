@@ -12,7 +12,7 @@ tags:
   - ai
   - simulation
   - display
-ogImage: "/blog/blog-shots/projects/cute-desktop-robot/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/cute-desktop-robot/card-hero-wide-v2.webp"
 description: "VoCat Eyes is an open-source desk robot for the Espressif ESP-VoCat board: it shows 56 expressions, turns its eyes toward a voice and holds spoken conversations through the Gemini Live API. This article explains its hardware, firmware and voice pipeline, and lets you try the same firmware in the browser."
 ---
 

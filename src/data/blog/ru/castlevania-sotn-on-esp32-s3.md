@@ -14,7 +14,7 @@ tags:
   - отладка
   - портативная-консоль
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "Эта статья описывает нативный порт Castlevania: Symphony of the Night на ESP32-S3, построенный на основе декомпиляции игры сообществом. В ней рассматриваются архитектура, размещение игры в памяти, программный растеризатор, достигающий 60 fps, скрытые баги, которые выявил порт, и портативная консоль, собранная вокруг XIAO ESP32S3 Sense."
 ---
 ![Портативная консоль на XIAO ESP32S3, запускающая Castlevania: Symphony of the Night в Алхимической лаборатории](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

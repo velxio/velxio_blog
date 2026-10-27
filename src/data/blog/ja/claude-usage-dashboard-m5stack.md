@@ -13,7 +13,7 @@ tags:
   - ダッシュボード
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp"
 description: "M5Stack Basic v2.7 を Claude の机の上ダッシュボードに変えた方法 — Pro と Max アカウントの 5 時間セッションと週間上限、API 組織の支出、1 日あたりのトークン数。データを収集する PC ブリッジ、設定不要の USB と Bluetooth 接続、ファームウェア、そして画面に斜めの筋を描いてしまった DMA の競合について解説します。"
 ---
 

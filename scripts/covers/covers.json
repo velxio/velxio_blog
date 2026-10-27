@@ -1,6 +1,6 @@
 [
   {
-    "out": "public/blog-shots/projects/cute-desktop-robot/card-hero-wide.webp",
+    "out": "public/blog-shots/projects/cute-desktop-robot/card-hero-wide-v2.webp",
     "photo": "public/blog-shots/projects/cute-desktop-robot/robot-3d-large.webp",
     "focus_x": 0.35,
     "eyebrow": "ESP-VoCat  →  your browser",
@@ -9,7 +9,7 @@
     "description": "56 expressions, voice conversations through Gemini Live, and its firmware running in the page."
   },
   {
-    "out": "public/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp",
+    "out": "public/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp",
     "photo": "public/blog-shots/projects/claude-usage-m5stack/desk-overview.webp",
     "focus_x": 0.5,
     "eyebrow": "Claude  →  M5Stack Basic",
@@ -18,7 +18,7 @@
     "description": "A PC bridge, zero-configuration USB and Bluetooth links, and an ESP32 firmware with LovyanGFX."
   },
   {
-    "out": "public/blog-shots/ports/mgs-esp32/blog-hero-wide.webp",
+    "out": "public/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp",
     "photo": "public/blog-shots/ports/mgs-esp32/blog-hero.webp",
     "focus_y": 0.35,
     "eyebrow": "PlayStation (1998)  →  ESP32-S3",
@@ -27,7 +27,7 @@
     "description": "A DIY handheld on a XIAO ESP32S3 Sense, compiled from the game's decompilation."
   },
   {
-    "out": "public/blog-shots/ports/sotn-esp32/card-wide.webp",
+    "out": "public/blog-shots/ports/sotn-esp32/card-wide-v2.webp",
     "photo": "public/blog-shots/ports/sotn-esp32/handheld-flames.webp",
     "focus_x": 0.6,
     "eyebrow": "PlayStation (1997)  →  ESP32-S3",
@@ -36,10 +36,10 @@
     "description": "A DIY handheld on a XIAO ESP32S3 Sense, compiled from the game's decompilation."
   },
   {
-    "out": "public/blog-shots/projects/halloween-2026/og-card.webp",
+    "out": "public/blog-shots/projects/halloween-2026/og-card-v2.webp",
     "photo": "public/blog-shots/projects/halloween-2026/skull-build.webp",
     "focus_x": 0.38,
-    "eyebrow": "Arduino, Seeed, DFRobot, M5Stack, Pimoroni",
+    "eyebrow": "Halloween 2026  →  your browser",
     "title": "Seven Halloween projects",
     "subtitle": "built and run in the browser",
     "description": "A jump-scare skull, an eye that follows you, a radar portrait, a ghost detector and more, one click to run."

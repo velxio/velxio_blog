@@ -14,7 +14,7 @@ tags:
   - デバッグ
   - 携帯機
   - xiao
-ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide.webp"
+ogImage: "/blog/blog-shots/ports/sotn-esp32/card-wide-v2.webp"
 description: "本記事では、Castlevania: Symphony of the Night を ESP32-S3 へネイティブ移植した取り組みを解説します。ゲームのコミュニティによるデコンパイルをベースに構築されており、アーキテクチャ、ゲームをメモリに収める方法、60 fps に到達したソフトウェアラスタライザ、移植によって露呈した潜在バグ、そして XIAO ESP32S3 Sense を中心に組み上げた携帯ゲーム機について扱います。"
 ---
 ![錬金術研究所で Castlevania: Symphony of the Night を動かす XIAO ESP32S3 携帯機](/blog/blog-shots/ports/sotn-esp32/handheld-alchemy-lab.webp)

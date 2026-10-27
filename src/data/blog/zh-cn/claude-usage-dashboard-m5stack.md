@@ -13,7 +13,7 @@ tags:
   - 仪表盘
   - lovyangfx
   - python
-ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide.webp"
+ogImage: "/blog/blog-shots/projects/claude-usage-m5stack/card-hero-wide-v2.webp"
 description: "我如何把一台 M5Stack Basic v2.7 变成 Claude 的桌面仪表盘——Pro 和 Max 账户的 5 小时会话与每周限额、API 组织的花费，以及每日 token 数。内容涵盖采集数据的 PC 桥接程序、零配置的 USB 与蓝牙连接、固件，以及那道在屏幕上画出斜条纹的 DMA 竞态。"
 ---
 

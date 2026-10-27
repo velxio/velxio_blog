@@ -15,7 +15,7 @@ tags:
   - console-portable
   - xiao
 description: "Cet article décrit un portage natif de Metal Gear Solid (PlayStation, 1998) vers le SoC ESP32-S3. Il couvre la couche de plateforme qui remplace le matériel PlayStation, le placement mémoire, la méthode de débogage, les principaux bugs, les performances, et une console portable DIY qui fait tourner le jeu."
-ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide.webp"
+ogImage: "/blog/blog-shots/ports/mgs-esp32/blog-hero-wide-v2.webp"
 ---
 ![La console portable XIAO ESP32S3 faisant tourner Metal Gear Solid sur son dock, avec le radar dans le coin supérieur droit](/blog/blog-shots/ports/mgs-esp32/blog-hero.webp)
 

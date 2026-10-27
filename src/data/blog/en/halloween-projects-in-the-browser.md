@@ -13,7 +13,7 @@ tags:
   - dfrobot
   - m5stack
   - pimoroni
-ogImage: "/blog/blog-shots/projects/halloween-2026/og-card.webp"
+ogImage: "/blog/blog-shots/projects/halloween-2026/og-card-v2.webp"
 description: "Seven Halloween props rebuilt as Velxio gallery examples: a jump-scare skull and a candy dispenser on Arduino Uno, an eye that follows you on the Seeed Round Display, a Grove jack-o'-lantern, a haunted portrait with a DFRobot mmWave radar, an M5Stack ghost detector and a Pimoroni LED-matrix pumpkin. Each one opens in the editor and runs with one click."
 ---
 
