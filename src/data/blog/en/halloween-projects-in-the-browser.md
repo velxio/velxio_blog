@@ -104,7 +104,7 @@ void scare() {
 
 ## 2. Trick-or-treat candy dispenser (Arduino Uno)
 
-![An AI illustration of the finished candy dispenser: a painted jack-o'-lantern box with a candy tube, an ultrasonic sensor over the bowl, a chute dropping a candy, an OLED and an Arduino Uno behind a side window](/blog/blog-shots/projects/halloween-2026/candy-build.webp)
+![An AI illustration of the finished candy dispenser: a painted jack-o'-lantern box with a candy tube, an ultrasonic sensor over the bowl, a chute dropping a candy, an OLED and an Arduino Uno behind a side window](/blog/blog-shots/projects/halloween-2026/candy-dispenser-finished.webp)
 
 *Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
 
