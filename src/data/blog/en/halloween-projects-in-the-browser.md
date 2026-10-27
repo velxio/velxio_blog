@@ -43,7 +43,7 @@ thresholds before you cut a single wire.
 Searching for `halloween` on the [examples page](https://velxio.dev/examples)
 lists all seven.
 
-The photo at the top of four of the sections is an illustration of how the
+The photo at the top of five of the sections is an illustration of how the
 finished prop could look, generated with AI. Every other picture in this
 article is a capture of the example running in Velxio.
 
@@ -104,7 +104,7 @@ void scare() {
 
 ## 2. Trick-or-treat candy dispenser (Arduino Uno)
 
-![An AI illustration of the finished candy dispenser: a painted jack-o'-lantern box with a candy tube, an ultrasonic sensor over the bowl, a servo flap, an OLED and an Arduino Uno behind a side window](/blog/blog-shots/projects/halloween-2026/candy-build.webp)
+![An AI illustration of the finished candy dispenser: a painted jack-o'-lantern box with a candy tube, an ultrasonic sensor over the bowl, a chute dropping a candy, an OLED and an Arduino Uno behind a side window](/blog/blog-shots/projects/halloween-2026/candy-build.webp)
 
 *Illustration of the finished prop, generated with AI. The circuit below is the one that runs in Velxio.*
 
@@ -123,6 +123,11 @@ The sketch then waits until the hand is pulled back, so one wave is one candy
 and nobody empties the bowl by leaving a hand in place.
 
 ## 3. The eye that follows you (Seeed Round Display for XIAO)
+
+![An AI illustration of a skull prop with two Seeed Round Displays as its eyes, each showing a bloodshot eye with a slit pupil](/blog/blog-shots/projects/halloween-2026/eye-build.webp)
+
+*Illustration of a finished pair of eyes, generated with AI. The example in Velxio runs one display; a pair is two of them.*
+
 
 Eyes on round TFT displays were everywhere in last year's element14 Halloween
 hackathon, from 3D-printed skulls to radar-triggered props. This one uses the
@@ -153,6 +158,11 @@ static void drawEye() {
 ```
 
 The pins are the shield's own, so the same sketch runs on the real stack.
+
+For a pair of eyes, build two: a skull or a carved pumpkin takes two Round
+Displays in its sockets, each with its own XIAO running this sketch. They
+glance and blink independently, which reads as more alive than two eyes in
+perfect step.
 
 ## 4. Grove jack-o'-lantern that wakes at dusk (Seeed XIAO ESP32-S3)
 
