@@ -33,6 +33,21 @@ The firmware, the emulator and the tools are open source in the [cute-desktop-ro
 
 The image above is the emulator's 3D view: the enclosure model that Espressif published, with the live screen of the emulated robot inside it.
 
+And this is the real robot on a desk, running the same firmware:
+
+<div style="max-width: 360px; margin: 1.5rem auto;">
+  <div style="position: relative; aspect-ratio: 9 / 16;">
+    <iframe src="https://www.youtube-nocookie.com/embed/5tbYtqrEFhw"
+            title="The VoCat Eyes robot running on a real ESP-VoCat"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
+</div>
+
+The robot on the real hardware: [watch it on YouTube](https://www.youtube.com/shorts/5tbYtqrEFhw).
+
 ## Try the robot in your browser
 
 The emulator below runs the robot's C++ code compiled to WebAssembly: the same face engine, state machine and screens that run on the ESP32-S3. Only the hardware layer is replaced by simulated parts. It needs no account and no installation. Only the voice conversation needs the real robot, because the emulator has no network.
