@@ -4682,12 +4682,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/cute-desktop-robot-vocat-eyes.md",
       "targetFile": "src/data/blog/ja/cute-desktop-robot-vocat-eyes.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.689Z",
       "nextAttemptAt": "2026-10-28T07:00:04.689Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:00:44.220Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "cute-desktop-robot-vocat-eyes",
@@ -4695,12 +4696,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/cute-desktop-robot-vocat-eyes.md",
       "targetFile": "src/data/blog/ru/cute-desktop-robot-vocat-eyes.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.689Z",
       "nextAttemptAt": "2026-10-28T07:00:04.689Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:01:19.463Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4708,12 +4710,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/es/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:01:45.816Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4721,12 +4724,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/pt-br/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:02:13.287Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4734,12 +4738,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/it/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:02:42.281Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4747,12 +4752,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/fr/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-29T07:03:10.081Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
