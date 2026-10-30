@@ -4766,12 +4766,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/zh-cn/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-30T07:00:27.695Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4779,12 +4780,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/de/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-30T07:00:57.441Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4792,12 +4794,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/ja/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-30T07:01:30.305Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "halloween-projects-in-the-browser",
@@ -4805,12 +4808,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/halloween-projects-in-the-browser.md",
       "targetFile": "src/data/blog/ru/halloween-projects-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-10-28T07:00:04.709Z",
       "nextAttemptAt": "2026-10-28T07:00:04.709Z",
-      "completedAt": null
+      "completedAt": "2026-10-30T07:01:59.328Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
