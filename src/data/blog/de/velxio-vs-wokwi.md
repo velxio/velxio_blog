@@ -74,7 +74,7 @@ zugrundeliegenden Engines. Die Unterschiede betreffen Eigentum und Umfang.
   Beachte, dass dies eine proprietäre, gehostete Funktion auf velxio.dev ist —
   sie ist nicht Teil des Open-Source, selbst gehosteten Images.
 - **Architekturen erstklassig:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
-  ESP32-Familie (Xtensa), RISC-V (ESP32-C3, CH32V003) und ein vollständiges
+  ESP32-Familie (Xtensa), RISC-V (ESP32-C3) und ein vollständiges
   Raspberry Pi 3 Linux-Ziel.
 
 **Wo Wokwi führt — ehrlich:**

@@ -72,7 +72,7 @@ engines. The differences are about ownership and scope.
   proprietary, hosted feature on velxio.dev — it is not part of the
   open-source, self-hosted image.
 - **Architectures first-class:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
-  ESP32 family (Xtensa), RISC-V (ESP32-C3, CH32V003), and a full Raspberry Pi 3
+  ESP32 family (Xtensa), RISC-V (ESP32-C3), and a full Raspberry Pi 3
   Linux target.
 
 **Where Wokwi leads — honestly:**

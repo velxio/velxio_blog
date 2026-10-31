@@ -73,7 +73,7 @@ motori sottostanti. Le differenze riguardano la proprietà e l'ambito.
   questa è una funzionalità proprietaria e ospitata su velxio.dev — non fa
   parte dell'immagine open-source auto-ospitata.
 - **Architetture di prima classe:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
-  famiglia ESP32 (Xtensa), RISC-V (ESP32-C3, CH32V003) e un target Linux
+  famiglia ESP32 (Xtensa), RISC-V (ESP32-C3) e un target Linux
   completo Raspberry Pi 3.
 
 **Dove Wokwi è leader — onestamente:**

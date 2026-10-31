@@ -74,7 +74,7 @@ motores subyacentes. Las diferencias radican en la propiedad y el alcance.
   cuenta que esta es una función propietaria y alojada en velxio.dev — no forma
   parte de la imagen de código abierto auto-alojada.
 - **Arquitecturas de primera clase:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 /
-  Pico W, familia ESP32 (Xtensa), RISC-V (ESP32-C3, CH32V003) y un objetivo
+  Pico W, familia ESP32 (Xtensa), RISC-V (ESP32-C3) y un objetivo
   completo Raspberry Pi 3 Linux.
 
 **Donde Wokwi lidera — honestamente:**

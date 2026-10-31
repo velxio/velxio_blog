@@ -76,7 +76,7 @@ portée.
   qu'il s'agit d'une fonctionnalité propriétaire hébergée sur velxio.dev —
   elle ne fait pas partie de l'image open-source auto-hébergée.
 - **Architectures de première classe :** AVR (Uno/Nano/Mega/ATtiny85),
-  RP2040 / Pico W, famille ESP32 (Xtensa), RISC-V (ESP32-C3, CH32V003), et une
+  RP2040 / Pico W, famille ESP32 (Xtensa), RISC-V (ESP32-C3), et une
   cible Linux complète Raspberry Pi 3.
 
 **Là où Wokwi est en tête — honnêtement :**

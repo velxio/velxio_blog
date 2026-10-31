@@ -46,7 +46,7 @@ Velxio 确实受惠于 Wokwi。Wokwi 证明了周期精确的微控制器仿真�
 - **离线可用。** Velxio 可本地运行——适用于教室、实验室和差旅。对于 Wokwi，离线使用与其付费的 VS Code 计划绑定。
 - **真实模拟（SPICE）。** Velxio 将数字固件与真实的模拟引擎（编译为 WebAssembly 的 ngspice）进行协同仿真，因此晶体管、运算放大器或 RC 滤波器的行为与真实元件一致。这与纯数字引脚逻辑的仿真属于不同级别。
 - **AI 代理** 可帮助设计和调试电路与代码。请注意，这是 velxio.dev 上的专有托管功能——不属于开源、自托管的镜像。
-- **一级架构支持：** AVR（Uno/Nano/Mega/ATtiny85）、RP2040 / Pico W、ESP32 系列（Xtensa）、RISC-V（ESP32-C3、CH32V003）以及完整的 Raspberry Pi 3 Linux 目标。
+- **一级架构支持：** AVR（Uno/Nano/Mega/ATtiny85）、RP2040 / Pico W、ESP32 系列（Xtensa）、RISC-V（ESP32-C3）以及完整的 Raspberry Pi 3 Linux 目标。
 
 **Wokwi 领先之处——坦诚地说：**
 

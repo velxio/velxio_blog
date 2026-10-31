@@ -72,7 +72,7 @@ subjacentes. As diferenças são sobre propriedade e escopo.
   recurso proprietário e hospedado em velxio.dev — não faz parte da imagem de código aberto
   e auto-hospedada.
 - **Arquiteturas de primeira classe:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
-  família ESP32 (Xtensa), RISC-V (ESP32-C3, CH32V003) e um alvo completo Raspberry Pi 3
+  família ESP32 (Xtensa), RISC-V (ESP32-C3) e um alvo completo Raspberry Pi 3
   Linux.
 
 **Onde o Wokwi lidera — honestamente:**
