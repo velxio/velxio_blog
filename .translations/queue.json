@@ -4906,12 +4906,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/analog-electronics-in-the-browser.md",
       "targetFile": "src/data/blog/ja/analog-electronics-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-01T07:00:05.341Z",
       "nextAttemptAt": "2026-11-01T07:00:05.341Z",
-      "completedAt": null
+      "completedAt": "2026-11-02T07:00:39.470Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "analog-electronics-in-the-browser",
@@ -4919,12 +4920,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/analog-electronics-in-the-browser.md",
       "targetFile": "src/data/blog/ru/analog-electronics-in-the-browser.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-01T07:00:05.341Z",
       "nextAttemptAt": "2026-11-01T07:00:05.341Z",
-      "completedAt": null
+      "completedAt": "2026-11-02T07:01:08.115Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
