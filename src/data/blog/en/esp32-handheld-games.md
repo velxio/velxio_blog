@@ -37,8 +37,11 @@ The first one, Doom, came first and runs on the classic ESP32. The other four ru
 
 1. Open any game from the table above. The sketch, the libraries and the circuit load together.
 2. Press **Run**. Velxio compiles the sketch and starts it. The first compile of a sketch takes up to a minute; after that it comes from the build cache.
-3. Every game starts with an attract-mode demo that plays itself. Click any of the six buttons on the canvas to take over. Hold a button down with the mouse to keep it pressed.
-4. Open the **Serial** monitor to watch the game's log: a `STAT` line with the frame rate, and an `EVT` line for every kill, level, pickup and death.
+3. Every game starts with an attract-mode demo that plays itself. Press any key or button to take over.
+4. Play with the keyboard: the **arrow keys** are the D-pad, **Z** is A and **X** is B. Each button on the canvas shows its key in a small keycap. You can also click the buttons with the mouse, and hold one down to keep it pressed.
+5. Open the **Serial** monitor to watch the game's log: a `STAT` line with the frame rate, and an `EVT` line for every kill, level, pickup and death.
+
+Any push button in Velxio can be driven from the keyboard, not only these. Right-click a button and use the **Keyboard control** card: click it, press a key, and from then on holding that key presses the button while the simulation runs.
 
 The simulator runs the firmware itself, compiled for the real chip: Velxio emulates the ESP32 and the ESP32-S3 instruction by instruction, in your browser, and draws whatever the sketch sends to the ILI9341.
 
