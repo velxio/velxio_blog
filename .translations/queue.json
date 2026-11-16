@@ -5130,12 +5130,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/velxio-hackathon-dfrobot-2026.md",
       "targetFile": "src/data/blog/ja/velxio-hackathon-dfrobot-2026.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-15T21:45:04.161Z",
       "nextAttemptAt": "2026-11-15T21:45:04.161Z",
-      "completedAt": null
+      "completedAt": "2026-11-16T21:45:15.519Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "velxio-hackathon-dfrobot-2026",
@@ -5143,12 +5144,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/velxio-hackathon-dfrobot-2026.md",
       "targetFile": "src/data/blog/ru/velxio-hackathon-dfrobot-2026.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-15T21:45:04.161Z",
       "nextAttemptAt": "2026-11-15T21:45:04.161Z",
-      "completedAt": null
+      "completedAt": "2026-11-16T21:45:27.326Z",
+      "providerUsed": "deepseek"
     }
   ]
 }
