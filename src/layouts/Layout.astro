@@ -401,6 +401,112 @@ const structuredData = {
       })();
     </script>
 
+    <!-- Partner links (~1 KB inline). A link to a hardware partner's site
+         (DFRobot) leaves with utm_source=velxio, utm_medium=blog,
+         utm_campaign=blog and the post slug as utm_content, so the partner
+         sees which post sent the visit, and the click is reported as a
+         partner_link_click to the same intake as the view beacon. Mirrors
+         services/partnerLinks.ts in the velxio.dev app (PARTNER_DOMAINS,
+         event name, campaign). The href is rewritten on press, before the
+         browser follows it; a link with its own utm_source keeps it. -->
+    <script is:inline>
+      (function () {
+        // Once per document: a client-side navigation must not stack a
+        // second set of listeners (one click, two events).
+        if (window.__vxPartnerLinks) return;
+        window.__vxPartnerLinks = true;
+        var PARTNERS = { dfrobot: ["dfrobot.com", "dfrobot.com.cn"] };
+        function partnerOf(u) {
+          if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+          var h = u.hostname.toLowerCase();
+          for (var k in PARTNERS) {
+            var ds = PARTNERS[k];
+            for (var i = 0; i < ds.length; i++) {
+              if (h === ds[i] || h.slice(-(ds[i].length + 1)) === "." + ds[i])
+                return k;
+            }
+          }
+          return null;
+        }
+        function slug() {
+          var seg = window.location.pathname
+            .slice("/blog".length)
+            .replace(/^\/+|\/+$/g, "")
+            .split("/");
+          var at = seg.indexOf("posts");
+          return at !== -1 && seg[at + 1] ? seg[at + 1].slice(0, 80) : "page";
+        }
+        function anchor(e) {
+          var t = e.target;
+          return t && t.closest ? t.closest("a[href]") : null;
+        }
+        function decorate(a) {
+          try {
+            var u = new URL(a.href);
+            var p = partnerOf(u);
+            if (!p) return null;
+            if (!u.searchParams.has("utm_source")) {
+              u.searchParams.set("utm_source", "velxio");
+              u.searchParams.set("utm_medium", "blog");
+              u.searchParams.set("utm_campaign", "blog");
+              u.searchParams.set("utm_content", slug());
+              a.href = u.toString();
+            }
+            return p;
+          } catch (err) {
+            return null;
+          }
+        }
+        function onPress(e) {
+          var a = anchor(e);
+          if (a) decorate(a);
+        }
+        function onFollow(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = anchor(e);
+          if (!a) return;
+          var p = decorate(a);
+          if (!p || window.location.pathname.indexOf("/blog") !== 0) return;
+          try {
+            var sid = null;
+            try {
+              sid = sessionStorage.getItem("velxio.pro.sessionId");
+            } catch (err) {
+              /* no session id, still report the click */
+            }
+            fetch("/api/pro/events", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              keepalive: true,
+              body: JSON.stringify({
+                events: [
+                  {
+                    kind: "engagement",
+                    session_id: sid || undefined,
+                    event: "partner_link_click",
+                    target: p,
+                    metadata: {
+                      href: a.href.slice(0, 300),
+                      campaign: "blog",
+                      content: slug(),
+                    },
+                    ts: Date.now(),
+                  },
+                ],
+              }),
+            }).catch(function () {});
+          } catch (err) {
+            /* never break the page for analytics */
+          }
+        }
+        document.addEventListener("pointerdown", onPress, true);
+        document.addEventListener("focusin", onPress, true);
+        document.addEventListener("click", onFollow, true);
+        document.addEventListener("auxclick", onFollow, true);
+      })();
+    </script>
+
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
   </body>
