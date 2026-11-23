@@ -54,7 +54,7 @@ Velxio Worldは、あなたの回路を3Dシーンの中に置きます。キャ
 ## まだモデル化されていないもの
 
 - 2台のmicro:bit間の無線通信、およびBluetooth。
-- MakeCode：Velxioにブロックはなく、MakeCodeの`.hex`は起動しません（現時点ではMicroPythonのみ）。
+- MakeCode：Velxioにブロックはなく、MakeCodeの`.hex`にはまだ対応していません（現時点ではMicroPythonのみ）。
 - micro:bit向けのArduinoとC++。
 
 ## ボードの入手

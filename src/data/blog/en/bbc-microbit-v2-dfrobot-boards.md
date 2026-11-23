@@ -93,7 +93,7 @@ it round a track while the firmware reads the sensors.
 ## What is not modelled yet
 
 - Radio between two micro:bits, and Bluetooth.
-- MakeCode: blocks are not in Velxio, and a MakeCode `.hex` does not start
+- MakeCode: blocks are not in Velxio, and a MakeCode `.hex` is not supported yet
   (MicroPython only for now).
 - Arduino and C++ for the micro:bit.
 

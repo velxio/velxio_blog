@@ -91,7 +91,7 @@ sur une piste pendant que le firmware lit les capteurs.
 ## Ce qui n'est pas encore modélisé
 
 - La radio entre deux micro:bits, et le Bluetooth.
-- MakeCode : les blocs ne sont pas dans Velxio, et un `.hex` MakeCode ne démarre pas
+- MakeCode : les blocs ne sont pas dans Velxio, et un `.hex` MakeCode n'est pas encore pris en charge
   (MicroPython uniquement pour l'instant).
 - Arduino et C++ pour la micro:bit.
 

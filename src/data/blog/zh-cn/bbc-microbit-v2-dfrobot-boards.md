@@ -64,7 +64,7 @@ Velxio 世界将你的电路放入 3D 场景中。当画布上有一台 Maqueen 
 ## 尚未建模的功能
 
 - 两块 micro:bit 之间的无线电通信，以及蓝牙。
-- MakeCode：Velxio 中没有积木，MakeCode 的 `.hex` 文件无法启动（目前仅支持 MicroPython）。
+- MakeCode：Velxio 中没有积木，MakeCode 的 `.hex` 文件暂不支持（目前仅支持 MicroPython）。
 - micro:bit 的 Arduino 和 C++。
 
 ## 获取扩展板

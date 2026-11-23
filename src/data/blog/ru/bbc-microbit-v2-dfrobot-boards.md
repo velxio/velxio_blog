@@ -93,7 +93,7 @@ Velxio World помещает вашу схему в 3D-сцену. С Maqueen L
 ## Что пока не смоделировано
 
 - Радио между двумя micro:bit и Bluetooth.
-- MakeCode: блоков в Velxio нет, и `.hex` от MakeCode не запускается
+- MakeCode: блоков в Velxio нет, и `.hex` от MakeCode пока не поддерживается
   (пока только MicroPython).
 - Arduino и C++ для micro:bit.
 

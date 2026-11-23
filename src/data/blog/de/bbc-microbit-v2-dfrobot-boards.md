@@ -92,7 +92,7 @@ ihn über eine Strecke, während die Firmware die Sensoren liest.
 ## Was noch nicht modelliert ist
 
 - Funk zwischen zwei micro:bits und Bluetooth.
-- MakeCode: Blöcke gibt es nicht in Velxio, und eine MakeCode-`.hex` startet nicht
+- MakeCode: Blöcke gibt es nicht in Velxio, und eine MakeCode-`.hex` wird noch nicht unterstützt
   (vorerst nur MicroPython).
 - Arduino und C++ für den micro:bit.
 
