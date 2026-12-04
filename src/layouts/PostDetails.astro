@@ -50,12 +50,8 @@ const localeMeta = LOCALE_META[locale];
 
 const { Content } = await render(post);
 
-let ogImageUrl: string | undefined;
-if (typeof initOgImage === "string") {
-  ogImageUrl = initOgImage;
-} else if (initOgImage?.src) {
-  ogImageUrl = initOgImage.src;
-}
+// ogImage is a plain string (a public/ path or a URL), see content.config.ts.
+let ogImageUrl: string | undefined = initOgImage;
 if (!ogImageUrl && SITE.dynamicOgImage) {
   ogImageUrl = `${getPath(post.id, post.filePath)}/index.png`;
 }
