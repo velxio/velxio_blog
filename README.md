@@ -1,75 +1,79 @@
-# velxio_blog
+# Velxio Blog
 
-Multilingual technical blog for [velxio.dev](https://velxio.dev), built on [Astro 5](https://astro.build/) with [Tailwind CSS v4](https://tailwindcss.com/) and [Pagefind](https://pagefind.app/) for static search.
+This repository is the source of the [Velxio blog](https://velxio.dev/blog/):
+articles about electronics, microcontrollers and circuit simulation, published
+in nine languages.
 
-Default locale is English (served at `/`); 8 other locales live under `/<locale>/`: Spanish, Brazilian Portuguese, Italian, French, Simplified Chinese, German, Japanese, Russian.
-
-## Quick start
-
-```bash
-npm install
-npm run dev          # http://localhost:4321
-npm run build        # static output in dist/ + Pagefind index
-npm run preview      # serve the build locally
-```
+[Velxio](https://velxio.dev) is a free, open-source simulator for Arduino,
+ESP32, Raspberry Pi Pico and more, that runs in the browser. The blog is
+written by the Velxio team and by the people who use it.
 
 ## Write for the Velxio blog
 
-Anyone can propose an article by pull request. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) first: what we publish, the front
-matter, images, live simulation embeds, translations and rights. The same
-invitation is published at [velxio.dev/blog/contribute/](https://velxio.dev/blog/contribute/).
+Built something in Velxio? Teaching with it? Found a trick worth sharing?
+You can publish it here.
 
-## Writing posts
+- Your article appears at `velxio.dev/blog` under your name, with links to
+  your GitHub, your website and LinkedIn.
+- It is translated into Spanish, Portuguese, Italian, French, Chinese,
+  German, Japanese and Russian, so it reaches readers far beyond English.
+- Readers can run your circuit inside the article: a Velxio project can be
+  embedded as a live simulation.
 
-Posts are Markdown files at `src/data/blog/<locale>/<slug>.md`. Each one needs a stable `translationKey` linking it to its translations across locales.
+### What we publish
 
-Scaffold a fresh post in all 9 locales:
+Articles that teach something about electronics or embedded programming,
+where Velxio is part of the story:
 
-```bash
-npm run new -- "my-slug" --title "My title"
-```
+- A project you built or simulated in Velxio
+- A tutorial: a sensor, a protocol, a board, a display, a technique
+- Teaching with Velxio: a course project, a lab, what worked with students
+- A design you prototyped in Velxio and then built on real hardware
+- Deep dives: ports, emulation, tools around Velxio
 
-Then edit `src/data/blog/en/my-slug.md` (the English source) and the auto-translation pipeline can fill in the rest.
+No advertising, no articles written to place links, and no AI-generated text
+you have not checked yourself. Already published it on your own blog? That
+is fine: we link to your original.
 
-## Auto-translating with DeepSeek + Gemini fallback
+### How to publish
 
-The pipeline tries DeepSeek first (cheaper) and falls back to Gemini if
-DeepSeek 5xx's, times out, or returns invalid frontmatter. Set at least
-ONE of `DEEPSEEK_API_KEY` or `GEMINI_API_KEY` in `.env` (see `.env.example`),
-then:
+1. **Fork** this repository and create a branch.
+2. **Add yourself** to the author list in
+   [`src/data/authors.ts`](./src/data/authors.ts) (first article only).
+3. **Write the article in English** as a Markdown file,
+   `src/data/blog/en/<slug>.md`, with its pictures in
+   `public/blog-shots/community/<slug>/`.
+4. **Preview it** on your computer:
+   ```bash
+   npm install
+   npm run dev     # then open http://localhost:4321/blog/
+   ```
+5. **Open a pull request** and fill in the checklist. We review it with you,
+   and after the merge the article is live within a day.
 
-```bash
-npm run translate:detect    # queue any missing translations
-npm run translate:run       # translate one (post, locale) pair
-```
+Every detail (front matter, pictures, live simulations, translations, rights)
+is in the **[contribution guide](./CONTRIBUTING.md)**.
 
-Each `translate:run` call hits exactly one LLM, so you stay well under any
-free-tier rate limit. Override the order with `LLM_ORDER=gemini,deepseek`.
-The queue lives at `.translations/queue.json`. See [CLAUDE.md](./CLAUDE.md)
-for the full pipeline reference.
+### Not comfortable with Git?
 
-## Project layout
+[Open an issue](https://github.com/velxio/velxio_blog/issues/new) with a link
+to your draft (a Google Doc, a blog post, a Markdown file) and we will help you
+get it published.
 
-| Path | What's there |
-|---|---|
-| `src/data/blog/<locale>/` | Markdown posts, one folder per locale |
-| `src/pages/` | Default-locale routes (English, served at `/`) |
-| `src/pages/[lang]/` | Mirrored routes for the 8 non-default locales |
-| `src/i18n/` | Locale list, UI strings, OG/htmlLang metadata |
-| `src/utils/i18n.ts` | Locale detection from URL/file path |
-| `scripts/` | Post scaffolding and Gemini auto-translation |
+## Questions
 
-`CLAUDE.md` documents the architecture in more detail (i18n routing, content schema, SEO wiring, translation pipeline).
+- [Open an issue](https://github.com/velxio/velxio_blog/issues) in this
+  repository
+- Ask on the [Velxio Discord](https://discord.gg/3mARjJrh4E)
+- Write to [hola@velxio.dev](mailto:hola@velxio.dev)
 
-## Tech stack
+## For maintainers
 
-- [Astro 5](https://astro.build/) — framework, static output
-- [Tailwind CSS v4](https://tailwindcss.com/) — styling
-- [Pagefind](https://pagefind.app/) — static, multilingual search
-- [`@google/genai`](https://github.com/googleapis/js-genai) — Gemini SDK for translations
-- [Satori + resvg](https://github.com/vercel/satori) — dynamic OG image generation
+How the site is built (Astro, the nine-language routing, search and the
+automatic translation pipeline) is documented in [CLAUDE.md](./CLAUDE.md).
 
 ## License
 
-[MIT](./LICENSE)
+The site's code is under the [MIT license](./LICENSE). Articles and pictures
+belong to their authors; the terms they are published under are in the
+[contribution guide](./CONTRIBUTING.md#rights-and-license).
