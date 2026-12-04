@@ -10,7 +10,7 @@
  * To add an author: add an entry here, then set `author: "<key>"` in
  * the post frontmatter (or a list, `author: [key1, key2]`, for a post
  * with several authors). Community authors use their GitHub username in
- * lower case as the key; see CONTRIBUTING.md. Avatars are optional:
+ * lower case as the key; see src/pages/contribute.md. Avatars are optional:
  * drop a square WebP in `public/authors/` and reference it as
  * `/blog/authors/<file>`; authors without one get an initials badge.
  */

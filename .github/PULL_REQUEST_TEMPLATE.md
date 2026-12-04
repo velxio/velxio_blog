@@ -1,6 +1,6 @@
 <!--
-Proposing an article? Thank you. The full guide is CONTRIBUTING.md:
-https://github.com/velxio/velxio_blog/blob/main/CONTRIBUTING.md
+Proposing an article? Thank you. The full guide is on the blog:
+https://velxio.dev/blog/contribute/
 
 For a change to the site itself (layout, scripts, fixes), delete the
 checklist and describe the change instead.
@@ -19,7 +19,7 @@ A sentence or two on what the article is about and who it is for.
 
 - [ ] I wrote this article (and every co-author agrees to publish it here).
 - [ ] I have the right to publish every picture and video in it.
-- [ ] I read the rights and license section of CONTRIBUTING.md and agree to it.
+- [ ] I read the "Rights and license" section of the guide and agree to it.
 - [ ] My author entry is in `src/data/authors.ts` (key = my GitHub username in lower case).
 - [ ] Only the English file is new under `src/data/blog/en/` (plus my own translations, if any). I did not run `npm run new`.
 - [ ] The front matter has `author`, `pubDatetime`, `title`, `translationKey`, `description` and `tags`.

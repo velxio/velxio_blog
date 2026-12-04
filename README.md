@@ -52,7 +52,8 @@ is fine: we link to your original.
    and after the merge the article is live within a day.
 
 Every detail (front matter, pictures, live simulations, translations, rights)
-is in the **[contribution guide](./CONTRIBUTING.md)**.
+is in the guide on the blog:
+**[Write for the Velxio blog](https://velxio.dev/blog/contribute/)**.
 
 ### Not comfortable with Git?
 
@@ -76,4 +77,4 @@ automatic translation pipeline) is documented in [CLAUDE.md](./CLAUDE.md).
 
 The site's code is under the [MIT license](./LICENSE). Articles and pictures
 belong to their authors; the terms they are published under are in the
-[contribution guide](./CONTRIBUTING.md#rights-and-license).
+[guide](https://velxio.dev/blog/contribute/#rights-and-license).

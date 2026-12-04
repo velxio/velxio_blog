@@ -196,12 +196,14 @@ name.
 
 ## Community posts
 
-The repo is public and takes articles by pull request. The rules for
-contributors live in `CONTRIBUTING.md` (what we publish, front matter,
-`public/blog-shots/community/<slug>/` for pictures, rights) and the PR
-checklist in `.github/PULL_REQUEST_TEMPLATE.md`; the public invitation
-is `src/pages/contribute.md` (English only: `locales: [en]` in its
-frontmatter tells `AboutLayout` to offer no other language). Contributors
+The repo is public and takes articles by pull request. The guide for
+contributors is a page of the blog itself, `src/pages/contribute.md`
+(`velxio.dev/blog/contribute/`: what we publish, front matter,
+`public/blog-shots/community/<slug>/` for pictures, translations, rights).
+It is English only: `locales: [en]` in its frontmatter tells
+`AboutLayout` to offer no other language. `CONTRIBUTING.md` is a short
+summary that points to it, so change the rules in the page, not there.
+The PR checklist is `.github/PULL_REQUEST_TEMPLATE.md`. Contributors
 must NOT run `npm run new`: a placeholder file counts as an existing
 translation for `translate:detect`, so that locale is never translated.
 
