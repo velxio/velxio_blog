@@ -13,6 +13,13 @@ npm run build        # static output in dist/ + Pagefind index
 npm run preview      # serve the build locally
 ```
 
+## Write for the Velxio blog
+
+Anyone can propose an article by pull request. Read
+[CONTRIBUTING.md](./CONTRIBUTING.md) first: what we publish, the front
+matter, images, live simulation embeds, translations and rights. The same
+invitation is published at [velxio.dev/blog/contribute/](https://velxio.dev/blog/contribute/).
+
 ## Writing posts
 
 Posts are Markdown files at `src/data/blog/<locale>/<slug>.md`. Each one needs a stable `translationKey` linking it to its translations across locales.

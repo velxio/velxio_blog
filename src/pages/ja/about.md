@@ -18,3 +18,5 @@ Velxio はソフトウェア開発、エンジニアリング、テクノロジ�
 ## お問い合わせ
 
 ご提案、アイデア、コラボレーションのご相談は [hola@velxio.dev](mailto:hola@velxio.dev) までお寄せください。
+
+このブログに寄稿したい方は、[Velxio ブログへの寄稿](/blog/contribute/)（英語）をお読みください。

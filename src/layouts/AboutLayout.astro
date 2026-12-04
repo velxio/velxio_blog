@@ -5,18 +5,36 @@ import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
-import { getLocaleFromPath } from "@/utils/i18n";
-import { LOCALE_META } from "@/i18n/config";
+import {
+  getLocaleFromPath,
+  localizedPath,
+  stripLocaleFromPath,
+} from "@/utils/i18n";
+import { LOCALE_META, type Locale } from "@/i18n/config";
 
-type Props = MarkdownLayoutProps<{ title: string }>;
+type Props = MarkdownLayoutProps<{
+  title: string;
+  /**
+   * The languages this page exists in, when not all nine (a page written
+   * only in English, for one). The language menu and the hreflang tags
+   * then offer only those, instead of links to pages that were never built.
+   */
+  locales?: Locale[];
+}>;
 
 const { frontmatter } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const localeMeta = LOCALE_META[locale];
+const basePath = stripLocaleFromPath(Astro.url.pathname);
+const alternates = frontmatter.locales
+  ? Object.fromEntries(
+      frontmatter.locales.map(loc => [loc, localizedPath(basePath, loc)])
+    )
+  : undefined;
 ---
 
-<Layout title={`${frontmatter.title} | ${SITE.title}`}>
-  <Header />
+<Layout title={`${frontmatter.title} | ${SITE.title}`} {alternates}>
+  <Header {alternates} />
   <Breadcrumb />
   <main
     id="main-content"

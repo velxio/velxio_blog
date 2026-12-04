@@ -1,78 +1,101 @@
 ---
 /**
- * Byline card at the foot of a post: avatar (or initials badge), name,
+ * Byline at the foot of a post: avatar (or initials badge), name,
  * one-line bio and links, resolved from the author registry
- * (src/data/authors.ts) via the post's `author` frontmatter string.
+ * (src/data/authors.ts) via the post's `author` frontmatter: one key,
+ * or a list of keys for a post written by several people.
  */
-import { getAuthor } from "@/data/authors";
+import { authorKeys, getAuthor } from "@/data/authors";
 import { t } from "@/i18n/ui";
 import type { Locale } from "@/i18n/config";
 
-type Props = { author: string; locale: Locale };
+type Props = { author: string | readonly string[]; locale: Locale };
 
 const { author, locale } = Astro.props;
-const info = getAuthor(author);
 const strings = t(locale);
-const initials = info.name
-  .split(/\s+/)
-  .map(w => w[0])
-  .slice(0, 2)
-  .join("")
-  .toUpperCase();
+
+/** "https://www.example.com/x" -> "example.com", the link's visible label. */
+function hostLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+const authors = authorKeys(author).map(key => {
+  const info = getAuthor(key);
+  const initials = info.name
+    .split(/\s+/)
+    .map(w => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  const links = [
+    info.github && { href: info.github, label: "GitHub" },
+    info.linkedin && { href: info.linkedin, label: "LinkedIn" },
+    info.website && { href: info.website, label: hostLabel(info.website) },
+  ].filter((l): l is { href: string; label: string } => Boolean(l));
+  return { key, info, initials, links };
+});
+const several = authors.length > 1;
 ---
 
-<section
-  data-pagefind-ignore
-  class="mt-12 flex items-center gap-4 rounded-lg border border-dashed border-border p-4"
->
+<section data-pagefind-ignore class="mt-12">
   {
-    info.avatar ? (
-      <img
-        src={info.avatar}
-        alt={info.name}
-        class="h-14 w-14 flex-none rounded-full object-cover"
-        loading="lazy"
-      />
-    ) : (
-      <span
-        aria-hidden="true"
-        class="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-accent/15 text-lg font-bold text-accent"
-      >
-        {initials}
-      </span>
+    several && (
+      <p class="mb-3 text-xs tracking-wide uppercase opacity-70">
+        {strings.writtenBy}
+      </p>
     )
   }
-  <div class="min-w-0">
-    <p class="text-xs tracking-wide uppercase opacity-70">
-      {strings.writtenBy}
-    </p>
-    <p class="font-semibold">{info.name}</p>
-    {info.bio && <p class="text-sm opacity-80">{info.bio}</p>}
-    <p class="mt-1 flex gap-4 text-sm">
-      {
-        info.github && (
-          <a
-            class="text-accent hover:underline"
-            href={info.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        )
-      }
-      {
-        info.website && (
-          <a
-            class="text-accent hover:underline"
-            href={info.website}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            velxio.dev
-          </a>
-        )
-      }
-    </p>
-  </div>
+  <ul class:list={["grid gap-3", { "sm:grid-cols-2": several }]}>
+    {
+      authors.map(({ key, info, initials, links }) => (
+        <li
+          data-author={key}
+          class="flex items-center gap-4 rounded-lg border border-dashed border-border p-4"
+        >
+          {info.avatar ? (
+            <img
+              src={info.avatar}
+              alt={info.name}
+              class="h-14 w-14 flex-none rounded-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              class="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-accent/15 text-lg font-bold text-accent"
+            >
+              {initials}
+            </span>
+          )}
+          <div class="min-w-0">
+            {!several && (
+              <p class="text-xs tracking-wide uppercase opacity-70">
+                {strings.writtenBy}
+              </p>
+            )}
+            <p class="font-semibold">{info.name}</p>
+            {info.bio && <p class="text-sm opacity-80">{info.bio}</p>}
+            {links.length > 0 && (
+              <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+                {links.map(l => (
+                  <a
+                    class="text-accent hover:underline"
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
 </section>

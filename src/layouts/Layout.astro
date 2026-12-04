@@ -3,6 +3,7 @@ import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { SITE } from "@/config";
+import { authorKeys, getAuthor } from "@/data/authors";
 import "@/styles/global.css";
 import LanguageSuggestionBanner from "@/components/LanguageSuggestionBanner.astro";
 import {
@@ -20,7 +21,8 @@ import {
 
 type Props = {
   title?: string;
-  author?: string;
+  /** One author key or several (post frontmatter); see src/data/authors.ts. */
+  author?: string | readonly string[];
   profile?: string;
   description?: string;
   ogImage?: string;
@@ -90,6 +92,23 @@ const rssHref = new URL(
   Astro.site ?? Astro.url.origin
 ).href;
 
+// The default key ("Velxio") keeps the name and profile URL it has always
+// had in the structured data; any other key resolves to the registered
+// person and their own page.
+const authorPeople = authorKeys(author).map(key => {
+  if (key === SITE.author) {
+    return {
+      "@type": "Person",
+      name: key,
+      ...(profile && { url: profile }),
+    };
+  }
+  const info = getAuthor(key);
+  const url = info.website ?? info.github ?? info.linkedin;
+  return { "@type": "Person", name: info.name, ...(url && { url }) };
+});
+const authorNames = authorPeople.map(p => p.name).join(", ");
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -98,13 +117,7 @@ const structuredData = {
   inLanguage: localeMeta.htmlLang,
   datePublished: `${pubDatetime?.toISOString()}`,
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
+  author: authorPeople,
 };
 ---
 
@@ -131,7 +144,7 @@ const structuredData = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="author" content={author} />
+    <meta name="author" content={authorNames} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 

@@ -18,3 +18,5 @@ Este sitio está construido con [Astro](https://astro.build/), priorizando:
 ## Contacto
 
 ¿Tienes una sugerencia, idea o quieres colaborar? Escríbenos a [hola@velxio.dev](mailto:hola@velxio.dev).
+
+¿Quieres escribir en este blog? Lee [Escribe en el blog de Velxio](/blog/contribute/) (en inglés).

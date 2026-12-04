@@ -184,11 +184,26 @@ translation untouched (the pipeline keeps URLs identical by contract).
 
 ## Authors
 
-Posts sign with the `author` frontmatter string (default: "Velxio"),
-resolved against `src/data/authors.ts` into the byline card at the foot
-of each post (name, bio, links, initials badge or optional avatar in
-`public/authors/`). To add an author: add a registry entry, then set
-`author: "<key>"` in the post. Unknown keys degrade to a bare name.
+Posts sign with the `author` frontmatter value (default: "Velxio"): one
+key, or a list (`author: [key-one, key-two]`) for a post by several
+people. Each key resolves against `src/data/authors.ts` into a byline
+card at the foot of the post (name, bio, GitHub / LinkedIn / website
+links, initials badge or optional avatar in `public/authors/`), and into
+the BlogPosting JSON-LD (the default "Velxio" key keeps its historical
+name and profile URL there). To add an author: add a registry entry,
+then set `author: "<key>"` in the post. Unknown keys degrade to a bare
+name.
+
+## Community posts
+
+The repo is public and takes articles by pull request. The rules for
+contributors live in `CONTRIBUTING.md` (what we publish, front matter,
+`public/blog-shots/community/<slug>/` for pictures, rights) and the PR
+checklist in `.github/PULL_REQUEST_TEMPLATE.md`; the public invitation
+is `src/pages/contribute.md` (English only: `locales: [en]` in its
+frontmatter tells `AboutLayout` to offer no other language). Contributors
+must NOT run `npm run new`: a placeholder file counts as an existing
+translation for `translate:detect`, so that locale is never translated.
 
 ## Conventions
 

@@ -9,7 +9,11 @@ const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `./${BLOG_PATH}` }),
   schema: () =>
     z.object({
-      author: z.string().default(SITE.author),
+      // One author key, or a list for a post written by several people.
+      // Keys resolve against src/data/authors.ts.
+      author: z
+        .union([z.string(), z.array(z.string()).nonempty()])
+        .default(SITE.author),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),

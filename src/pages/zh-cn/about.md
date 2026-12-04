@@ -18,3 +18,5 @@ Velxio 是一个专注于软件开发、工程实践与技术的空间。在这�
 ## 联系我们
 
 有建议、想法或想合作？请发邮件至 [hola@velxio.dev](mailto:hola@velxio.dev)。
+
+想为本博客撰稿？请阅读[为 Velxio 博客撰稿](/blog/contribute/)（英文）。
