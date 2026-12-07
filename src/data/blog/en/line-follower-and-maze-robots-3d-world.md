@@ -1,6 +1,6 @@
 ---
 author: Velxio
-pubDatetime: 2026-12-08T10:00:00Z
+pubDatetime: 2026-12-07T21:00:00Z
 title: "A line follower and a maze solver, driving their real firmware in a 3D World"
 translationKey: line-follower-and-maze-robots-3d-world
 featured: true
