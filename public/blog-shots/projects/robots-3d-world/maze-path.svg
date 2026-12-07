@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 608" width="796" height="608" role="img" aria-labelledby="maze-title maze-desc">
+<title id="maze-title">The left-hand rule through the example's maze</title>
+<desc id="maze-desc">A 5 by 5 maze of 30 cm cells seen from above. The robot starts in the south-west corner facing north and follows the wall on its left: 22 cells, two dead ends where it turns back, to the goal pad in the middle cell.</desc>
+<defs><pattern id="maze-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dde1e6"/></pattern><marker id="maze-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#c2551f"/></marker></defs>
+<rect width="796" height="608" fill="#f5f6f8"/><rect width="796" height="608" fill="url(#maze-grid)"/>
+<text x="28" y="42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2330">The left-hand rule, cell by cell</text>
+<text x="28" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5a6572">The example's maze from above: 5 x 5 cells of 30 cm. Keep a wall on the left, and the middle comes after 22 cells.</text>
+<rect x="60" y="118" width="420" height="420" fill="#ffffff" stroke="#c9cfd8" stroke-width="1"/>
+<path d="M144,118 V538 M60,202 H480" stroke="#eef0f3" stroke-width="1"/>
+<path d="M228,118 V538 M60,286 H480" stroke="#eef0f3" stroke-width="1"/>
+<path d="M312,118 V538 M60,370 H480" stroke="#eef0f3" stroke-width="1"/>
+<path d="M396,118 V538 M60,454 H480" stroke="#eef0f3" stroke-width="1"/>
+<rect x="248.0" y="306.0" width="44" height="44" rx="3" fill="#1f6f43" opacity=".85"/>
+<path d="M109.0,514.0 L109.0,419.0 L193.0,419.0 L193.0,328.0 L193.0,251.0 L277.0,251.0 L277.0,153.0 L186.0,153.0 L95.0,153.0 L95.0,244.0 L95.0,350.0 L102.0,358.0 L109.0,350.0 L109.0,244.0 L109.0,167.0 L186.0,167.0 L270.0,167.0 L347.0,167.0 L347.0,251.0 L445.0,251.0 L445.0,138.0 L438.0,130.0 L431.0,138.0 L431.0,244.0 L431.0,321.0 L354.0,321.0 L276.0,321.0" fill="none" stroke="#c2551f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+<path d="M109.0,458.0 L109.0,452.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M140.0,419.0 L146.0,419.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M193.0,374.0 L193.0,368.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M193.0,290.0 L193.0,284.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M224.0,251.0 L230.0,251.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M277.0,206.0 L277.0,200.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M232.0,153.0 L226.0,153.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M148.0,153.0 L142.0,153.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M95.0,198.0 L95.0,204.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M95.0,282.0 L95.0,288.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M109.0,290.0 L109.0,284.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M109.0,206.0 L109.0,200.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M140.0,167.0 L146.0,167.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M224.0,167.0 L230.0,167.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M308.0,167.0 L314.0,167.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M347.0,198.0 L347.0,204.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M392.0,251.0 L398.0,251.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M445.0,206.0 L445.0,200.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M431.0,198.0 L431.0,204.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M431.0,282.0 L431.0,288.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M400.0,321.0 L394.0,321.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M316.0,321.0 L310.0,321.0" stroke="#c2551f" stroke-width="3" marker-end="url(#maze-ar)"/>
+<path d="M60,454 V538" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,538 H144" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,454 H228" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,454 V538" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,538 H228" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M228,538 H312" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,454 H396" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,538 H396" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M396,538 H480" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M480,454 V538" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,370 H144" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,370 V454" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M228,370 V454" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,370 H396" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,370 V454" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M396,370 H480" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M480,370 V454" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,286 V370" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,286 V370" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M228,286 H312" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M228,286 V370" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,286 H396" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M480,286 V370" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,202 V286" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,202 H228" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,202 V286" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,202 V286" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M480,202 V286" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,118 H144" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M60,118 V202" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M144,118 H228" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M228,118 H312" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M312,118 H396" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M396,118 H480" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M396,118 V202" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<path d="M480,118 V202" stroke="#5b3a29" stroke-width="5" stroke-linecap="square"/>
+<g transform="translate(102.0,510.0)"><rect x="-13" y="-16" width="26" height="30" rx="5" fill="#2563eb"/><rect x="-17" y="-6" width="5" height="14" rx="1.5" fill="#1b2330"/><rect x="12" y="-6" width="5" height="14" rx="1.5" fill="#1b2330"/><path d="M-6,-10 L0,-18 L6,-10 z" fill="#ffffff"/></g>
+<text x="102.0" y="560" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#5a6572" letter-spacing=".04em">START</text>
+<text x="270.0" y="332.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing=".04em">GOAL</text>
+<text x="102.0" y="108" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">0</text>
+<text x="186.0" y="108" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">1</text>
+<text x="270.0" y="108" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">2</text>
+<text x="354.0" y="108" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">3</text>
+<text x="438.0" y="108" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">4</text>
+<text x="46" y="500.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">0</text>
+<text x="46" y="416.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">1</text>
+<text x="46" y="332.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">2</text>
+<text x="46" y="248.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">3</text>
+<text x="46" y="164.0" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594">4</text>
+<rect x="524" y="118" width="236" height="214" rx="6" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
+<text x="540" y="142" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7b8594" letter-spacing=".08em">IN EVERY CELL</text>
+<text x="540" y="166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1b2330">Stop in the middle.</text>
+<text x="540" y="186" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1b2330">Look left, then ahead,</text>
+<text x="540" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1b2330">then right, as far as needed.</text>
+<text x="540" y="226" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1b2330">Take the first way open of:</text>
+<text x="552" y="252" font-family="Consolas, Menlo, monospace" font-size="13" fill="#c2551f">1  left</text>
+<text x="552" y="271" font-family="Consolas, Menlo, monospace" font-size="13" fill="#c2551f">2  ahead</text>
+<text x="552" y="290" font-family="Consolas, Menlo, monospace" font-size="13" fill="#c2551f">3  right</text>
+<text x="552" y="309" font-family="Consolas, Menlo, monospace" font-size="13" fill="#c2551f">4  back</text>
+<rect x="524" y="350" width="236" height="188" rx="6" fill="#fbeee6" stroke="#c2551f" stroke-width="1.6"/>
+<text x="540" y="374" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#c2551f" letter-spacing=".08em">WHY IT WORKS</text>
+<text x="540" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">There is exactly one way</text>
+<text x="540" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">between any two cells,</text>
+<text x="540" y="436" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">so the walls are all one</text>
+<text x="540" y="455" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">piece with the outer wall.</text>
+<text x="540" y="474" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">Follow it, and every cell</text>
+<text x="540" y="493" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">comes in turn, the middle</text>
+<text x="540" y="512" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1b2330">included.</text>
+</svg>

@@ -43,5 +43,23 @@
     "title": "Seven Halloween projects",
     "subtitle": "built and run in the browser",
     "description": "A jump-scare skull, an eye that follows you, a radar portrait, a ghost detector and more, one click to run."
+  },
+  {
+    "out": "public/blog-shots/projects/robots-3d-world/card-wide.webp",
+    "photo": "public/blog-shots/projects/robots-3d-world/cover-photo.webp",
+    "focus_x": 0.5,
+    "eyebrow": "Romeo ESP32-S3  →  3D World",
+    "title": "Robots in a 3D World",
+    "subtitle": "a line follower and a maze solver",
+    "description": "Two DFRobot Romeo ESP32-S3 robots whose real firmware drives them on a taped loop and through a maze."
+  },
+  {
+    "out": "public/blog-shots/features/3d-world/card-wide.webp",
+    "photo": "public/blog-shots/features/3d-world/robot-panel.webp",
+    "focus_x": 1.0,
+    "eyebrow": "Your circuit  →  3D World",
+    "title": "Build your own 3D World",
+    "subtitle": "robots, tracks and walls for any circuit",
+    "description": "Start a World from the circuit, edit the scene with the mouse, connect the robot, or write world.html yourself."
   }
 ]
