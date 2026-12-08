@@ -5354,12 +5354,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/build-your-own-3d-world.md",
       "targetFile": "src/data/blog/ja/build-your-own-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.170Z",
       "nextAttemptAt": "2026-12-07T21:45:04.170Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:45:24.321Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "build-your-own-3d-world",
@@ -5367,12 +5368,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/build-your-own-3d-world.md",
       "targetFile": "src/data/blog/ru/build-your-own-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.170Z",
       "nextAttemptAt": "2026-12-07T21:45:04.170Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:45:44.566Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "line-follower-and-maze-robots-3d-world",
@@ -5380,12 +5382,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/line-follower-and-maze-robots-3d-world.md",
       "targetFile": "src/data/blog/es/line-follower-and-maze-robots-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.186Z",
       "nextAttemptAt": "2026-12-07T21:45:04.186Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:46:14.319Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "line-follower-and-maze-robots-3d-world",
@@ -5393,12 +5396,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/line-follower-and-maze-robots-3d-world.md",
       "targetFile": "src/data/blog/pt-br/line-follower-and-maze-robots-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.186Z",
       "nextAttemptAt": "2026-12-07T21:45:04.186Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:46:38.908Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "line-follower-and-maze-robots-3d-world",
@@ -5406,12 +5410,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/line-follower-and-maze-robots-3d-world.md",
       "targetFile": "src/data/blog/it/line-follower-and-maze-robots-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.186Z",
       "nextAttemptAt": "2026-12-07T21:45:04.186Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:47:05.123Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "line-follower-and-maze-robots-3d-world",
@@ -5419,12 +5424,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/line-follower-and-maze-robots-3d-world.md",
       "targetFile": "src/data/blog/fr/line-follower-and-maze-robots-3d-world.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-07T21:45:04.186Z",
       "nextAttemptAt": "2026-12-07T21:45:04.186Z",
-      "completedAt": null
+      "completedAt": "2026-12-08T21:47:29.723Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "line-follower-and-maze-robots-3d-world",
