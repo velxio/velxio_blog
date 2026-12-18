@@ -16,6 +16,8 @@ ogImage: "https://velxio.dev/social/hackathon-2026-11.png"
 description: "The Velxio Hackathon with DFRobot is open from November 16 to December 13, 2026. Design an electronics project in your browser on DFRobot boards and sensors, online and free, with no hardware. Three winning entries receive the DFRobot parts of their project, up to USD 100 each, and build it for real."
 ---
 
+**Update, December 18:** the hackathon is closed and the winners are out. [Meet the three winners and the finalists](/blog/posts/velxio-hackathon-dfrobot-2026-winners/).
+
 ![Velxio Hackathon with DFRobot: build it in the browser, win the parts, build it for real](https://velxio.dev/social/hackathon-2026-11.png)
 
 The Velxio Hackathon opens today, and DFRobot is its sponsor. You have four

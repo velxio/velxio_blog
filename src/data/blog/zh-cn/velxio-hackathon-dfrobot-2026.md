@@ -16,6 +16,8 @@ ogImage: "https://velxio.dev/social/hackathon-2026-11.png"
 description: "Velxio 与 DFRobot 黑客松于 2026 年 11 月 16 日至 12 月 13 日开放。在浏览器中使用 DFRobot 开发板和传感器设计电子项目，在线免费参与，无需硬件。三个获奖作品将获得其项目所用的 DFRobot 元件，每个最高 100 美元，并动手做出来。"
 ---
 
+**12月18日更新：** 黑客松已经结束，获奖者已经公布。[查看三位获奖者和入围者](/blog/posts/velxio-hackathon-dfrobot-2026-winners/)。
+
 ![Velxio 与 DFRobot 黑客松：在浏览器里搭建，赢取元件，动手做出来](https://velxio.dev/social/hackathon-2026-11.png)
 
 Velxio 黑客松今天开幕，DFRobot 是本次活动的赞助商。你有四周时间，在浏览器中使用 DFRobot 开发板和模块设计一个电子项目。评审团将选出 3 名获奖者。DFRobot 会为每位获奖者寄送其项目所用的元件，每个最高 100 美元，然后他们动手做出来。
