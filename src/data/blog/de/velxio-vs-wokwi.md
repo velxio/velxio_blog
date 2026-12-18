@@ -1,200 +1,163 @@
 ---
 author: Velxio
 pubDatetime: 2026-06-16T03:00:00Z
-title: "Velxio vs Wokwi, Tinkercad, Proteus und Fritzing: ein ehrlicher Vergleich"
+modDatetime: 2026-12-18T06:00:00Z
+title: "Wokwi vs Tinkercad vs Proteus vs Fritzing vs Velxio: welcher Simulator passt zu dir"
 translationKey: velxio-vs-wokwi
 featured: true
 draft: false
 tags:
-  - Vergleich
+  - vergleich
   - wokwi
   - tinkercad
   - proteus
   - fritzing
-  - Simulator
-  - Open-Source
-description: "Wie Velxio im Vergleich zu Wokwi, Tinkercad, Proteus und Fritzing abschneidet — was jedes Tool wirklich gut kann und wann ein Open-Source, selbst hostbarer Simulator die richtige Wahl ist."
+  - simulator
+  - open-source
+description: "Was jeder Simulator gut kann, was er kostet und was ihm fehlt, geprüft auf den eigenen Websites im Dezember 2026. Geschrieben von den Leuten, die Velxio machen."
 ---
 
-Velxio ist ein Elektronik- und Mikrocontroller-Simulator, der im Browser läuft.
-Sein Kern ist Open-Source (AGPLv3) und du kannst ihn selbst hosten; die
-gehostete Version auf velxio.dev bietet einige zusätzliche Funktionen. Wenn du
-einen Simulator auswählst, wägst du ihn wahrscheinlich gegen Wokwi, Tinkercad,
-Proteus oder Fritzing ab. Dies ist ein ehrlicher Vergleich: was jedes Tool gut
-kann, wo es Schwächen hat und wo Velxio passt.
+- **Deine allererste Schaltung oder eine Klasse mit Anfängern:** Tinkercad.
+- **Embedded-Code in Rust oder Zephyr, oder ein Simulator in VS Code:** Wokwi.
+- **Eine Platine mit Simulation, oder PIC- und 8051-Chips:** Proteus.
+- **Eine Steckbrett-Zeichnung, oder ein Open-Source-Programm für Platinen:** Fritzing.
+- **Code zusammen mit einer analogen Schaltung, einem micro:bit, einem Raspberry Pi oder einem Roboter, oder ein Simulator auf deinem eigenen Server:** Velxio.
 
-Wir werden klar sagen, wann ein anderes Tool die bessere Wahl ist. Ein
-Vergleich, der nur den Autor schmeichelt, ist nicht lesenswert.
-
-## Eine Anmerkung zu Wokwi
-
-Velxio steht bei Wokwi in der Schuld. Wokwi hat gezeigt, dass zyklusgenaue
-Mikrocontroller-Emulation im Browser leben kann, und das Wokwi-Team hat
-Kern-Engines wie [AVR8js](https://github.com/wokwi/avr8js) und
-[wokwi-elements](https://github.com/wokwi/wokwi-elements) als Open-Source
-veröffentlicht, auf denen ein großer Teil dieses Ökosystems aufbaut, Velxio
-eingeschlossen. Das ist der Respekt und die Inspiration, einmal ausgesprochen
-und aufrichtig gemeint.
-
-Was folgt, ist kein Angriff auf Wokwi. Es ist eine Beschreibung zweier
-unterschiedlicher Philosophien: ein poliertes Cloud-Produkt auf der einen Seite
-und ein Open-Source, selbst hostbares Projekt auf der anderen.
+Wir machen Velxio, also lies das mit diesem Wissen. Was wir über die anderen Werkzeuge sagen, stammt von ihren eigenen Websites, gelesen im Dezember 2026 und am Ende verlinkt, und jeder Abschnitt sagt, wann das andere Werkzeug die bessere Wahl ist.
 
 ## Auf einen Blick
 
-| Tool | Lizenz / Kosten | Wo es läuft | Stärkste Eigenschaft |
-|---|---|---|---|
-| **Velxio** | Open-Core: AGPLv3 Kern + kommerzielle Lizenz | Browser (velxio.dev) + selbst hosten (Docker) | Multi-Board-Emulation, echte Analogsimulation (SPICE), selbst hostbarer Kern; KI-Agent auf velxio.dev |
-| **Wokwi** | Proprietär, kostenlose + kostenpflichtige Stufen | Cloud (Browser, VS Code) | Sprachvielfalt (MicroPython, Rust, Zephyr) und ein ausgereifter VS Code-Workflow |
-| **Tinkercad** | Proprietär, kostenlos | Cloud (Browser) | Absolute Anfänger, Klassenzimmer, Breadboard-Grundlagen |
-| **Proteus** | Kommerziell, kostenpflichtig (einmalig) | Windows Desktop | Professionelle Mixed-Signal-Simulation und PCB-Design |
-| **Fritzing** | Open-Source (GPL) | Desktop | Breadboard- und Schaltplan-Diagramme, PCB-Dokumentation |
+| | Wokwi | Tinkercad Circuits | Proteus | Fritzing | Velxio |
+|---|---|---|---|---|---|
+| **Gemacht für** | Embedded-Code | Erste Schaltungen | Platinendesign und Simulation | Zeichnungen und Platinen | Code, Schaltungen und Roboter zusammen |
+| **Läuft auf** | Browser, VS Code | Browser | Windows | Windows, macOS, Linux | Browser, oder deinem Server mit Docker |
+| **Boards** | Arduino, ESP32, STM32, Pico | Arduino, micro:bit | PIC, 8051, AVR, ARM, Arduino | Keine in seinem Simulator | Arduino, ESP32, Pico, micro:bit, STM32, Raspberry Pi |
+| **Sprachen** | Arduino, ESP-IDF, MicroPython, CircuitPython, Rust, Zephyr | Blöcke, Arduino | C, Assembler, Arduino, MicroPython | Führt keinen Code aus | Arduino, ESP-IDF, MicroPython, Python |
+| **Analoge Schaltungen** | Grundlegend | Ja, als Näherung | SPICE | Nur Schaltungen, ohne Code | SPICE, mit laufendem Code |
+| **Platine** | Nicht in seiner Dokumentation | Exportiert eine .BRD-Datei | Ja | Ja, mit Gerber-Dateien | Nein |
+| **Open Source** | Seine Engines und Bauteile | Nein | Nein | Ja (GPLv3) | Editor und die wichtigsten Simulatoren (AGPLv3) |
+
+## Wokwi vs Tinkercad
+
+Beide laufen im Browser und bei beiden ist der Einstieg kostenlos. Der Unterschied ist, für wen sie gedacht sind.
+
+**Tinkercad Circuits** ist für eine erste Schaltung. Es simuliert zwei Boards, den Arduino und den micro:bit; du kannst sie mit Blöcken oder mit Text programmieren, und eine Lehrkraft kann eine Klasse mit Schülern ohne E-Mail-Adresse unterrichten.
+
+**Wokwi** ist für Leute, die Firmware schreiben. Es hat die ESP32-Familie mit WiFi, mehrere STM32-Chips und den Raspberry Pi Pico, und es führt Projekte in Arduino, ESP-IDF, MicroPython, CircuitPython, Rust und Zephyr aus. Es funktioniert auch in VS Code.
+
+**Hat Tinkercad den ESP32?** Nein. Sein Help-Center nennt den micro:bit und den Arduino. Für einen ESP32 brauchst du Wokwi oder Velxio, und in beiden ist er kostenlos.
+
+**Wähle Tinkercad**, um selbst zu lernen oder Anfänger zu unterrichten. **Wähle Wokwi**, wenn du einen ESP32 oder einen Pico willst, oder eine Sprache, die nicht Arduino C++ ist.
+
+## Fritzing vs Tinkercad
+
+Sie sehen ähnlich aus, weil beide ein Steckbrett zeichnen. Was sie damit machen, ist unterschiedlich.
+
+**Tinkercad führt das Projekt aus:** Es simuliert die Bauteile und deinen Sketch, so siehst du die LED blinken.
+
+**Fritzing dokumentiert es:** Dasselbe Projekt hat eine Steckbrett-Ansicht, einen Schaltplan und eine Platine, und es exportiert die Gerber-Dateien, die eine Fabrik braucht. Es hat auch einen Simulator, 2022 vorgestellt für Gleichstromschaltungen, ohne Mikrocontroller in seiner Bauteilliste. Die neueren Versionen fügen Simulation über die Zeit hinzu.
+
+**Wähle Tinkercad**, um einen Sketch laufen zu sehen. **Wähle Fritzing** für die Zeichnung in einem Tutorial, oder um die Platine fertigen zu lassen.
 
 ## Velxio vs Wokwi
 
-Beide führen echte Firmware im Browser aus und teilen einige der gleichen
-zugrundeliegenden Engines. Die Unterschiede betreffen Eigentum und Umfang.
+Velxio hat Wokwi viel zu verdanken. Das Wokwi-Team hat Engines und Bauteilzeichnungen geschrieben und als Open Source veröffentlicht, und viele Projekte nutzen sie, Velxio eingeschlossen:
+[avr8js](https://github.com/wokwi/avr8js),
+[rp2040js](https://github.com/wokwi/rp2040js) und
+[wokwi-elements](https://github.com/wokwi/wokwi-elements). Wir sind ihnen dankbar.
 
-**Was Velxio hinzufügt:**
+**Was du mit Velxio bekommst:**
 
-- **Open-Core und selbst hostbar.** Velxios Kern ist AGPLv3 und dual-lizenziert
-  (eine kommerzielle Lizenz ist für Anwendungen verfügbar, die die AGPL-Bedingungen
-  nicht erfüllen können). Du kannst den Code lesen, das
-  [Docker-Image](https://github.com/davidmonterocrespo24/velxio) auf deinem
-  eigenen Server ausführen und deine Projekte auf deiner eigenen Infrastruktur
-  behalten. Wokwi ist vollständig proprietär und nur in der Cloud.
-- **Offline.** Velxio läuft lokal — nützlich für Klassenzimmer, Labore und
-  Reisen. Bei Wokwi ist die Offline-Nutzung an den kostenpflichtigen VS Code-Plan
-  gebunden.
-- **Echte Analogsimulation (SPICE).** Velxio co-simuliert digitale Firmware mit
-  einer echten Analog-Engine (ngspice kompiliert zu WebAssembly), sodass sich ein
-  Transistor, Operationsverstärker oder RC-Filter wie das reale Bauteil verhält.
-  Dies ist eine andere Klasse der Simulation als die rein digitale Pin-Logik.
-- **KI-Agent**, der beim Entwerfen und Debuggen von Schaltungen und Code hilft.
-  Beachte, dass dies eine proprietäre, gehostete Funktion auf velxio.dev ist —
-  sie ist nicht Teil des Open-Source, selbst gehosteten Images.
-- **Architekturen erstklassig:** AVR (Uno/Nano/Mega/ATtiny85), RP2040 / Pico W,
-  ESP32-Familie (Xtensa), RISC-V (ESP32-C3) und ein vollständiges
-  Raspberry Pi 3 Linux-Ziel.
+- **Analoge Schaltungen, die sich richtig verhalten.** Die Schaltung wird mit SPICE gelöst, während dein Programm läuft. Ein Transistor, ein Op-Amp oder ein Filter liefert also die Spannung, die er liefern soll. Wokwi nennt sich selbst "ein digitaler Simulator mit grundlegender Analog-Unterstützung".
+- **Den micro:bit und den Raspberry Pi.** Den micro:bit V2 und den Raspberry Pi Zero bis 5 mit Python oder einem Linux-Terminal. Beide stehen nicht in der Hardware-Liste von Wokwi.
+- **Roboter in 3D.** Die Motoren deiner Schaltung treiben einen Roboter in einer 3D-Welt an, und seine Sensoren lesen diese Welt.
+- **Deinen eigenen Server.** Der Editor und die Boards Arduino, Pico, ESP32, ESP32-S3 und ESP32-C3 laufen mit Docker in deinem Netzwerk.
+- **Einen KI-Agenten**, der das Projekt baut, verdrahtet und testet, ab dem Maker-Plan ($7 im Monat).
 
-**Wo Wokwi führt — ehrlich:**
+**Was du mit Wokwi bekommst und nicht mit Velxio:**
 
-- **Mehr Sprachen.** Wokwi unterstützt MicroPython, CircuitPython, Rust, Zephyr
-  und ESP-IDF. Velxio ist heute Arduino C++ und Python.
-- **Eine ausgereifte VS Code-Erweiterung** mit einem vollständigen Debugger,
-  plus CI-Integration und Team-Abrechnung. Velxios Editor-Integrationen sind
-  früher in der Entwicklung.
-- **Reife und Community**, die über Jahre aufgebaut wurden.
+- Rust, Zephyr, NuttX und CircuitPython.
+- Eine VS-Code-Erweiterung, mit einem Offline-Modus im Pro-Plan.
+- Den ESP32-S2, H2 und C61.
+- STM32 ohne zu bezahlen. In Velxio gehören die STM32-, Raspberry-Pi- und UNIHIKER-M10-Boards zu den kostenpflichtigen Plänen, und ein kostenloses Konto bekommt drei 15-Minuten-Sitzungen pro Familie.
+- Kostenlose Minuten für Continuous Integration, 50 alle 30 Tage. Velxio hat auch ein Kommandozeilen-Tool und eine GitHub Action, in den kostenpflichtigen Plänen.
 
-| | Wokwi | Velxio |
-|---|:-:|:-:|
-| Open-Core / selbst hosten / offline | Nein | **Ja (AGPLv3 Kern + kommerziell)** |
-| Echte Analogsimulation (SPICE) | Nein | **Ja** |
-| KI-Agent | Nein | **Ja (gehostet auf velxio.dev, proprietär)** |
-| Benutzerdefinierte Chips in C / Rust | Eingeschränkt | **Ja** |
-| MicroPython / Rust / Zephyr | **Ja** | Arduino C++ / Python |
-| Ausgereifte VS Code-Erweiterung + CI | **Ja** | Noch nicht |
-| Jahre der Reife und Community | **Ja** | Wachsend |
+Die ganze Tabelle, mit der Quelle jeder Zeile, steht in
+[Velxio und Wokwi, Punkt für Punkt](https://velxio.dev/de/wokwi-alternative/).
 
-**Wähle Wokwi**, wenn du MicroPython, Rust oder Zephyr benötigst oder den
-etablierten VS Code- und CI-Workflow. **Wähle Velxio**, wenn du einen
-Open-Source-Kern möchtest, den du selbst hosten und offline betreiben kannst,
-echte Analogsimulation oder den gehosteten KI-Agenten auf velxio.dev.
+### Gibt es eine Offline-Alternative zu Wokwi?
+
+Wokwi selbst funktioniert offline in seiner VS-Code-Erweiterung, mit dem Pro-Plan. Mit Velxio betreibst du die Open-Source-Edition auf deinem eigenen Computer oder Server mit
+[Docker](https://github.com/davidmonterocrespo24/velxio), und Editor, Compiler und Simulator bleiben in deinem Netzwerk. Die Website velxio.dev braucht eine Verbindung.
 
 ## Velxio vs Tinkercad
 
-Tinkercad Circuits (von Autodesk) ist der freundlichste Einstieg in der ganzen
-Kategorie. Drag-and-Drop-Breadboard, eine Handvoll grundlegender Komponenten
-und ein Arduino Uno — ideal für eine erste LED oder ein Klassenzimmer mit
-Anfängern. Es ist kostenlos und benötigt nichts außer einem Browser.
+Velxio ist der Schritt nach Tinkercad. Es hat mehr als 80 Boards, darunter den ESP32, den Raspberry Pi Pico und den STM32, es installiert jede Bibliothek aus dem Arduino-Index, und es führt MicroPython und ESP-IDF genauso aus wie Arduino C++.
 
-Velxio zielt auf den Schritt *nach* Tinkercad ab. Wo Tinkercad beim Uno und
-grundlegenden Teilen aufhört, fügt Velxio ESP32, RP2040, RISC-V-Boards, über
-100 Komponenten, benutzerdefinierte Chips, Instrumente (Oszilloskop,
-Voltmeter, Amperemeter) und echte Analogsimulation hinzu.
+Es hat keine Blöcke und keine Klassen ohne E-Mail, und es ist nicht vollständig kostenlos.
 
-**Wähle Tinkercad**, um jemandem die allererste Schaltung beizubringen. **Wähle
-Velxio**, sobald du über den Uno hinauswächst oder ein Verhalten benötigst, das
-näher an echter Hardware ist.
+**Wähle Tinkercad** für die erste Schaltung. **Wähle Velxio** an dem Tag, an dem dein Projekt mehr braucht als einen Arduino Uno. Details in
+[Velxio und Tinkercad, Punkt für Punkt](https://velxio.dev/de/tinkercad-alternative/).
 
 ## Velxio vs Proteus
 
-Proteus (Labcenter) ist eine professionelle, kostenpflichtige Windows-Suite.
-Für tiefgehende Mixed-Signal-Simulation und vollständiges Schematic-to-PCB-Design
-ist es leistungsfähiger und ausgereifter als Velxio, und wir werden nicht so tun,
-als ob das anders wäre. Es ist auch eine Desktop-Installation mit Lizenzkosten,
-die von einigen hundert bis zu mehreren tausend Dollar reichen.
+Proteus ist ein professionelles Programm, das ein Produkt vom Schaltplan bis zu den Fertigungsdateien bringt: PCB-Layout, Autorouter und ein SPICE-Simulator, der den Mikrocontroller mit der Schaltung laufen lässt. Es simuliert PIC-, dsPIC-, 8051-, AVR- und ARM-Chips, und es hat Protokollanalysatoren und Haltepunkte. Velxio hat kein Platinendesign, kein PIC, kein 8051, keine Protokolldekodierung und keine Haltepunkte.
 
-Velxio sitzt am anderen Ende: webbasiert, Open-Core und sofort einsatzbereit —
-kostenlos nutzbar, keine Installation, mit einem Link teilbar und für ein Team
-oder eine Schule selbst hostbar.
+Auf der anderen Seite läuft Proteus auf Windows 10 oder neuer mit einem Intel- oder AMD-Prozessor, und du kaufst eine Lizenz. Velxio öffnet sich im Browser jedes Computers, es simuliert den ESP32 mit WiFi und den Raspberry Pi mit Linux, und ein öffentliches Projekt hat einen Link, der sich in jedem Browser öffnen lässt.
 
-**Wähle Proteus** für professionelle PCB-Arbeit und die tiefste analoge
-Genauigkeit. **Wähle Velxio** für schnelle, zugängliche, teilbare Simulation
-und Emulation ohne Lizenz oder Installation.
+**Wähle Proteus** für eine Platine oder für PIC und 8051. **Wähle Velxio**, um heute zu simulieren, auf einem Mac, Linux oder einem Chromebook, ohne Lizenz. Details in
+[Velxio und Proteus, Punkt für Punkt](https://velxio.dev/de/proteus-alternative/).
 
 ## Velxio vs Fritzing
 
-Fritzing ist ein sehr beliebtes, vollständig Open-Source-Tool — und Velxios
-Kern ist ebenfalls Open-Source (AGPLv3), ein Wert, den wir teilen. Aber es löst
-ein anderes Problem: Fritzing dient zum Zeichnen von Breadboard-Layouts und
-Schaltplänen sowie zum Entwerfen und Dokumentieren von PCBs. Es ist kein
-Code-Simulator.
+Fritzing zeichnet ein Projekt und Velxio führt es aus. Viele Projekte brauchen beides: erst im Simulator zum Laufen bringen, dann in Fritzing zeichnen für dein Tutorial oder deine Platine. Details in
+[Velxio und Fritzing, Punkt für Punkt](https://velxio.dev/de/fritzing-alternative/).
 
-Velxio *führt* tatsächlich deine Firmware aus und simuliert das Verhalten der
-Schaltung über die Zeit. Die beiden ergänzen sich: Dokumentiere und layoutiere
-einen Aufbau in Fritzing, führe dann den Code in Velxio aus und teste ihn.
+## Sind sie kostenlos?
 
-**Wähle Fritzing**, um eine Schaltung zu zeichnen und zu dokumentieren oder
-eine PCB zu entwerfen. **Wähle Velxio**, um die Firmware zu kompilieren,
-auszuführen und zu simulieren.
+- **Tinkercad** ist kostenlos.
+- **Wokwi** hat einen Free-Plan mit öffentlichen Projekten und unbegrenzten Simulationen. Bezahlpläne starten bei 5,60 EUR im Monat, bei jährlicher Abrechnung.
+- **Velxio** hat einen Free-Plan mit öffentlichen Projekten und 150 Kompilierungen pro Tag. Bezahlpläne starten bei $4 im Monat oder $36 im Jahr.
+- **Proteus** wird als unbefristete Lizenz verkauft, "ab £150" für ein maßgeschneidertes Paket. Die vollständigen Pakete kosten tausende Pfund. Die kostenlose Testversion dauert 14 Tage für die Simulation von Mikrocontrollern, ohne dass du deine Arbeit speichern kannst.
+- **Fritzing** ist Open Source, unter der GPLv3.
 
-## Wann du was wählen solltest
+## Wie genau sind sie?
 
-- **Kompletter Neuling in der Elektronik?** Starte mit Tinkercad. Wechsle zu
-  Velxio, wenn du mehr Boards und Realismus möchtest.
-- **MicroPython, Rust oder Zephyr oder einen ausgereiften VS Code + CI-Workflow
-  gewünscht?** Wokwi.
-- **Professionelles PCB-Design und tiefste analoge Genauigkeit nötig?** Proteus.
-- **Dokumentierst du einen Breadboard-Aufbau oder entwirfst du eine PCB?**
-  Fritzing.
-- **Möchtest du einen Open-Source-Kern, den du selbst hosten und offline
-  betreiben kannst (mit echter Analogsimulation), oder eine gehostete Version
-  mit einem KI-Agenten?** Velxio.
+- **Wokwi** emuliert den Chip und führt deine kompilierte Firmware aus. Für die Schaltung drumherum sagt die Dokumentation, dass es "grundlegende Analog-Unterstützung" gibt.
+- **Tinkercad** beschreibt seine Simulation als "eine hilfreiche Annäherung an echte Elektronik, keine perfekte".
+- **Proteus** kombiniert eine SPICE-Simulation mit dem Mikrocontroller-Modell.
+- **Fritzing** simuliert die Schaltung, nicht deinen Code.
+- **Velxio** führt dein kompiliertes Programm auf einem emulierten Chip aus und löst die Schaltung gleichzeitig mit SPICE. Die Bauteile haben ihre Nennwerte, ohne Toleranzen und ohne Erwärmung, es gibt kein Bluetooth, und ein Programm, das nie zur Ruhe kommt, kann langsamer laufen als auf dem echten Chip.
 
-## Wie Velxio lizenziert ist
+Keiner von ihnen ersetzt den letzten Test auf dem echten Board.
 
-Um bei der obigen Behauptung "Open-Source" präzise zu sein: Velxio ist
-**Open-Core und dual-lizenziert**:
+## Was in Velxio Open Source ist
 
-- Der **Simulator-Kern** — der In-Browser-Emulator, die Boards, die SPICE-Engine,
-  der Editor — ist **Open-Source unter AGPLv3**. Du kannst ihn lesen, modifizieren
-  und selbst hosten (das Docker-Image) unter den Bedingungen der AGPL.
-- Eine **kommerzielle Lizenz** ist für Organisationen verfügbar, die die AGPL
-  nicht einhalten können oder wollen (z. B. beim Bau eines Closed-Source-Produkts
-  darauf aufbauend).
-- Einige Funktionen des **gehosteten Dienstes auf velxio.dev sind proprietär** —
-  am bemerkenswertesten der **KI-Agent**, der nicht Teil des Open-Source-Images
-  ist und nur auf velxio.dev läuft.
+Der Editor und die Simulation der Boards Arduino, Raspberry Pi Pico, ESP32, ESP32-S3 und ESP32-C3 sind Open Source unter der AGPLv3: Du kannst den Code lesen, ändern und selbst hosten. Es gibt eine kommerzielle Lizenz für Firmen, die die AGPL nicht nutzen können. Die anderen ESP32-Chips, die Partner-Boards, die 3D-Welt, der KI-Agent sowie die STM32- und Raspberry-Pi-Emulation gibt es nur auf velxio.dev.
 
-"Open-Source und selbst hostbar" trifft also auf den Kern zu; der KI-Agent und
-einige gehostete Extras sind nicht Open-Source.
+## Probier es aus
 
-## Velxio ausprobieren
-
-- Öffne den Editor in deinem Browser: [velxio.dev](https://velxio.dev)
-- Lies den Quellcode oder hoste ihn selbst: [github.com/davidmonterocrespo24/velxio](https://github.com/davidmonterocrespo24/velxio)
-
-Wenn Velxio für dich nützlich ist, hilft ein Stern auf GitHub wirklich mehr
-Menschen, das Projekt zu finden.
+[Öffne ein Beispiel](https://velxio.dev/de/examples/) und klick auf Ausführen. Du brauchst kein Konto.
 
 ---
 
-*Vergleich geschrieben 2026-06. Tools ändern sich schnell — Preis- und
-Funktionsdetails für Wokwi, Tinkercad, Proteus und Fritzing waren zum
-Zeitpunkt der Erstellung nach bestem Wissen und Gewissen korrekt. Quellen:
-[wokwi.com/pricing](https://wokwi.com/pricing),
-[docs.wokwi.com](https://docs.wokwi.com/),
-[tinkercad.com/circuits](https://www.tinkercad.com/circuits),
-[labcenter.com](https://www.labcenter.com/),
-[fritzing.org](https://fritzing.org/).*
+*Erstmals veröffentlicht im Juni 2026 und neu geschrieben am 17. Dezember 2026, mit erneut geprüften Fakten. Quellen:
+[Wokwi-Hardware](https://docs.wokwi.com/getting-started/supported-hardware),
+[Sprachen](https://docs.wokwi.com/guides/esp32),
+[Analog-Unterstützung](https://docs.wokwi.com/chips-api/analog),
+[Offline-Modus](https://docs.wokwi.com/vscode/offline-mode),
+[CI](https://docs.wokwi.com/wokwi-ci/getting-started) und
+[Preise](https://wokwi.com/pricing);
+[Tinkercad-Boards](https://www.tinkercad.com/help-center/circuits-microcontrollers),
+[Genauigkeit](https://www.tinkercad.com/help-center/circuits-debugging-and-testing),
+[Export](https://www.tinkercad.com/help-center/exporting-circuits) und
+[Klassen](https://www.tinkercad.com/teachers);
+[Proteus-System](https://www.labcenter.com/pcb/),
+[Simulation](https://www.labcenter.com/simulation/),
+[Mikrocontroller](https://www.labcenter.com/microcontrollers/),
+[Compiler](https://www.labcenter.com/compilers/),
+[Testversion](https://www.labcenter.com/free-trial/) und
+[Preise](https://www.labcenter.com/pricing/);
+[Fritzing-Code](https://github.com/fritzing/fritzing-app) und
+[Simulator](https://blog.fritzing.org/2022/06/27/Simulating-Circuits-with-Fritzing.html).
+Wokwi, Tinkercad, Proteus und Fritzing sind Marken ihrer jeweiligen Inhaber, und Velxio ist mit keinem von ihnen verbunden. Wenn hier etwas falsch ist oder sich geändert hat, sag es uns auf [Discord](https://discord.gg/3mARjJrh4E) und wir korrigieren es.*
