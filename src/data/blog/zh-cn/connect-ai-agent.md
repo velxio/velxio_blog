@@ -59,7 +59,7 @@ Velxio 在应用内已经内置 AI 智能体有一段时间了：你可以让它
 
 ## 可用性
 
-连接 AI 智能体是 **Velxio Pro**（每月 19 美元）的一部分。免费版和 Maker 计划保留应用内的 [智能体与导师](https://velxio.dev/docs/ai/overview/) 模式。
+连接 AI 智能体是 **Velxio Pro**（每月 19 美元）的一部分。应用内的 [AI 助手](https://velxio.dev/docs/ai/overview/) 不需要 Pro：在免费版中，它回答你的问题并给出步骤建议（询问和计划）；从 Maker 起，它还会搭建电路并教你（Auto 和 Tutor）。
 
 - 完整指南：[连接 Claude Code 或 Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [查看套餐](https://velxio.dev/pricing)

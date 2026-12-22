@@ -86,8 +86,10 @@ Context Protocol: Velxio предоставляет свои инструмен�
 
 ## Доступность
 
-Connect AI agent входит в состав **Velxio Pro** ($19/мес). Тарифы Free и Maker
-сохраняют встроенные режимы [Agent and Tutor](https://velxio.dev/docs/ai/overview/).
+Connect AI agent входит в состав **Velxio Pro** ($19/мес). Встроенному
+[ассистенту](https://velxio.dev/docs/ai/overview/) Pro не нужен: на Free он отвечает на
+вопросы и предлагает шаги («Спросить» и «План»), а начиная с Maker ещё и собирает схему
+и учит вас (Auto и Tutor).
 
 - Полное руководство: [Connect Claude Code or Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [Посмотреть тарифы](https://velxio.dev/pricing)

@@ -59,7 +59,7 @@ Si un jeton se retrouve un jour là où il ne devrait pas, un clic suffit pour l
 
 ## Disponibilité
 
-Connect AI agent fait partie de **Velxio Pro** (19 $/mois). Les formules gratuites et Maker conservent les modes [Agent et Tuteur](https://velxio.dev/docs/ai/overview/) intégrés à l'application.
+Connect AI agent fait partie de **Velxio Pro** (19 $/mois). L'[assistant](https://velxio.dev/docs/ai/overview/) intégré à l'application n'a pas besoin de Pro : dans la formule gratuite, il répond à vos questions et propose les étapes (Demander et Plan), et à partir de Maker il monte aussi le circuit et vous apprend (Auto et Tutor).
 
 - Guide complet : [Connectez Claude Code ou Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [Voir les formules](https://velxio.dev/pricing)

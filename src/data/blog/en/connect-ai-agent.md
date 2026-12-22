@@ -78,8 +78,10 @@ If a token ever ends up somewhere it shouldn't, one click kills it.
 
 ## Availability
 
-Connect AI agent is part of **Velxio Pro** ($19/mo). Free and Maker plans keep
-the in-app [Agent and Tutor](https://velxio.dev/docs/ai/overview/) modes.
+Connect AI agent is part of **Velxio Pro** ($19/mo). The in-app
+[assistant](https://velxio.dev/docs/ai/overview/) does not need Pro: on Free it
+answers your questions and proposes the steps (Ask and Plan), and from Maker up
+it also builds the circuit and teaches you (Auto and Tutor).
 
 - Full walkthrough: [Connect Claude Code or Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [See the plans](https://velxio.dev/pricing)

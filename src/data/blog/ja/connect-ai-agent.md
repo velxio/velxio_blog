@@ -59,7 +59,7 @@ Velxioには以前からアプリ内AIエージェントが搭載されていま
 
 ## 利用可能プラン
 
-Connect AI agentは**Velxio Pro**（月額$19）の一部です。FreeプランとMakerプランでは、引き続きアプリ内の[Agent and Tutor](https://velxio.dev/docs/ai/overview/)モードを利用できます。
+Connect AI agentは**Velxio Pro**（月額$19）の一部です。アプリ内の[アシスタント](https://velxio.dev/docs/ai/overview/)にProは必要ありません。Freeプランでは質問に答えて手順を提案し（「質問する」と「プラン」）、Makerプラン以上では回路の組み立ても行い、教えてくれます（AutoとTutor）。
 
 - 完全なチュートリアル：[Connect Claude Code or Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [プランを見る](https://velxio.dev/pricing)

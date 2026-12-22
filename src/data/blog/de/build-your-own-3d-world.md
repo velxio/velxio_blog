@@ -189,7 +189,7 @@ Die Seite läuft in einer Sandbox ohne Zugriff auf Velxios API, dein Konto oder 
 
 Du musst `world.html` nicht selbst schreiben. Die Leiste der Welt bietet zwei Wege, es schreiben zu lassen:
 
-- **Velxio AI** öffnet den Assistenten mit einer bereits aus deiner Schaltung formulierten Anfrage. Im Agent-Modus, im Maker-Plan und darüber, schreibt oder ändert er die Welt und liest die laufende Szene, um das Ergebnis zu prüfen. Im kostenlosen Plan bietet er den Ein-Klick-Starter aus dem vorigen Abschnitt an.
+- **Velxio AI** öffnet den Assistenten mit einer bereits aus deiner Schaltung formulierten Anfrage. In Auto, im Maker-Plan und darüber, schreibt oder ändert er die Welt und liest die laufende Szene, um das Ergebnis zu prüfen. Im kostenlosen Plan bietet er den Ein-Klick-Starter aus dem vorigen Abschnitt an.
 - **Copy AI prompt** kopiert eine vollständige Anleitung für ChatGPT, Claude, Gemini oder einen anderen Chat: deine Boards, Teile, Verdrahtung und Firmware, was eine Welt lesen und schreiben kann, die `velxio`-API und die obigen Regeln. Füge sie ein, beschreibe am Ende in beliebiger Sprache, was du willst ("ein Roboterarm, der den roten Würfel aufnimmt und in die Kiste legt"), und füge dann die Antwort in den Tab **HTML** ein und drücke **Run**.
 
 ## Was du beachten solltest

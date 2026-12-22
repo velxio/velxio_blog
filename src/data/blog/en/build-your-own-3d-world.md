@@ -189,7 +189,7 @@ The page runs in a sandbox with no access to Velxio's API, your account or your 
 
 You do not have to write `world.html` yourself. The World's bar has two ways to have it written:
 
-- **Velxio AI** opens the assistant with a request already written from your circuit. In agent mode, on the Maker plan and above, it writes or changes the World and reads the running scene to check the result. On the free plan, it offers the one-click starter from the previous section.
+- **Velxio AI** opens the assistant with a request already written from your circuit. In Auto, on the Maker plan and above, it writes or changes the World and reads the running scene to check the result. On the free plan, it offers the one-click starter from the previous section.
 - **Copy AI prompt** copies a complete brief for ChatGPT, Claude, Gemini or any other chat: your boards, parts, wiring and firmware, what a World can read and write, the `velxio` API and the rules above. Paste it, describe what you want at the end in any language ("a robot arm that picks the red cube and drops it in the box"), then paste the answer into the **HTML** tab and press **Run**.
 
 ## What to keep in mind

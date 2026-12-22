@@ -189,7 +189,7 @@ La page s'exécute dans un bac à sable sans accès à l'API de Velxio, à votre
 
 Vous n'êtes pas obligé d'écrire `world.html` vous-même. La barre du monde propose deux façons de le faire écrire :
 
-- **Velxio AI** ouvre l'assistant avec une requête déjà rédigée à partir de votre circuit. En mode agent, sur le plan Maker et au-dessus, il écrit ou modifie le monde et lit la scène en cours d'exécution pour vérifier le résultat. Sur le plan gratuit, il propose le démarrage en un clic de la section précédente.
+- **Velxio AI** ouvre l'assistant avec une requête déjà rédigée à partir de votre circuit. En mode Auto, sur le plan Maker et au-dessus, il écrit ou modifie le monde et lit la scène en cours d'exécution pour vérifier le résultat. Sur le plan gratuit, il propose le démarrage en un clic de la section précédente.
 - **Copier le prompt IA** copie un brief complet pour ChatGPT, Claude, Gemini ou toute autre messagerie : vos cartes, pièces, câblage et firmware, ce qu'un monde peut lire et écrire, l'API `velxio` et les règles ci-dessus. Collez-le, décrivez ce que vous voulez à la fin dans n'importe quelle langue (« un bras robotique qui prend le cube rouge et le dépose dans la boîte »), puis collez la réponse dans l'onglet **HTML** et appuyez sur **Exécuter**.
 
 ## Ce qu'il faut garder en tête

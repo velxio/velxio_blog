@@ -78,8 +78,9 @@ Se un token finisce mai dove non dovrebbe, un clic lo uccide.
 
 ## Disponibilità
 
-Connetti agente AI fa parte di **Velxio Pro** ($19/mese). I piani Free e Maker mantengono
-le modalità [Agente e Tutor](https://velxio.dev/docs/ai/overview/) integrate.
+Connetti agente AI fa parte di **Velxio Pro** ($19/mese). L'[assistente](https://velxio.dev/docs/ai/overview/)
+integrato non richiede Pro: su Free risponde alle tue domande e propone i passi (Chiedi e Piano),
+e da Maker in su monta anche il circuito e ti insegna (Auto e Tutor).
 
 - Guida completa: [Connetti Claude Code o Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [Vedi i piani](https://velxio.dev/pricing)

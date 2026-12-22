@@ -78,8 +78,9 @@ Si un token termina alguna vez donde no debería, un clic lo elimina.
 
 ## Disponibilidad
 
-Conectar agente de IA es parte de **Velxio Pro** ($19/mes). Los planes Gratuito y Maker conservan
-los modos de [Agente y Tutor](https://velxio.dev/docs/ai/overview/) integrados en la aplicación.
+Conectar agente de IA es parte de **Velxio Pro** ($19/mes). El [asistente](https://velxio.dev/docs/ai/overview/)
+integrado en la aplicación no necesita Pro: en Gratuito responde tus preguntas y propone los pasos
+(Preguntar y Plan), y desde Maker también arma el circuito y te enseña (Auto y Tutor).
 
 - Guía completa: [Conecta Claude Code o Codex](https://velxio.dev/docs/ai/connect-external-agent/)
 - [Consulta los planes](https://velxio.dev/pricing)

@@ -87,8 +87,10 @@ Klick beendet es.
 
 ## Verfügbarkeit
 
-Connect AI agent ist Teil von **Velxio Pro** ($19/Monat). Die Free- und
-Maker-Pläne behalten die In-App-Modi [Agent und Tutor](https://velxio.dev/docs/ai/overview/).
+Connect AI agent ist Teil von **Velxio Pro** ($19/Monat). Der
+[Assistent](https://velxio.dev/docs/ai/overview/) in der App braucht kein Pro: In Free
+beantwortet er deine Fragen und schlägt die Schritte vor (Fragen und Plan), ab Maker baut
+er auch die Schaltung und leitet dich an (Auto und Tutor).
 
 - Vollständige Anleitung: [Claude Code oder Codex verbinden](https://velxio.dev/docs/ai/connect-external-agent/)
 - [Pläne ansehen](https://velxio.dev/pricing)
