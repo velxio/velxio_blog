@@ -15,24 +15,25 @@ tags:
   - マルチプロトコル
   - arduino
 description: "Velxio シミュレータを使用した Raspberry Pi Pico でのシリアル、I2C、SPI、ADC の包括的なチュートリアル。回路の解説、コード分析、デバッグのヒントを含みます。"
-ogImage: "/blog/blog-shots/examples/pico-multi-protocol/circuit.webp"
+ogImage: "/blog/blog-shots/examples/pico-multi-protocol/circuit-2026-12.webp"
 ---
 ## はじめに
 
-**Pico マルチプロトコルデモ**へようこそ！このチュートリアルでは、Raspberry Pi Pico (RP2040) を使用して、**シリアル**、**I2C**、**SPI**、**ADC** の複数のプロトコルを同時に通信する方法を学びます。これは、組み込み開発に必要な複数の主要スキルを統合した高度な例です。Velxio シミュレータで回路を構築し、コードを書き、各部分をステップバイステップで解説します。
+**Pico マルチプロトコルデモ**へようこそ！このチュートリアルでは、Raspberry Pi Pico (RP2040) を使用して、**シリアル**、**I2C**、**SPI**、**ADC** の複数のプロトコルで同時に通信する方法を学びます。これは、組み込み開発に必要な複数の主要スキルを統合した高度な例です。Velxio シミュレータで回路を構築し、コードを書き、各部分をステップバイステップで解説します。
 
-![Velxio シミュレータキャンバス上の pico-multi-protocol の回路図](/blog/blog-shots/examples/pico-multi-protocol/circuit.webp)
+![Velxio シミュレータキャンバス上の pico-multi-protocol の回路図](/blog/blog-shots/examples/pico-multi-protocol/circuit-2026-12.webp)
 
 ## 回路の解説
 
-コンポーネントと配線を見てみましょう。この回路は、Raspberry Pi Pico (Nano RP2040 Connect) といくつかの周辺機器を使用しています。
+コンポーネントと配線を見てみましょう。この回路は、Raspberry Pi Pico といくつかの周辺機器、そして 1 本のジャンパ線を使用しています。
 
-- **青色 LED (led-i2c)**: 電流制限抵抗を介してピン **D12** (GP12) に接続。アノード (A) は D12 に、カソード (C) は GND に接続。
-- **黄色 LED (led-spi)**: 同様にピン **D7** (GP7) に接続。
-- **ポテンショメータ (pot-adc)**: 信号ピン (SIG) は **A0** (GP26) に接続。VCC は 3.3V に、GND は GND に接続。
-- **緑色 LED (led-gpio)**: ピン **D2** (GP2) に接続。
+- **DS3231 時計モジュール (rtc1)**: アドレス **0x68** の I2C リアルタイムクロック (RTC)。SDA は **GP4**（青色の線）に、SCL は **GP5**（オレンジ色の線）に接続。VCC は 3V3 に、GND は GND に接続。
+- **24C01 EEPROM (eeprom1)**: アドレス **0x50** の 128 バイトの I2C メモリ。時計と同じ 2 本の信号線を使い、SDA は GP4 に、SCL は GP5 に接続。VCC は 3V3 に、GND は GND に接続。アドレスピンの A0、A1、A2 は GND に接続され、アドレスが 0x50 に決まります。WP（書き込み保護）も GND に接続され、書き込みが可能になります。
+- **ポテンショメータ (pot-adc)**: 信号ピン (SIG) は紫色の線で **A0** (GP26) に接続。VCC は 3V3 に、GND は GND に接続。
+- **緑色 LED (led-gpio)**: アノード (A) は 220 Ω の抵抗を介して **GP25** に接続。緑色の線が GP25 と抵抗を、赤色の線が抵抗とアノードをつなぎます。GP25 は Pico の内蔵 LED のピンで、キャンバスでは USB コネクタの位置から線が出ています。カソード (C) は GND に接続。
+- **ループバック用ジャンパ線**: 短いオレンジ色の線が **GP19** (MOSI) と **GP16** (MISO) をつなぎ、SPI は自分が送信したデータを読み戻します。
 
-すべての LED は共通のグランドを共有しています。ポテンショメータは 3.3V レールから電源を供給されます。配線は簡単ですが、Pico の内蔵 I2C および SPI ペリフェラルを使用していることに注意してください（回路図には明示的に示されていませんが、コードはデフォルトのピンで利用可能であると想定しています）。
+すべての部品は共通のグランドを共有しています（黒色の線）。時計、EEPROM、ポテンショメータは 3V3 ピンから電源を供給されます（赤色の線）。配線は簡単です。I2C0 (GP4 と GP5) と SPI0 (GP16 と GP19) には Pico のデフォルトのピンを使っているため、コードでピンを指定する必要はありません。
 
 ## コードの解説
 
@@ -41,6 +42,12 @@ ogImage: "/blog/blog-shots/examples/pico-multi-protocol/circuit.webp"
 ### セットアップ
 
 ```cpp
+// Raspberry Pi Pico — Multi-Protocol Demo
+// Tests Serial, I2C, SPI, and ADC all together
+
+#include <Wire.h>
+#include <SPI.h>
+
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.begin(115200);
@@ -57,6 +64,7 @@ void setup() {
 ### 1. I2C スキャナ
 
 ```cpp
+  // ── 1. I2C Scanner ──
   Wire.begin();
   Serial.println("[I2C] Scanning bus...");
   int found = 0;
@@ -69,19 +77,21 @@ void setup() {
       Serial.println(addr, HEX);
     }
   }
-  Serial.print("  Total devices: "); Serial.println(found);
+  Serial.print("  Total devices: ");
+  Serial.println(found);
   Serial.println();
 ```
 
-これは、すべての可能な I2C アドレス (1-126) をスキャンし、応答があったものを報告します。シミュレータでは、**0x50** (EEPROM) や **0x68** (RTC) などのアドレスに仮想デバイスが表示される場合があります。
+これは、すべての可能な I2C アドレス (1-126) をスキャンし、応答があったものを報告します。この回路では、**0x50** (EEPROM) と **0x68** (RTC) の 2 つが見つかります。EEPROM は Velxio のカスタムチップで、コンパイルにはサインインが必要です。アカウントがない場合、見つかるのは 0x68 の時計だけで、次の EEPROM テストの結果も表示されません。
 
 ### 2. I2C EEPROM 読み書き
 
 ```cpp
+  // ── 2. I2C EEPROM R/W ──
   Serial.println("[I2C] EEPROM test at 0x50...");
   Wire.beginTransmission(0x50);
-  Wire.write(0x00); // register 0
-  Wire.write(0x42); // data
+  Wire.write(0x00);  // register 0
+  Wire.write(0x42);  // data
   Wire.endTransmission();
   delay(5);
 
@@ -98,12 +108,13 @@ void setup() {
   Serial.println();
 ```
 
-アドレス **0x50** の EEPROM のレジスタ 0 に値 **0x42** を書き込み、それを読み戻して検証します。これにより、基本的な I2C 読み書きをテストします。
+アドレス **0x50** の EEPROM のレジスタ 0 に値 **0x42** を書き込み、それを読み戻して検証します。2 つの値が一致すると、行の最後に **OK** と表示されます。これにより、基本的な I2C 読み書きをテストします。
 
 ### 3. I2C RTC
 
 ```cpp
-  Serial.println("[I2C] Reading DS1307 RTC at 0x68...");
+  // ── 3. I2C RTC ──
+  Serial.println("[I2C] Reading RTC at 0x68...");
   Wire.beginTransmission(0x68);
   Wire.write(0x00);
   Wire.endTransmission();
@@ -111,45 +122,52 @@ void setup() {
   if (Wire.available() >= 3) {
     byte sec = ((Wire.read() & 0x7F) >> 4) * 10 + (Wire.read() & 0x0F);
     byte min2 = Wire.read();
-    (void)sec; (void)min2;
+    (void)sec;
+    (void)min2;
     Serial.println("  RTC responded OK");
   }
   Serial.println();
 ```
 
-ここでは、アドレス **0x68** の DS1307 RTC から時刻レジスタを読み取ろうとします。コードは 3 バイト（秒、分、時）を読み取りますが、デバイスが応答したかどうかのみを確認します。
+ここでは、アドレス **0x68** の DS3231 時計から時刻レジスタを読み取ります。コードは 3 バイト（秒、分、時）を読み取りますが、デバイスが応答したかどうかのみを確認します。読み取った値は使わず、時刻も表示しません。
 
 ### 4. SPI ループバック
 
 ```cpp
+  // ── 4. SPI Loopback ──
   Serial.println("[SPI] Loopback test...");
   SPI.begin();
   SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
   byte tx = 0xAB;
   byte rx = SPI.transfer(tx);
-  Serial.print("  TX: 0x"); Serial.print(tx, HEX);
-  Serial.print("  RX: 0x"); Serial.println(rx, HEX);
+  Serial.print("  TX: 0x");
+  Serial.print(tx, HEX);
+  Serial.print("  RX: 0x");
+  Serial.println(rx, HEX);
   SPI.endTransaction();
   Serial.println();
 ```
 
-これは単純な SPI ループバックを実行します。**0xAB** を送信し、受信した値を読み戻します。シミュレータでは、MISO と MOSI が外部で接続されていないため、受信値は 0xFF または他の値になる可能性があります。これにより、SPI ハードウェアをテストします。
+これは単純な SPI ループバックを実行します。**0xAB** を送信し、受信した値を読み戻します。短いオレンジ色の線が MOSI (GP19) と MISO (GP16) をつないでいるため、バイトはそのまま戻り、モニタには `TX: 0xAB  RX: 0xAB` と表示されます。これにより、SPI ハードウェアをテストします。
 
 ### 5. ADC
 
 ```cpp
+  // ── 5. ADC ──
   Serial.println("[ADC] Reading analog channels...");
   analogReadResolution(12);
   int a0 = analogRead(A0);
-  Serial.print("  A0 (GP26): "); Serial.println(a0);
+  Serial.print("  A0 (GP26): ");
+  Serial.println(a0);
   Serial.println();
 ```
 
-ADC の解像度を **12 ビット** に設定し、**A0** (GP26) から値を読み取ります。ポテンショメータのワイパー電圧が読み取られ、0 から 4095 の間の値が得られます。
+ADC の解像度を **12 ビット** に設定し、**A0** (GP26) から値を読み取ります。ポテンショメータのワイパー電圧が読み取られ、0 から 4095 の間の値が得られます。つまみは最初いちばん低い位置にあるため、1 回目の実行では 0 と表示されます。シミュレーションの実行中につまみを回し、停止してからもう一度実行すると、別の値が表示されます。プログラムが値を読み取るのは、`setup()` の中で 1 回だけです。
 
 ### 6. GPIO 点滅
 
 ```cpp
+  // ── 6. GPIO ──
   Serial.println("[GPIO] Blinking LED...");
   for (int i = 0; i < 3; i++) {
     digitalWrite(LED_BUILTIN, HIGH);
@@ -164,7 +182,7 @@ ADC の解像度を **12 ビット** に設定し、**A0** (GP26) から値を�
 }
 ```
 
-最後に、内蔵 LED を 3 回点滅させて、セットアップが完了したことを示します。
+最後に、内蔵 LED を 3 回点滅させて、セットアップが完了したことを示します。緑色 LED も同じピン GP25 に接続されているため、一緒に点滅します。
 
 ### ループ
 
@@ -193,10 +211,11 @@ void loop() {
 
 ## よくある落とし穴とデバッグのヒント
 
-- **I2C プルアップ抵抗**: Pico には内部プルアップがありますが、長い配線には外部プルアップが必要な場合があります。シミュレータでは自動的に処理されます。
-- **SPI ループバック**: 物理的なループバックがない場合、受信データはゴミになる可能性があります。実際のループバックテストには、MOSI と MISO の間にジャンパ線を使用してください。
+- **I2C プルアップ抵抗**: 実際の回路では SDA と SCL にプルアップ抵抗が必要ですが、Pico の内部プルアップは弱めです。DS3231 モジュールにはプルアップ抵抗が付いていますが、単体の 24C01 には付いていません。そのようなモジュールがバスにない場合は、それぞれの線と 3.3 V の間に約 4.7 kΩ の抵抗を追加してください。Velxio では、抵抗を描かなくてもバスは動作します。
+- **SPI ループバック**: RX が 0xAB にならない場合は、GP19 (MOSI) と GP16 (MISO) の間の線を確認してください。この線がないと、シミュレータでは 0xFF が読み取られ、実際のボードでは意味のない値になります。
 - **ADC ノイズ**: ポテンショメータはノイズが発生する可能性があります。ワイパーとグランドの間にコンデンサを追加すると効果的です。
 - **シリアルボーレートの不一致**: シリアルモニタが **115200 ボー** に設定されていることを確認してください。
+- **実際の Pico での外付け LED**: 実際の Pico では、GP25 は両側のピンに出ておらず、内蔵 LED だけを駆動します。ブレッドボードで組む場合は、緑色 LED を GP15 などの空いているピンに接続し、コードの `LED_BUILTIN` をその番号に置き換えてください。
 
 ## 推奨拡張機能
 

@@ -15,24 +15,25 @@ tags:
   - multi-protocolo
   - arduino
 description: "Un tutorial completo que demuestra Serial, I2C, SPI y ADC en la Raspberry Pi Pico usando el simulador Velxio. Incluye recorrido del circuito, análisis de código y consejos de depuración."
-ogImage: "/blog/blog-shots/examples/pico-multi-protocol/circuit.webp"
+ogImage: "/blog/blog-shots/examples/pico-multi-protocol/circuit-2026-12.webp"
 ---
 ## Introducción
 
 ¡Bienvenido a la **Demo Multi-Protocolo Pico**! En este tutorial, exploraremos cómo usar la Raspberry Pi Pico (RP2040) para comunicarse a través de múltiples protocolos simultáneamente: **Serial**, **I2C**, **SPI** y **ADC**. Este es un ejemplo avanzado que reúne varias habilidades clave para el desarrollo embebido. Construiremos el circuito en el simulador Velxio, escribiremos el código y repasaremos cada parte paso a paso.
 
-![Diagrama del circuito pico-multi-protocolo en el lienzo del simulador Velxio](/blog/blog-shots/examples/pico-multi-protocol/circuit.webp)
+![Diagrama del circuito pico-multi-protocolo en el lienzo del simulador Velxio](/blog/blog-shots/examples/pico-multi-protocol/circuit-2026-12.webp)
 
 ## Recorrido del Circuito
 
-Veamos los componentes y el cableado. El circuito utiliza una Raspberry Pi Pico (Nano RP2040 Connect) y varios periféricos:
+Veamos los componentes y el cableado. El circuito utiliza una Raspberry Pi Pico, varios periféricos y un cable puente:
 
-- **LED azul (led-i2c)**: Conectado al pin **D12** (GP12) a través de una resistencia limitadora de corriente. El ánodo (A) se conecta a D12, el cátodo (C) a GND.
-- **LED amarillo (led-spi)**: Conectado al pin **D7** (GP7) de manera similar.
-- **Potenciómetro (pot-adc)**: El pin de señal (SIG) se conecta a **A0** (GP26). VCC va a 3.3V, GND a GND.
-- **LED verde (led-gpio)**: Conectado al pin **D2** (GP2).
+- **Módulo de reloj DS3231 (rtc1)**: Un reloj de tiempo real (RTC) I2C en la dirección **0x68**. SDA se conecta a **GP4** (cable azul) y SCL a **GP5** (cable naranja). VCC va a 3V3, GND a GND.
+- **EEPROM 24C01 (eeprom1)**: Una memoria I2C de 128 bytes en la dirección **0x50**. Comparte las dos líneas con el reloj: SDA en GP4 y SCL en GP5. VCC va a 3V3, GND a GND. Los pines de dirección A0, A1 y A2 van a GND, lo que fija la dirección en 0x50. WP (protección contra escritura) también va a GND, lo que permite escribir.
+- **Potenciómetro (pot-adc)**: El pin de señal (SIG) se conecta a **A0** (GP26) con el cable morado. VCC va a 3V3, GND a GND.
+- **LED verde (led-gpio)**: El ánodo (A) se conecta a **GP25** a través de una resistencia de 220 Ω: el cable verde va de GP25 a la resistencia, y uno rojo, de la resistencia al ánodo. GP25 es el pin del LED integrado de la Pico; en el lienzo, su cable sale del conector USB. El cátodo (C) va a GND.
+- **Cable puente**: Un cable naranja corto une **GP19** (MOSI) con **GP16** (MISO), así que el puerto SPI lee lo mismo que envía.
 
-Todos los LEDs comparten una tierra común. El potenciómetro se alimenta desde el rail de 3.3V. El cableado es sencillo, pero ten en cuenta que estamos usando los periféricos I2C y SPI integrados de la Pico (aunque no se muestren explícitamente en el esquema, el código asume que están disponibles en los pines predeterminados).
+Todos los componentes comparten una tierra común (cables negros). El reloj, la EEPROM y el potenciómetro se alimentan desde el pin 3V3 (cables rojos). El cableado es sencillo: usa los pines predeterminados de la Pico para I2C0 (GP4 y GP5) y SPI0 (GP16 y GP19), por lo que el código no tiene que nombrarlos.
 
 ## Análisis del Código
 
@@ -41,6 +42,12 @@ El código está escrito en Arduino C++ y utiliza las librerías `Wire` y `SPI`.
 ### Configuración
 
 ```cpp
+// Raspberry Pi Pico — Multi-Protocol Demo
+// Tests Serial, I2C, SPI, and ADC all together
+
+#include <Wire.h>
+#include <SPI.h>
+
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.begin(115200);
@@ -57,31 +64,34 @@ Comenzamos inicializando el LED integrado y el Serial a **115200 baudios**. La p
 ### 1. Escáner I2C
 
 ```cpp
+  // ── 1. I2C Scanner ──
   Wire.begin();
-  Serial.println("[I2C] Escaneando bus...");
+  Serial.println("[I2C] Scanning bus...");
   int found = 0;
   for (byte addr = 1; addr < 127; addr++) {
     Wire.beginTransmission(addr);
     if (Wire.endTransmission() == 0) {
       found++;
-      Serial.print("  Dispositivo encontrado en 0x");
+      Serial.print("  Found device at 0x");
       if (addr < 16) Serial.print('0');
       Serial.println(addr, HEX);
     }
   }
-  Serial.print("  Total de dispositivos: "); Serial.println(found);
+  Serial.print("  Total devices: ");
+  Serial.println(found);
   Serial.println();
 ```
 
-Esto escanea todas las direcciones I2C posibles (1-126) e informa de aquellas que responden. En el simulador, es posible que veas dispositivos virtuales en direcciones como **0x50** (EEPROM) y **0x68** (RTC).
+Esto escanea todas las direcciones I2C posibles (1-126) e informa de aquellas que responden. En este circuito encuentra dos: **0x50** (EEPROM) y **0x68** (RTC). La EEPROM es un chip personalizado de Velxio y para compilarlo hay que iniciar sesión: sin una cuenta, el escáner solo encuentra el reloj en 0x68 y la prueba de la EEPROM no muestra ningún resultado.
 
 ### 2. Lectura/Escritura EEPROM I2C
 
 ```cpp
-  Serial.println("[I2C] Prueba de EEPROM en 0x50...");
+  // ── 2. I2C EEPROM R/W ──
+  Serial.println("[I2C] EEPROM test at 0x50...");
   Wire.beginTransmission(0x50);
-  Wire.write(0x00); // registro 0
-  Wire.write(0x42); // dato
+  Wire.write(0x00);  // register 0
+  Wire.write(0x42);  // data
   Wire.endTransmission();
   delay(5);
 
@@ -91,19 +101,20 @@ Esto escanea todas las direcciones I2C posibles (1-126) e informa de aquellas qu
   Wire.requestFrom(0x50, 1);
   if (Wire.available()) {
     byte val = Wire.read();
-    Serial.print("  Escrito 0x42, Leído 0x");
+    Serial.print("  Wrote 0x42, Read 0x");
     Serial.print(val, HEX);
-    Serial.println(val == 0x42 ? " — OK" : " — FALLO");
+    Serial.println(val == 0x42 ? " — OK" : " — FAIL");
   }
   Serial.println();
 ```
 
-Escribimos el valor **0x42** en el registro 0 de la EEPROM en la dirección **0x50**, luego lo leemos de vuelta para verificar. Esto prueba la lectura/escritura básica de I2C.
+Escribimos el valor **0x42** en el registro 0 de la EEPROM en la dirección **0x50**, luego lo leemos de vuelta para verificar. Si los dos valores coinciden, la línea termina en **OK**. Esto prueba la lectura/escritura básica de I2C.
 
 ### 3. RTC I2C
 
 ```cpp
-  Serial.println("[I2C] Leyendo RTC DS1307 en 0x68...");
+  // ── 3. I2C RTC ──
+  Serial.println("[I2C] Reading RTC at 0x68...");
   Wire.beginTransmission(0x68);
   Wire.write(0x00);
   Wire.endTransmission();
@@ -111,60 +122,67 @@ Escribimos el valor **0x42** en el registro 0 de la EEPROM en la dirección **0x
   if (Wire.available() >= 3) {
     byte sec = ((Wire.read() & 0x7F) >> 4) * 10 + (Wire.read() & 0x0F);
     byte min2 = Wire.read();
-    (void)sec; (void)min2;
-    Serial.println("  RTC respondió OK");
+    (void)sec;
+    (void)min2;
+    Serial.println("  RTC responded OK");
   }
   Serial.println();
 ```
 
-Aquí intentamos leer los registros de hora de un RTC DS1307 en la dirección **0x68**. El código lee tres bytes (segundos, minutos, horas) pero solo verifica si el dispositivo respondió.
+Aquí leemos los registros de hora del reloj DS3231 en la dirección **0x68**. El código lee tres bytes (segundos, minutos, horas) pero solo verifica si el dispositivo respondió: descarta los valores y no muestra la hora.
 
 ### 4. Bucle de Retorno SPI
 
 ```cpp
-  Serial.println("[SPI] Prueba de bucle de retorno...");
+  // ── 4. SPI Loopback ──
+  Serial.println("[SPI] Loopback test...");
   SPI.begin();
   SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
   byte tx = 0xAB;
   byte rx = SPI.transfer(tx);
-  Serial.print("  TX: 0x"); Serial.print(tx, HEX);
-  Serial.print("  RX: 0x"); Serial.println(rx, HEX);
+  Serial.print("  TX: 0x");
+  Serial.print(tx, HEX);
+  Serial.print("  RX: 0x");
+  Serial.println(rx, HEX);
   SPI.endTransaction();
   Serial.println();
 ```
 
-Esto realiza un simple bucle de retorno SPI: envía **0xAB** y lee lo que se recibe. En el simulador, MISO y MOSI no están conectados externamente, por lo que el valor recibido podría ser 0xFF u otro. Esto prueba el hardware SPI.
+Esto realiza un simple bucle de retorno SPI: envía **0xAB** y lee lo que se recibe. El cable naranja corto une MOSI (GP19) con MISO (GP16), así que el byte vuelve sin cambios y el monitor muestra `TX: 0xAB  RX: 0xAB`. Esto prueba el hardware SPI.
 
 ### 5. ADC
 
 ```cpp
-  Serial.println("[ADC] Leyendo canales analógicos...");
+  // ── 5. ADC ──
+  Serial.println("[ADC] Reading analog channels...");
   analogReadResolution(12);
   int a0 = analogRead(A0);
-  Serial.print("  A0 (GP26): "); Serial.println(a0);
+  Serial.print("  A0 (GP26): ");
+  Serial.println(a0);
   Serial.println();
 ```
 
-Configuramos la resolución del ADC a **12 bits** y leemos el valor de **A0** (GP26). Se lee el voltaje del cursor del potenciómetro, dando un valor entre 0 y 4095.
+Configuramos la resolución del ADC a **12 bits** y leemos el valor de **A0** (GP26). Se lee el voltaje del cursor del potenciómetro, dando un valor entre 0 y 4095. El potenciómetro empieza en su posición más baja, así que la primera ejecución muestra 0. Gíralo con la simulación en marcha, detenla y vuelve a ejecutarla para ver otro valor: el programa lo lee una sola vez, en `setup()`.
 
 ### 6. Parpadeo GPIO
 
 ```cpp
-  Serial.println("[GPIO] Parpadeando LED...");
+  // ── 6. GPIO ──
+  Serial.println("[GPIO] Blinking LED...");
   for (int i = 0; i < 3; i++) {
     digitalWrite(LED_BUILTIN, HIGH);
     delay(200);
     digitalWrite(LED_BUILTIN, LOW);
     delay(200);
   }
-  Serial.println("  3 parpadeos completados");
+  Serial.println("  3 blinks done");
   Serial.println();
 
-  Serial.println("=== Todas las pruebas de protocolo completadas ===");
+  Serial.println("=== All protocol tests complete ===");
 }
 ```
 
-Finalmente, hacemos parpadear el LED integrado tres veces para indicar que la configuración está completa.
+Finalmente, hacemos parpadear el LED integrado tres veces para indicar que la configuración está completa. El LED verde está conectado al mismo pin, GP25, así que parpadea a la vez.
 
 ### Bucle Principal
 
@@ -193,10 +211,11 @@ El bucle imprime un mensaje de latido cada **3 segundos** para mostrar que el pr
 
 ## Errores Comunes y Consejos de Depuración
 
-- **Resistencias pull-up I2C**: La Pico tiene pull-ups internos, pero pueden ser necesarios externos para cables más largos. En el simulador, esto se maneja automáticamente.
-- **Bucle de retorno SPI**: Sin un bucle de retorno físico, los datos recibidos pueden ser basura. Usa un cable puente entre MOSI y MISO para una prueba de bucle de retorno real.
+- **Resistencias pull-up I2C**: En un circuito real, SDA y SCL necesitan resistencias pull-up, y las internas de la Pico son débiles. Los módulos DS3231 ya traen las suyas; una 24C01 suelta, no. Si no hay un módulo así en el bus, añade una resistencia de unos 4,7 kΩ de cada línea a 3,3 V. En Velxio el bus funciona sin dibujarlas.
+- **Bucle de retorno SPI**: Si RX no es 0xAB, revisa el cable entre GP19 (MOSI) y GP16 (MISO). Sin él, el simulador lee 0xFF, y en una placa real el valor no significa nada.
 - **Ruido del ADC**: Los potenciómetros pueden ser ruidosos; añadir un condensador entre el cursor y tierra ayuda.
 - **Desajuste de velocidad en baudios del Serial**: Asegúrate de que tu Monitor Serie esté configurado a **115200 baudios**.
+- **LED externo en una Pico real**: En una Pico real, GP25 no está en las filas de pines; solo controla el LED integrado. En una protoboard, conecta el LED verde a un pin libre como GP15 y usa ese número en lugar de `LED_BUILTIN` en el código.
 
 ## Extensiones Sugeridas
 

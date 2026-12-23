@@ -11,40 +11,47 @@ tags:
   - 扫描仪
   - arduino
   - 通信
-  - led
   - 仿真
 description: "一份使用 Velxio 在 Raspberry Pi Pico 上创建 I2C 扫描仪的分步指南。包含电路接线、代码详解和调试技巧。"
-ogImage: "/blog/blog-shots/examples/pico-i2c-scanner/circuit.webp"
+ogImage: "/blog/blog-shots/examples/pico-i2c-scanner/circuit-2026-12.webp"
 ---
 ## 简介
 
 I2C（集成电路间总线）是一种流行的通信协议，它仅需两根线（SDA 数据线和 SCL 时钟线）就能让微控制器与传感器、显示屏及其他外设通信。但在原型开发时，你往往不知道新 I2C 设备的确切地址。这时 I2C 扫描仪就派上用场了——它会探测总线上所有可能的地址，并报告哪些设备有响应。
 
-在本教程中，我们将使用 **Velxio** 在线仿真器为 **Raspberry Pi Pico** 构建一个 I2C 扫描仪。你将学习如何连接一个包含两个指示灯的简单电路，用 Arduino C++ 编写扫描代码，并解读结果。无需硬件，只需浏览器！
+在本教程中，我们将使用 **Velxio** 在线仿真器为 **Raspberry Pi Pico** 构建一个 I2C 扫描仪。你将学习如何把两个 I2C 设备接到同一条总线上，用 Arduino C++ 编写扫描代码，并解读结果。无需硬件，只需浏览器！
 
-![Velxio 仿真器画布上的 pico-i2c-scanner 电路图](/blog/blog-shots/examples/pico-i2c-scanner/circuit.webp)
+![Velxio 仿真器画布上的 pico-i2c-scanner 电路图](/blog/blog-shots/examples/pico-i2c-scanner/circuit-2026-12.webp)
 
 ## 电路详解
 
-我们的电路虽简单但富有启发性。我们将使用两个 LED 在扫描过程中提供视觉反馈：
+我们的电路虽简单但富有启发性。扫描仪需要有设备可找，所以两个设备共用一条 I2C 总线：
 
-- **蓝色 LED（led-scan）**：通过限流电阻（集成在 LED 元件内部）连接到 **GP12**（Pico 的 D12 引脚）。其阳极（A）接 GP12，阴极（C）接地。每次扫描仪在 I2C 总线上发送起始条件时，该 LED 会闪烁。
-- **绿色 LED（led-found）**：连接到 **GP10**（D10 引脚）。阳极接 GP10，阴极接地。当扫描过程中发现设备时，该 LED 会亮起。
+- **DS3231 时钟（rtc1）**：一个提供日期和时间的实时时钟模块。它的 I2C 地址始终是 **0x68**。
+- **24C01 EEPROM（eeprom1）**：一块 128 字节的存储器，断电后数据仍会保留。它的地址引脚 A0、A1 和 A2 都接到 GND，因此地址为 **0x50**。WP（写保护）也接到 GND，所以允许写入。
 
-两个 LED 共享 Pico 的 GND.1 引脚作为公共接地。I2C 总线本身使用默认引脚：**SDA = GP4** 和 **SCL = GP5**。无需外部上拉电阻，因为 Wire 库会启用 Pico 的内部上拉。
+两个设备接到 Pico 上相同的四个引脚：
+
+- **蓝色导线（SDA）**：从 **GP4** 到每个设备的 SDA 引脚，传输数据。
+- **橙色导线（SCL）**：从 **GP5** 到每个设备的 SCL 引脚，传输时钟信号。
+- **红色导线（电源）**：从 **3V3** 到每个设备的 VCC 引脚。
+- **黑色导线（接地）**：从 **GND.1** 到每个设备的 GND 引脚。另外四根把 A0、A1、A2 和 WP 接到 EEPROM 的 GND 引脚。
+
+GP4 和 GP5 是 Pico 默认的 I2C 引脚，所以代码中不必指定。I2C 线路还需要上拉电阻，不过在 Velxio 中不画出来，总线也能工作。在真实硬件上，DS3231 模块自带 SDA 和 SCL 的上拉电阻，EEPROM 接在同样的导线上，因此也共用这些电阻。如果不用这个模块、单独使用 24C01，则需要约 4.7kΩ 的外部电阻。
 
 要在 Velxio 中构建此电路：
 1. 从画布工具栏打开 **元件选择器**。
    ![Velxio 元件选择器模态框，按类别浏览零件](/blog/blog-shots/static/component-picker.webp)
 2. 添加一块 Raspberry Pi Pico 开发板。
-3. 从“输出”类别中添加两个 LED（蓝色和绿色）。
-4. 按如下方式接线：GP12 → 蓝色 LED 阳极，GP10 → 绿色 LED 阳极，两个阴极 → GND。
-5. 使用 **画布工具栏** 缩放并整齐排列元件。
+3. 搜索 `DS3231`，添加 **DS3231 RTC**。
+4. 添加一个 **Custom Chip**，在打开的芯片库中选择 **24C01 EEPROM (128 B)**。
+5. 按如下方式接线：GP4 → 两个 SDA 引脚，GP5 → 两个 SCL 引脚，3V3 → 两个 VCC 引脚，GND → 两个 GND 引脚。然后把 EEPROM 的 A0、A1、A2 和 WP 接到它自己的 GND。
+6. 使用 **画布工具栏** 缩放并整齐排列元件。
    ![Velxio 仿真视口上方的画布工具栏](/blog/blog-shots/static/canvas-toolbar.webp)
 
 ## 代码详解
 
-现在让我们深入代码。在 Velxio 中打开代码编辑器，粘贴以下草图：
+现在让我们深入代码。在 Velxio 中打开代码编辑器，粘贴以下代码：
 
 ```cpp
 // Raspberry Pi Pico — I2C Scanner
@@ -79,7 +86,7 @@ void loop() {
       switch (addr) {
         case 0x48: Serial.print(" (Temperature sensor)"); break;
         case 0x50: Serial.print(" (EEPROM)"); break;
-        case 0x68: Serial.print(" (DS1307 RTC)"); break;
+        case 0x68: Serial.print(" (DS1307/DS3231 RTC)"); break;
         case 0x27: Serial.print(" (LCD backpack)"); break;
         case 0x3C: Serial.print(" (SSD1306 OLED)"); break;
         default: break;
@@ -99,31 +106,46 @@ void loop() {
 ### 工作原理
 
 - **`Wire.begin()`** 在默认引脚（GP4/GP5）上初始化 I2C 外设。在 Pico 上，这会设置 I2C0。
-- **`for` 循环** 遍历所有可能的 7 位地址，从 1 到 127。地址 0 保留用于通用呼叫，因此我们跳过它。
+- **`for` 循环** 遍历从 1 到 126（0x01 到 0x7E）的 7 位地址。地址 0 保留用于通用呼叫，因此我们跳过它。
 - 对于每个地址，我们调用 **`Wire.beginTransmission(addr)`**，然后调用 **`Wire.endTransmission()`**。`endTransmission()` 的返回值在设备应答时为 0，否则为非零错误代码。
-- 如果设备有响应，我们以十六进制格式打印其地址。代码还包含一个 **switch 语句**，用于标注一些常见地址（例如，SSD1306 OLED 显示屏的 0x3C）。
-- **GP12 上的蓝色 LED** 在每个扫描周期开始时切换状态（你可以在扫描循环周围添加 `digitalWrite(12, HIGH)` 和 `digitalWrite(12, LOW)` 以获得视觉反馈）。**GP10 上的绿色 LED** 在发现设备时亮起。
+- 如果设备有响应，我们以十六进制格式打印其地址。代码还包含一个 **switch 语句**，用于标注一些常见地址（例如，EEPROM 的 0x50）。标注只是根据地址作出的推测：DS1307 和 DS3231 都使用 0x68，所以代码把两个名称都打印出来。
+- 每次扫描结束时，代码会打印找到的设备数量，等待 5 秒（**`delay(5000)`**），然后重新开始。
 
-要编译并运行，请点击编辑器工具栏中的 **编译** 按钮。
+要编译并运行，请点击编辑器工具栏中的 **运行** 按钮。
 ![Velxio 编辑器工具栏，包含编译和运行控件](/blog/blog-shots/static/editor-toolbar.webp)
+
+随后串行监视器会显示以下内容，每 5 秒重新扫描一次：
+
+```text
+=== Pico I2C Scanner ===
+Default I2C0: SDA=GP4, SCL=GP5
+
+Scanning I2C bus...
+  Device found at 0x50 (EEPROM)
+  Device found at 0x68 (DS1307/DS3231 RTC)
+Scan complete. Found 2 device(s).
+```
+
+这里的 EEPROM 是自定义芯片，登录后 Velxio 才会编译这类芯片：没有账户时，扫描仪只会列出 0x68 处的时钟。
 
 ## 关键概念
 
 - **I2C 协议**：一种多主多从、分组交换、单端串行通信总线。每个设备都有唯一的地址。
 - **Wire 库**：Arduino 内置的 I2C 通信库。在 Pico 上，默认使用 I2C0。
 - **上拉电阻**：I2C 线路需要上拉电阻连接到 VCC。Pico 具有可启用的内部上拉，但为了与多个设备可靠工作，建议使用外部 4.7kΩ 电阻。
-- **寻址**：7 位地址范围从 0x01 到 0x7F（127）。某些地址是保留的（例如，0x00 用于通用呼叫）。
+- **寻址**：7 位地址范围从 0x00 到 0x7F（127）。某些地址是保留的（例如，0x00 用于通用呼叫）。
 
 ## 常见陷阱与调试技巧
 
-- **未发现任何设备？** 检查 I2C 设备是否已通电并正确连接。在仿真中，确保已向电路添加虚拟 I2C 外设（如 OLED 或温度传感器）。
+- **未发现任何设备？** 检查两个设备的接线：VCC 接 3V3，GND 接 GND，SDA 接 GP4，SCL 接 GP5。SDA 和 SCL 很容易接反。
+- **只找到一个设备？** 在 Velxio 中，请先登录，这样 EEPROM 才能编译，然后重新运行。在真实硬件上，检查缺失设备的接线，并始终把 A0、A1 和 A2 接到 GND 或 3V3，不要让它们悬空。
 - **引脚错误？** Pico 的默认 I2C0 引脚是 GP4（SDA）和 GP5（SCL）。如果使用不同引脚，请在 `Wire.begin()` 之前调用 `Wire.setSDA(pin)` 和 `Wire.setSCL(pin)`。
 - **串行监视器无输出？** 确保波特率匹配（我们的代码中为 115200）。在 Velxio 中，从工具栏打开串行监视器。
-- **LED 不闪烁？** 检查接线：阳极接 GPIO，阴极接 GND。同时检查是否在 `setup()` 中使用 `pinMode(12, OUTPUT)` 和 `pinMode(10, OUTPUT)` 将引脚设置为输出模式。
 
 ## 建议扩展
 
-- **添加真实 I2C 设备**：在画布上放置一个 SSD1306 OLED 或 BMP280 传感器，观察扫描仪检测到它。
+- **添加第三个设备**：在画布上放置一个 SSD1306 OLED（4 引脚版本）或 BMP280 传感器，像另外两个设备一样接好 SDA、SCL、VCC 和 GND，观察扫描仪检测到它。
+- **更改 EEPROM 的地址**：把 A0 的导线从 GND 移到 3V3，然后重新运行。现在 EEPROM 在 0x51 响应，而且没有标注，因为 `switch` 只认识 0x50。
 - **扫描多个总线**：Pico 有两个 I2C 外设（I2C0 和 I2C1）。修改代码以扫描两者。
 - **在 LCD 上显示结果**：不使用串行输出，而是在 16x2 LCD 上显示找到的地址。
 - **自动检测并配置**：一旦知道设备地址，自动初始化其库。
