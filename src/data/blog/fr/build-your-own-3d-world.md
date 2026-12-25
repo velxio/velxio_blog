@@ -194,7 +194,7 @@ Vous n'êtes pas obligé d'écrire `world.html` vous-même. La barre du monde pr
 
 ## Ce qu'il faut garder en tête
 
-- **Les cartes qui pilotent un monde** sont celles que Velxio émule dans votre navigateur : les cartes Arduino AVR, la Raspberry Pi Pico et la famille ESP32. Sur un STM32, un Raspberry Pi sous Linux ou un ESP32 sur l'émulateur côté serveur, rien ne bouge dans le monde.
+- **Les cartes qui pilotent un monde** sont celles que Velxio émule dans votre navigateur : les cartes Arduino AVR, la Raspberry Pi Pico, la famille ESP32 et les cartes STM32. Sur un Raspberry Pi sous Linux ou un ESP32 sur l'émulateur côté serveur, rien ne bouge dans le monde.
 - **La 3D nécessite WebGL.** Sans cela, le monde bascule sur la vue 2D.
 - **La physique est volontairement simple :** les roues ne patinent pas, les capteurs n'ont pas de bruit, les collisions poussent un robot sans rebond, et le bras bouge ses articulations mais ne peut pas porter d'objets.
 - **Le son, le toucher, les boutons rotatifs et les interrupteurs** ne font pas encore partie d'un monde.

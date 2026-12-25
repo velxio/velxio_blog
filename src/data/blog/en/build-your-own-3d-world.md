@@ -194,7 +194,7 @@ You do not have to write `world.html` yourself. The World's bar has two ways to 
 
 ## What to keep in mind
 
-- **The boards that drive a World** are the ones Velxio emulates in your browser: the Arduino AVR boards, the Raspberry Pi Pico and the ESP32 family. On an STM32, a Raspberry Pi running Linux, or an ESP32 on the server-side emulator, nothing in the World moves.
+- **The boards that drive a World** are the ones Velxio emulates in your browser: the Arduino AVR boards, the Raspberry Pi Pico, the ESP32 family and the STM32 boards. On a Raspberry Pi running Linux, or an ESP32 on the server-side emulator, nothing in the World moves.
 - **3D needs WebGL.** Without it, the World falls back to the 2D view.
 - **The physics is simple on purpose:** wheels do not slip, sensors have no noise, collisions push a robot out without a bounce, and the arm moves its joints but cannot carry things.
 - **Sound, touch, knobs and switches** are not part of a World yet.

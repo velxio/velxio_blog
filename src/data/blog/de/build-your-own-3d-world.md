@@ -194,7 +194,7 @@ Du musst `world.html` nicht selbst schreiben. Die Leiste der Welt bietet zwei We
 
 ## Was du beachten solltest
 
-- **Die Boards, die eine Welt antreiben,** sind die, die Velxio in deinem Browser emuliert: die Arduino-AVR-Boards, der Raspberry Pi Pico und die ESP32-Familie. Auf einem STM32, einem Raspberry Pi mit Linux oder einem ESP32 auf dem serverseitigen Emulator bewegt sich in der Welt nichts.
+- **Die Boards, die eine Welt antreiben,** sind die, die Velxio in deinem Browser emuliert: die Arduino-AVR-Boards, der Raspberry Pi Pico, die ESP32-Familie und die STM32-Boards. Auf einem Raspberry Pi mit Linux oder einem ESP32 auf dem serverseitigen Emulator bewegt sich in der Welt nichts.
 - **3D braucht WebGL.** Ohne WebGL fällt die Welt auf die 2D-Ansicht zurück.
 - **Die Physik ist bewusst einfach:** Räder rutschen nicht, Sensoren haben kein Rauschen, Kollisionen schieben einen Roboter heraus, ohne dass er abprallt, und der Arm bewegt seine Gelenke, kann aber nichts tragen.
 - **Ton, Berührung, Drehregler und Schalter** sind noch nicht Teil einer Welt.

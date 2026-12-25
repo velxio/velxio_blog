@@ -194,7 +194,7 @@ Non devi scrivere `world.html` da solo. La barra del mondo ha due modi per farlo
 
 ## Cosa tenere a mente
 
-- **Le schede che pilotano un mondo** sono quelle che Velxio emula nel tuo browser: le schede Arduino AVR, il Raspberry Pi Pico e la famiglia ESP32. Su un STM32, su un Raspberry Pi con Linux o su un ESP32 sull'emulatore lato server, nulla nel mondo si muove.
+- **Le schede che pilotano un mondo** sono quelle che Velxio emula nel tuo browser: le schede Arduino AVR, il Raspberry Pi Pico, la famiglia ESP32 e le schede STM32. Su un Raspberry Pi con Linux o su un ESP32 sull'emulatore lato server, nulla nel mondo si muove.
 - **Il 3D richiede WebGL.** Senza di esso, il mondo ripiega sulla vista 2D.
 - **La fisica è semplice di proposito:** le ruote non slittano, i sensori non hanno rumore, le collisioni spingono un robot fuori senza rimbalzo, e il braccio muove le sue articolazioni ma non può trasportare oggetti.
 - **Suono, tocco, manopole e interruttori** non fanno ancora parte di un mondo.

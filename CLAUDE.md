@@ -176,9 +176,9 @@ in Markdown; styles live in `src/styles/global.css`):
 `<example-id>` is the gallery example's id (the last URL segment on
 `velxio.dev/examples/<id>`). The iframe shows a poster and does nothing
 until the reader clicks Run — cheap to include several per post. Only
-embed examples that run in-browser (AVR, RP2040/Pico, ESP32); STM32,
-Raspberry Pi 3/4/5, ESP32-CAM and MicroPython/ESP-IDF examples render an
-"Open in Velxio" card instead of running inline, which reads poorly in a
+embed Arduino examples on an AVR, RP2040/Pico or ESP32 board; STM32 (a paid
+board), Raspberry Pi 3/4/5, ESP32-CAM and MicroPython/ESP-IDF examples render
+an "Open in Velxio" card instead of running inline, which reads poorly in a
 tutorial. URLs are locale-independent — the same snippet survives
 translation untouched (the pipeline keeps URLs identical by contract).
 

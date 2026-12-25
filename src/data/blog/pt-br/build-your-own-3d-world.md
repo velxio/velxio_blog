@@ -194,7 +194,7 @@ Você não precisa escrever o `world.html` sozinho. A barra do Mundo tem duas fo
 
 ## O que ter em mente
 
-- **As placas que movem um Mundo** são as que o Velxio emula no seu navegador: as placas Arduino AVR, a Raspberry Pi Pico e a família ESP32. Em um STM32, em uma Raspberry Pi rodando Linux ou em um ESP32 no emulador do lado do servidor, nada no Mundo se move.
+- **As placas que movem um Mundo** são as que o Velxio emula no seu navegador: as placas Arduino AVR, a Raspberry Pi Pico, a família ESP32 e as placas STM32. Em uma Raspberry Pi rodando Linux ou em um ESP32 no emulador do lado do servidor, nada no Mundo se move.
 - **3D precisa de WebGL.** Sem ele, o Mundo recorre à visualização 2D.
 - **A física é simples de propósito:** as rodas não derrapam, os sensores não têm ruído, as colisões empurram um robô para fora sem quicar, e o braço move suas juntas mas não consegue carregar coisas.
 - **Som, toque, botões giratórios e interruptores** ainda não fazem parte de um Mundo.

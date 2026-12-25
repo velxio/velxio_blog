@@ -194,7 +194,7 @@ velxio.on('reset', () => { /* the firmware restarted: put the world back */ });
 
 ## 需要注意的事项
 
-- **驱动世界的开发板**是 Velxio 在你的浏览器中仿真的那些：Arduino AVR 开发板、Raspberry Pi Pico 和 ESP32 系列。在 STM32、运行 Linux 的 Raspberry Pi，或服务器端仿真器上的 ESP32 上，世界中的任何东西都不会移动。
+- **驱动世界的开发板**是 Velxio 在你的浏览器中仿真的那些：Arduino AVR 开发板、Raspberry Pi Pico、ESP32 系列和 STM32 开发板。在运行 Linux 的 Raspberry Pi，或服务器端仿真器上的 ESP32 上，世界中的任何东西都不会移动。
 - **3D 需要 WebGL。** 没有它，世界会回退到 2D 视图。
 - **物理是刻意简化的：** 轮子不会打滑，传感器没有噪声，碰撞会将机器人推出而不会反弹，机械臂会移动关节但无法搬运物体。
 - **声音、触摸、旋钮和开关** 尚未成为世界的一部分。
