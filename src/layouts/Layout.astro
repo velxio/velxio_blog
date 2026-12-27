@@ -145,7 +145,16 @@ const structuredData = {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={authorNames} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <!-- Without max-image-preview:large, Google shows a thumbnail instead of
+         the large picture that Discover and the search results can use. -->
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      }
+    />
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
     <!-- hreflang alternates for i18n SEO -->
