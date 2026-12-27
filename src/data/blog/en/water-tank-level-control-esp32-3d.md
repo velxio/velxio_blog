@@ -139,7 +139,13 @@ Add an OLED screen on SDA 21 and SCL 22 that shows the water level in percent,
 a bar, and the word ALARM when the pump has stopped by itself.
 ```
 
-It adds the display, wires it, changes the sketch and runs it, and you can dry the well to test the new screen. Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It adds the display, wires it, changes the sketch and runs it, and you can dry the well to test the new screen.
+
+![Velxio after the request: the water tank in the 3D World with a small OLED screen beside the board, the circuit, and the assistant with the lines that the real board should print](/blog/blog-shots/projects/water-tank-3d/assistant.webp)
+
+The picture shows the answer to this request. The new screen is on the canvas and on the table of the World too, and the assistant made the pump stop to see the word ALARM on it.
+
+Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
 
 ## Try it next
 

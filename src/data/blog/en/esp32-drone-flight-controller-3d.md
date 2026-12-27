@@ -149,7 +149,13 @@ Change the mission: fly one lap at 90 cm, hover for five seconds
 in front of the last wall, then fly the second lap at 60 cm and land.
 ```
 
-It changes the sketch, compiles it and starts the flight. A crash costs you one press of **Reset drone**. Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It changes the sketch, compiles it and starts the flight. A crash costs you one press of **Reset drone**.
+
+![Velxio after the request: the quadcopter on its lower second lap in the 3D World, the serial monitor with heights near 0.60 m, and the assistant describing the new hovering state](/blog/blog-shots/projects/esp32-drone-3d/assistant.webp)
+
+The picture shows the answer to this request, with the drone on its second lap at 60 cm. The first build failed because two names in the sketch clashed, and the assistant found that and fixed it.
+
+Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
 
 ## Try it next
 

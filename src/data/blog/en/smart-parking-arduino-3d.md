@@ -134,7 +134,13 @@ Add a buzzer on pin A0 that gives two short beeps when the lot is full
 and a car is waiting at the barrier.
 ```
 
-It adds the part, wires it, changes the sketch and runs it. Then send four cars and listen. Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It adds the part, wires it, changes the sketch and runs it. Then send four cars and listen.
+
+![Velxio after the request: the car park in the 3D World with a buzzer on its breadboard, the circuit with a new wire on A0, and the assistant explaining how it tested the beeps](/blog/blog-shots/projects/smart-parking-3d/assistant.webp)
+
+The picture shows the answer to this request. The assistant filled the lot by setting the sensors, and checked that the buzzer went on and off.
+
+Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
 
 ## Try it next
 

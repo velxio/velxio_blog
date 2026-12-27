@@ -130,7 +130,13 @@ Teach Otto to dance: when something is 15 cm ahead, instead of backing away,
 it rolls its feet from side to side four times and then turns left.
 ```
 
-It edits the sketch, compiles it and starts the simulation, and you watch the new move in the World. Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It edits the sketch, compiles it and starts the simulation, and you watch the new move in the World.
+
+![Velxio after the request: Otto in the 3D World, its circuit, the serial monitor printing "four rolls of the feet, then left", and the assistant with its notes for the real board](/blog/blog-shots/projects/otto-biped-3d/assistant.webp)
+
+The picture shows the answer to this request. The assistant changed the sketch, ran it and watched Otto reach the box before it said that it was done.
+
+Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
 
 ## Try it next
 

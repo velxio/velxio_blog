@@ -129,16 +129,22 @@ The World works out the balance from the angles of the servos. A real servo is l
 
 Gaits are a good job for an assistant, because you can describe the movement and look at the result. The one in Velxio reads the sketch, changes it and runs it.
 
-1. Open the project and press **Run** once, so you have a version that works.
+1. Open the spider and press **Run** once, so you have a version that works.
 2. Open the assistant's panel in the editor and pick **Auto** in the message box.
 3. Write what you want, as you would tell a friend. For example:
 
 ```text
-Make the dog walk two sides of the square, then sit down for three seconds
-by folding its rear legs, stand up again and go on walking.
+Make the spider say hello before it starts to walk: lift the front right leg,
+wave it from side to side three times, put it down and then walk as before.
 ```
 
-It works on the sketch and starts the simulation again. If the dog falls, tell the assistant, and look at **Balance** together with it. Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It works on the sketch and starts the simulation again. If the robot loses its balance, tell the assistant what you see.
+
+![Velxio after the request: the spider walking in the 3D World with its balance triangle drawn, the circuit with its servos, and the assistant with the two lines that the real board should print](/blog/blog-shots/projects/walking-robots-3d/assistant.webp)
+
+The picture shows the answer to this request, once the spider has waved and walked away. The assistant wrote the greeting, ran it and checked that the robot started to walk after it.
+
+Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
 
 ## Try it next
 
