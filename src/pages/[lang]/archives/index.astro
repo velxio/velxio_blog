@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import postFilter from "@/utils/postFilter";
 import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -20,7 +21,7 @@ if (!SITE.showArchives) {
 }
 
 const locale = Astro.params.lang as Locale;
-const allPosts = await getCollection("blog", ({ data }) => !data.draft);
+const allPosts = await getCollection("blog", postFilter);
 const posts = allPosts.filter(p => getLocaleFromFilePath(p.filePath) === locale);
 const strings = t(locale);
 const months = strings.months;
