@@ -18,13 +18,15 @@ description: "Otto is a small printed robot that walks with four servos and legs
 
 <video src="/blog/blog-shots/projects/otto-biped-3d/stack.mp4" poster="/blog/blog-shots/projects/otto-biped-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, the 3D World: a small white biped with blue feet walks across a tiled floor, rolling from one foot to the other. Below, the same moment on the circuit: an ESP32, four servos whose horns swing, the battery pack with its 5 V converter and an HC-SR04" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Otto is a small 3D-printed robot with a big square head, and it's many people's first walking robot. When we set out to make it walk in Velxio, we liked how little it has to work with: four hobby servos and two legs that don't bend anywhere. You would expect a robot like that to shuffle on the spot. It walks across the room, stops in front of a box, backs up and turns.
+I've always liked robotics. What I could never find was a program that ran in the browser and let me model a robot in 3D together with its circuit, with an ESP32 or an Arduino inside. I'm David, and I make Velxio, a web app that simulates electronics. It could already run those boards, so one day the question became why the robot wasn't there too. That's how its 3D Worlds started, and Otto is one of the first robots I'd show you.
+
+Otto is small, 3D-printed and has a big square head. The nice thing about it is how little it has to work with: four hobby servos and two legs that don't bend anywhere. You would expect a robot like that to shuffle on the spot. It walks across the room, stops in front of a box, backs up and turns.
 
 Before we put it in our gallery, we let it wander around a simulated room for twenty minutes to see if it would trip. It covered about 50 meters and never fell. The walk behind that is four sine waves, one for each servo, and this article explains how they fit together.
 
-Velxio is a web app that simulates electronics: you wire a circuit, write the sketch and run it in the browser. In the video, the lower half is Otto's circuit, with an ESP32, the four servos and an HC-SR04 distance sensor. The upper half is its **3D World**, where the robot moves according to the angles that the sketch writes to those servos.
+In Velxio you wire a circuit, write the sketch and run it in the browser. In the video, the lower half is Otto's circuit, with an ESP32, the four servos and an HC-SR04 distance sensor. The upper half is its **3D World**, where the robot moves according to the angles that the sketch writes to those servos.
 
-We created the 3D Worlds to bring Velxio closer to the physical side of electronics. Simulating a circuit is useful, but a circuit usually ends up inside something: a robot, a machine, a model for school. We wanted you to be able to build that part too, with a robot of your own design, an open one like Otto, or one you can buy in a shop. If you print an Otto and wire it the same way, you can flash the same sketch.
+A circuit usually ends up inside something: a robot, a machine, a model for school. With the 3D Worlds you can build that part too, with a robot of your own design, an open one like Otto, or one you can buy in a shop. And since an AI agent can now do much of the 3D work, you don't need to be a 3D artist to get there. There's more on that at the end. If you print an Otto and wire it the same way, you can flash the same sketch.
 
 You can [open the Otto project](https://velxio.dev/example/esp32-otto-biped-3d?utm_source=blog&utm_campaign=otto-3d) and follow along. It runs without an account.
 

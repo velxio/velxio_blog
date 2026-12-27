@@ -28,7 +28,7 @@ Both robots are projects in Velxio, a web app that simulates electronics in the 
 | Spider | 8, two in each leg | In servo angles, from a short list | [Open the spider robot](https://velxio.dev/example/esp32-quadruped-spider-3d?utm_source=blog&utm_campaign=walking-3d) |
 | Dog | 12, three in each leg | In foot positions, with inverse kinematics | [Open the robot dog](https://velxio.dev/example/esp32-quadruped-dog-3d?utm_source=blog&utm_campaign=walking-3d) |
 
-You can run both without an account. They come from an idea we've been working on for a while: once your circuit works in Velxio, you should be able to put it in a body and see what it does in the physical world. It can be a robot that you design, like the spider, or one that already exists. The gallery also has several [robots you can buy](https://velxio.dev/robot-simulator?utm_source=blog&utm_campaign=walking-3d), so you can write the code before the box arrives.
+You can run both without an account. They come from an old wish of ours, a place in the browser where you can work on a robot's circuit and its body at the same time. Velxio already ran the boards, and the 3D Worlds add the body. It can be a robot that you design, like the spider, or one that already exists. The gallery also has several [robots you can buy](https://velxio.dev/robot-simulator?utm_source=blog&utm_campaign=walking-3d), so you can write the code before the box arrives.
 
 ## Table of contents
 
