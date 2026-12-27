@@ -13,27 +13,31 @@ tags:
   - simulation
   - arduino
 ogImage: "/blog/blog-shots/projects/esp32-drone-3d/hero.webp"
-description: "This article walks through a flight controller for a small quadcopter, written as one ESP32 sketch. It covers the attitude estimate, the control loops and the motor mixing. The drone flies a room in a 3D World, so you can change a gain and see the result without breaking a propeller."
+description: "A quadcopter whose whole flight controller fits in one ESP32 sketch, flying in a simulated room. We explain how it finds its balance, how the control loops work together and which gains to change when you want to see it struggle."
 ---
 
 <video src="/blog/blog-shots/projects/esp32-drone-3d/stack.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, the 3D World: a small quadcopter takes off from its pad and flies along the walls of a room with a wooden floor. Below, the circuit: an ESP32, four motors with their transistors and diodes, an MPU-6050 and three ultrasonic sensors, with the serial monitor printing height, roll and pitch" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Tuning a flight controller on a real drone costs propellers. A gain that is too high makes the craft shake, one that is too low lets it drift into a wall, and each try needs a charged battery and some courage.
+Anyone who has tuned a small drone knows the routine. You change a number, charge the battery, take off, hit something and go look for another propeller. Then you do it again with a slightly smaller number.
 
-This quadcopter is a circuit in Velxio: an ESP32, four motors, a motion sensor and three ultrasonic sensors. Its **3D World** is a room of 4 x 3 m with air in it. The World reads the PWM of each motor, turns it into thrust, moves a craft of 95 g and writes what the sensors would measure. Keeping it in the air is the job of the sketch.
+This one you can crash all afternoon. It's a quadcopter with an ESP32 whose flight controller fits in a single sketch, and it flies in a simulated room, so a bad idea costs you a click.
 
-[Open the quadcopter project](https://velxio.dev/example/esp32-quadcopter-room-3d?utm_source=blog&utm_campaign=drone-3d) to see it fly in the browser. You do not need an account.
+The project runs in Velxio, a web app that simulates electronics in the browser. Below, in the video, is the circuit: the ESP32, four motors, a motion sensor and three ultrasonic sensors. Above is its **3D World**, a room of 4 x 3 m. The World looks at the power that each motor gets, works out how a 95 g drone would move and tells the sensors what they would measure. It doesn't help the drone in any way. If the sketch gets it wrong, it hits the wall.
+
+That's what we had in mind when we added 3D to Velxio. We wanted to go one step past the circuit and reach the machine it controls, including the ones that are expensive to break. If you study control systems, a drone like this one lets you practice before you get near the lab.
+
+[Open the drone](https://velxio.dev/example/esp32-quadcopter-room-3d?utm_source=blog&utm_campaign=drone-3d) and let it fly while you read. You don't need an account.
 
 ## Table of contents
 
-## Run it
+## Take off
 
-1. Open the project from the link above.
-2. On the toolbar at the top, press **Run**, the green triangle. The first compile for the ESP32 can take a minute or more.
-3. The propellers start after about three seconds. The drone climbs to 90 cm, flies two laps along the walls, lands on its pad and starts again.
-4. In the World's panel, at the top right, press **Gust** to push it sideways, as a draught would, and watch it recover. **Sensors** shows or hides the beams of the three ultrasonic sensors, and **Reset drone** puts it back on its pad after a crash.
+1. Open the project and press **Run**, the green triangle on the toolbar at the top. The first compile for the ESP32 can take a minute or more.
+2. After about three seconds the propellers start. The drone climbs to 90 cm, flies two laps along the walls and lands on its pad. Then it does it all again.
+3. In the panel at the top right of the World, press **Gust** to give it a shove and see how it recovers. **Sensors** draws the beams of the three ultrasonic sensors.
+4. If it crashes, press **Reset drone**.
 
-## The parts
+These are the parts:
 
 | Part | ESP32 pins | Job |
 |---|---|---|
@@ -41,13 +45,15 @@ This quadcopter is a circuit in Velxio: an ESP32, four motors, a motion sensor a
 | DFRobot MPU-6050 (SEN0142) | SDA 21, SCL 22 | Turn rates and acceleration |
 | Three DFRobot URM09 (SEN0388) | 25, 26, 27 | Distance down, ahead and to the left |
 
-## Three questions, 230 times a second
+## What the sketch does 230 times a second
 
-The sketch repeats three questions about 230 times each second.
+A quadcopter falls out of the sky by itself. To stay up, it has to correct its position all the time, and this sketch does it about 230 times per second. Each time around, it works out how the drone is tilted, decides how it should be tilted, and sets the four motors.
 
-### Which way is up
+### Finding out which way is up
 
-The gyroscope says how fast the craft turns. Adding that up over time gives its angle, quickly and smoothly, with an error that slowly grows. The accelerometer knows where down is, but only while nothing else pushes the craft. The sketch trusts the gyroscope and lets the accelerometer correct it a little at each pass:
+There are two sensors for this, and neither is good enough alone. The gyroscope says how fast the drone is turning. If you add that up you get the angle, but the small errors add up as well, and after a while it's off. The accelerometer feels gravity, so it knows where down is, until the drone speeds up and it feels that too.
+
+Together they work well. The sketch follows the gyroscope and lets the accelerometer correct it a tiny bit each time:
 
 ```cpp
 roll += gx * dt; pitch += gy * dt; yaw += gz * dt;
@@ -59,13 +65,13 @@ if (g > 0.85f && g < 1.15f) {
 }
 ```
 
-This is a complementary filter. The `if` ignores the accelerometer when it feels much more or less than 1 g, since it then measures more than gravity.
+This is known as a complementary filter. The `if` leaves the accelerometer out when it reads much more or much less than 1 g, because then it's feeling something besides gravity.
 
-Before each take-off, while the drone stands still, the sketch also measures what the gyroscope reads at rest and subtracts it from then on.
+The gyroscope also reads a little when nothing is moving. The sketch measures that before each takeoff, with the drone still on its pad, and subtracts it during the flight.
 
-### Where should it lean
+### Deciding how to lean
 
-Several simple controllers are stacked, each one giving the next its target:
+A drone moves sideways by leaning. So to stay at 75 cm from a wall, the sketch needs an angle, to get that angle it needs a turning speed, and so on. Each step is a simple controller that hands its result to the next one:
 
 | Loop | Reads | Decides |
 |---|---|---|
@@ -74,26 +80,26 @@ Several simple controllers are stacked, each one giving the next its target:
 | Rate | The gyroscope | The difference between the motors |
 | Height | The sensor that looks down | The thrust all four share |
 
-This is called a cascade. It keeps each part small enough to understand, and you can tune it from the inside out: first the rate loop, then the angle, then the position.
+This arrangement is called a cascade. If you have to tune one, start from the inside. Get the rate loop right first, then the angle, and leave the position for last.
 
-### How fast should each motor spin
+### Sharing the work between four motors
 
-A quadcopter has no rudder and no flaps, only four speeds. To roll right, the left motors speed up and the right ones slow down. To lower the nose, the rear motors speed up. To turn, the two propellers that spin one way speed up and the other two slow down. The sum becomes one line for each motor:
+A quadcopter doesn't have a rudder or flaps. All it can do is spin some propellers faster than others. If the left ones speed up, it rolls to the right. If the rear ones speed up, the nose goes down. To turn, it speeds up the two propellers that spin in one direction and slows down the other two. In the code, all of that becomes one sum per motor:
 
 ```cpp
 float mix[4] = { thrust + r - p + y, thrust - r - p - y, thrust + r + p - y, thrust - r + p + y };
 for (int i = 0; i < 4; i++) duty[i] = sqrtf(constrain(mix[i], 0.0f, 1.0f));
 ```
 
-The square root is there because thrust grows with the square of the speed of the motor. With it, twice the number gives twice the thrust, and the gains mean the same at low and at high power.
+The square root looks odd at first. The thrust of a propeller grows with the square of its speed, and the root cancels that out. This way the gains work the same when the drone is hovering and when it's climbing.
 
 <video src="/blog/blog-shots/projects/esp32-drone-3d/room.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/room-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The follow camera behind the quadcopter: it flies past a table and along the wall of the room, levels out and turns right at the corner" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-## Nothing may wait
+## The function that would crash it
 
-`pulseIn()` is the usual way to read an ultrasonic sensor, and it would bring this drone down. An echo from 2 m away takes 12 ms, and during that time the sketch would not read the gyroscope at all.
+If you've used an ultrasonic sensor with Arduino, you've used `pulseIn()`. It waits for the echo, and that's a problem here. With a wall 2 m away, the wait is 12 ms, and during those 12 ms nobody is flying the drone.
 
-Here an interrupt times the echoes. It notes when the pulse starts and when it ends, while the control loop goes on:
+So the echoes are timed with an interrupt. It writes down when the pulse starts and when it ends, and the control loop never has to stop:
 
 ```cpp
 void IRAM_ATTR onEcho(void *arg) {
@@ -107,58 +113,48 @@ void IRAM_ATTR onEcho(void *arg) {
 }
 ```
 
-The three sensors take turns, one every 15 ms. The same idea helps any project that has to do something else while it measures.
+The three sensors take turns, one every 15 ms, so they don't hear each other. This is worth remembering for any project that has to do something else while it measures.
 
-## Make it wobble
+## Now make it worse
 
-The gains are together at the top of the sketch:
+The two most important gains are at the top of the sketch:
 
 ```cpp
 const float K_ANGLE = 5.0, K_RATE = 0.0147;
 ```
 
-Change one, press **Run** again and then **Gust**. These are good first experiments:
+Here are some changes to begin with. After each one, press **Run** and then **Gust**:
 
-- Double `K_RATE`, then divide the original by four, and compare how the drone settles after a gust.
-- Set `KI_Z` to zero and change `HOVER` from 0.506 to 0.45. The height loop then has no memory to make up for a wrong hover value.
-- Change `WALL` from 0.75 to 0.5 to fly closer to the walls.
+- Double `K_RATE`. Then try a quarter of the original value, and compare how long the drone takes to calm down.
+- Set `KI_Z` to zero and lower `HOVER` from 0.506 to 0.45. Without that term, the height loop can't make up for a wrong `HOVER`.
+- Change `WALL` from 0.75 to 0.5, and it will fly closer to the walls.
 
-The serial monitor prints the mode, the height, the three angles and two distances twice a second, so you can compare numbers as well as impressions.
+The serial monitor prints the height, the angles and two distances twice a second, so you can compare the numbers as well.
 
-## Before you fly a real one
+## Give it another mission
 
-This sketch is for learning how a flight controller works. A real craft asks for more:
-
-- **Other transistors.** A 2N7000 is made for about 200 mA. The motors of a drone this size need MOSFETs for several amps that open fully at 3.3 V.
-- **A way to stop.** Add a switch or a radio link that cuts the motors, and a limit for a craft that has tipped over.
-- **Vibration.** Propellers shake the motion sensor, and the World leaves that out. Mount the sensor softly and expect to lower the gains.
-- **Safety.** Do the first tests without propellers, then with the craft tied down, indoors and with your eyes protected.
-
-The value to measure first is `HOVER`, the share of full thrust that carries the weight. The World's craft needs 0.506. Yours will need another.
-
-## Ask the Velxio assistant for your own version
-
-The assistant in Velxio can explain any line of the flight controller, and it can change the mission too.
-
-1. Open the project and press **Run** once, so you have a version that works.
-2. Open the assistant's panel in the editor and pick **Auto** in the message box.
-3. Write what you want, as you would tell a friend. For example:
+For the last test we left the code alone and asked the Velxio assistant, an AI agent that works on your open project:
 
 ```text
 Change the mission: fly one lap at 90 cm, hover for five seconds
 in front of the last wall, then fly the second lap at 60 cm and land.
 ```
 
-It changes the sketch, compiles it and starts the flight. A crash costs you one press of **Reset drone**.
-
 ![Velxio after the request: the quadcopter on its lower second lap in the 3D World, the serial monitor with heights near 0.60 m, and the assistant describing the new hovering state](/blog/blog-shots/projects/esp32-drone-3d/assistant.webp)
 
-The picture shows the answer to this request, with the drone on its second lap at 60 cm. The first build failed because two names in the sketch clashed, and the assistant found that and fixed it.
+Its first attempt didn't even compile. It had called the new state `HOVER`, and the sketch already used that name for the power that keeps the drone in the air. It read the error, renamed the state and tried again. In the picture, the drone is on its second lap, at about 60 cm.
 
-Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+To give it your own mission, open the assistant's panel in the editor, pick **Auto** in the message box and describe the flight. **Auto** is part of the Maker plan and above. With a free account, **Ask** can explain any line of the flight controller, and **Plan** gives you the steps to change it yourself. On the Pro plan you can also [work from Claude or Codex](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects).
 
-## Try it next
+## Before you fly a real one
 
-Velxio has a second drone for when you want to fly by hand: [open the F450 with its radio](https://velxio.dev/example/arduino-f450-drone-radio-3d?utm_source=blog&utm_campaign=drone-3d), where one board is the remote control and the other one flies.
+Please don't flash this sketch to a real drone and throw it in the air. It's meant for learning how a flight controller works, and a real one needs a few more things:
 
-If you would rather start on the ground, [see how a robot dog and a spider walk](/blog/posts/robot-dog-and-spider-walking-gaits-3d/), or [build a 3D World for a circuit of your own](/blog/posts/build-your-own-3d-world/).
+- **Bigger transistors.** The 2N7000 in the circuit is made for about 200 mA. Real motors of this size need MOSFETs for several amps that open fully at 3.3 V.
+- **A way to stop it.** Add a switch or a radio link that cuts the motors, and make the sketch cut them too when the drone tips over.
+- **Something soft under the motion sensor.** Propellers shake everything, and our simulation leaves that out. You'll probably have to lower the gains.
+- **Care.** Test first without propellers, and then with the drone tied down and your eyes protected.
+
+The first value to look for is `HOVER`, the share of the full thrust that holds the weight. It's 0.506 for ours. Yours will be different.
+
+The assistant can build 3D Worlds too, so your next project doesn't have to be a drone. If you'd like to fly this kind of machine by hand, we have [an F450 with its own radio](https://velxio.dev/example/arduino-f450-drone-radio-3d?utm_source=blog&utm_campaign=drone-3d), with one board as the remote control and another one in the air. And if you prefer robots that stay on the ground, read about [the spider and the dog that wouldn't fall](/blog/posts/robot-dog-and-spider-walking-gaits-3d/), or [build a 3D World for your own circuit](/blog/posts/build-your-own-3d-world/).

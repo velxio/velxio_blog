@@ -12,30 +12,31 @@ tags:
   - simulation
   - tutorial
 ogImage: "/blog/blog-shots/projects/smart-parking-3d/hero.webp"
-description: "This project counts free parking spaces with four HC-SR04 sensors, lifts a barrier with a servo and shows the count on an LCD. The article explains the Arduino sketch and the cases that break a simple version. You can test all of them with model cars in a 3D World."
+description: "An Arduino parking lot with a barrier, four distance sensors and an LCD, and model cars that you send in 3D. We go through the cases that break a simple version, such as two cars and one free space, and how the sketch handles them."
 ---
 
 <video src="/blog/blog-shots/projects/smart-parking-3d/stack.mp4" poster="/blog/blog-shots/projects/smart-parking-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, a tabletop car park in 3D: model cars drive up to a striped barrier, it rises, and they park under three ultrasonic sensors. Below, the circuit: an Arduino Uno, four HC-SR04, a servo that turns with the barrier, a green and a red LED and an LCD that shows the free spaces" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Three cars are parked, a fourth one waits at the barrier, and the sign says FULL. Then one leaves. Who gets the space, and when does the arm come down, is decided by an Arduino Uno and one short sketch.
+The Arduino parking lot is a classic school project, and most of them work nicely on the day of the demo: one toy car comes in, the barrier goes up, everybody claps. Then someone sends two cars at once, or a driver stops halfway, and the count on the display is wrong for the rest of the day.
 
-A parking lot is a popular Arduino project, and it is hard to test. The mistakes only show when cars arrive in the wrong order: two at once, one that gives up and leaves, a fourth one when there are three spaces. On a desk, that means pushing toy cars with both hands while you read the serial monitor.
+Testing those cases on a desk is awkward. You need one hand for each car and another one for the serial monitor. So we built a version where the cars come with the project, and you can be as nasty to the barrier as you like.
 
-This version comes with the cars. The circuit runs in Velxio, and its **3D World** is a tabletop model of the lot, with the Arduino, the breadboard and the sensors on the same table. You send the cars, the sensors measure them, and the sketch decides.
+It runs in Velxio, a web app that simulates electronics in the browser. The lower half of the video is the circuit, with an Arduino Uno, four HC-SR04 distance sensors, a servo and an LCD. The upper half is its **3D World**, a scale model on a table that reacts to what the circuit does. Our first try at that model had streets and houses and looked like a cartoon. We threw it out and started again with the real board, the breadboard and the wires in view, the way it would look on your own table.
 
-[Open the smart parking project](https://velxio.dev/example/uno-smart-parking-3d?utm_source=blog&utm_campaign=parking-3d) to follow along. It runs in the browser, without an account.
+You can [open the parking lot](https://velxio.dev/example/uno-smart-parking-3d?utm_source=blog&utm_campaign=parking-3d) and run it without an account.
 
 ## Table of contents
 
-## Run it
+## Send some cars
 
-1. Open the project from the link above.
-2. On the toolbar at the top, press **Run**, the green triangle.
-3. The first car arrives by itself. The barrier rises, the car parks, and the LCD goes from 3 free spaces to 2.
-4. Use the buttons of the World to make things happen: **A car comes**, **A car leaves** and **Rush hour**, where cars come and go by themselves. You can also click a parked car to make it leave.
-5. Press **Sensors** to show or hide what each HC-SR04 sees, and **Electronics** to move the camera to the board.
+1. Open the project and press **Run**, the green triangle on the toolbar at the top.
+2. Wait for the first car, which arrives by itself. The barrier goes up, the car parks, and the LCD goes from 3 free spaces to 2.
+3. Now it's your turn. **A car comes** sends another one, **A car leaves** frees a space, and **Rush hour** lets them come and go on their own. You can also click a parked car to send it away.
+4. Press **Sensors** if you want to see what each HC-SR04 is looking at.
 
-## The parts
+Try to fill the lot and then send one more. The red LED comes on, the LCD says `FULL: wait here`, and the fourth car has to wait until somebody leaves.
+
+This is how everything is connected:
 
 | Part | Arduino Uno pins | Job |
 |---|---|---|
@@ -47,7 +48,7 @@ This version comes with the cars. The circuit runs in Velxio, and its **3D World
 | Green and red LED, 220 ohm each | 10 and 11 | Room, or full |
 | LCD 16x2 with I2C, address 0x27 | SDA A4, SCL A5 | The number of free spaces |
 
-The sketch uses the `Servo` and `LiquidCrystal_I2C` libraries. The distances are for model cars of 7 cm. For a larger model, change three constants:
+The sketch uses the `Servo` and `LiquidCrystal_I2C` libraries. Our cars are 7 cm long. If yours are bigger, these are the three distances to change:
 
 ```cpp
 const int CAR_WAITING = 12;      // a car this near is at the barrier
@@ -55,9 +56,11 @@ const int CAR_UNDER = 5;         // this near, it is driving under the arm
 const int SPACE_TAKEN = 8;       // something nearer than this is parked
 ```
 
-## The barrier is a small state machine
+## Bringing the barrier down at the right time
 
-A first version of this project often says: car seen, barrier up, wait three seconds, barrier down. It works until a driver is slow. This sketch gives the barrier three states and lets the sensor decide when to leave each one.
+The first idea everyone has is to open the barrier, wait three seconds and close it. That's fine until a slow driver gets the arm on the roof.
+
+A better way is to let the sensor decide. The barrier in this sketch is always in one of three states, and it only leaves each one when something happens in front of it:
 
 | State | Goes to | When |
 |---|---|---|
@@ -66,13 +69,13 @@ A first version of this project often says: car seen, barrier up, wait three sec
 | `OPEN` | `CLOSED` | Nobody has been near for 3 seconds: the car drove away |
 | `CAR_PASSING` | `CLOSED` | Nothing has been under the arm for 0.6 seconds |
 
-The arm stays up for as long as a car is under it, whether it takes one second or ten.
+With this, the arm stays up while there's a car under it, for one second or for ten. And if a driver changes their mind and reverses out, the barrier notices that nobody is there and closes.
 
-## The car that is already inside
+## The car nobody can see
 
-Between the barrier and the parking space there is a car that no sensor sees. If the sketch only counted parked cars, a second car could get in for the same last space.
+This is the case we find most interesting. Imagine there's one space left and a car has just gone through the barrier. It hasn't parked yet, so the sensor of that space still says it's empty. If another car arrives at that moment, a simple sketch lets it in, and now you have two drivers and one space.
 
-So the sketch also counts the cars on their way:
+The fix is to count the cars that are on their way too:
 
 ```cpp
 int now = countTaken();
@@ -82,13 +85,13 @@ taken = now;
 int freeSpaces = max(0, SPACES - taken - onTheirWay);
 ```
 
-A car that comes through the barrier takes a space at once. When a sensor sees it parked, it moves from one count to the other, and the sum stays the same. If nobody parks within 20 seconds, the sketch assumes the car went somewhere else and frees the space again.
+A car takes a space as soon as it comes through the barrier. Once a sensor sees it parked, it moves from one count to the other and the total doesn't change. There's also a time limit: if nobody has parked after 20 seconds, the sketch assumes that the driver went for a coffee somewhere else and gives the space back.
 
 <video src="/blog/blog-shots/projects/smart-parking-3d/scene.mp4" poster="/blog/blog-shots/projects/smart-parking-3d/scene-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The car park close up: a car waits at the barrier, the arm lifts, the car takes the first empty space, and the number on the LCD goes down" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-## Echoes get lost
+## Sensors that blink
 
-An HC-SR04 misses an echo now and then. If one empty reading freed a space, the number on the LCD would flicker. The sketch marks a space as taken on the first good reading and frees it only after 0.6 seconds without any car:
+Every now and then an HC-SR04 misses an echo. If you believe every single reading, the number on the LCD will flicker while the cars are standing still. So one good reading is enough to mark a space as taken, but it takes 0.6 seconds without a car to free it again:
 
 ```cpp
 if (readCm(SPACE_TRIG[i], SPACE_ECHO[i]) < SPACE_TAKEN) {
@@ -99,11 +102,11 @@ if (readCm(SPACE_TRIG[i], SPACE_ECHO[i]) < SPACE_TAKEN) {
 }
 ```
 
-There is a related detail in `readCm()`: a pause of 30 ms after each reading. Four sensors share one table, and without the pause a sensor can hear the echo of the one before it.
+You'll also find a pause of 30 ms after each reading in `readCm()`. The four sensors are close together, and without that pause one of them can pick up the echo of its neighbor.
 
-## Break it on purpose
+## Pull out a wire
 
-The World follows the circuit, so you can see what a loose wire does. Stop the simulation, click a wire on the canvas, delete it and press **Run** again.
+This is something we'd never suggest with a real project five minutes before handing it in. Here it costs nothing. Stop the simulation, click a wire on the canvas, delete it and press **Run** again:
 
 | Take out | What happens |
 |---|---|
@@ -111,39 +114,29 @@ The World follows the circuit, so you can see what a loose wire does. Stop the s
 | The signal wire of the servo, pin 9 | The green LED says there is room, and the arm stays down |
 | The 5 V wire of the servo | The same: the sketch does its part and the servo has no power |
 
-The last two look alike from the outside, and that is a useful lesson for the real circuit. The serial monitor prints `A car: barrier up` in both, so the program is not where you should look.
+The last two are worth a try, because you can't tell them apart by looking at the barrier. In both cases the serial monitor prints `A car: barrier up`, so the program did its job and the problem is in the wiring. That's a good thing to check first the next time a real servo doesn't move.
 
-To test a full lot, press **A car comes** until three cars are parked and send a fourth. The red LED lights, the LCD says `FULL: wait here`, and the car waits. Make one leave and the fourth one gets in.
+## Add a horn
 
-## Before you build it
-
-- **Power the servo well.** If the board restarts when the arm moves, give the servo its own 5 V supply and join the two grounds.
-- **Check the address of your LCD.** Many I2C modules answer at 0x27, others at 0x3F.
-- **Expect worse echoes.** In the World, a sensor measures the car in front of it. A real car body is curved and sends part of the sound elsewhere, so try each sensor in its place before you glue it down.
-
-## Ask the Velxio assistant for your own version
-
-The assistant in Velxio reads the circuit and the sketch of this project and can change both, wires included.
-
-1. Open the project and press **Run** once, so you have a version that works.
-2. Open the assistant's panel in the editor and pick **Auto** in the message box.
-3. Write what you want, as you would tell a friend. For example:
+We wanted the lot to complain when it's full, so we asked the Velxio assistant. It's an AI agent that can change the circuit as well as the code. We typed this:
 
 ```text
 Add a buzzer on pin A0 that gives two short beeps when the lot is full
 and a car is waiting at the barrier.
 ```
 
-It adds the part, wires it, changes the sketch and runs it. Then send four cars and listen.
-
 ![Velxio after the request: the car park in the 3D World with a buzzer on its breadboard, the circuit with a new wire on A0, and the assistant explaining how it tested the beeps](/blog/blog-shots/projects/smart-parking-3d/assistant.webp)
 
-The picture shows the answer to this request. The assistant filled the lot by setting the sensors, and checked that the buzzer went on and off.
+It put a buzzer on the canvas, wired it, changed the sketch and then faked a full lot by setting the sensors, to check that the buzzer went on and off. In the picture you can see the new part on the breadboard of the model as well.
 
-Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+If you want to ask for something else, open the assistant's panel in the editor, pick **Auto** in the message box and describe it in your own words. **Auto** comes with the Maker plan and above. On a free account, **Ask** explains the circuit and the code, and **Plan** gives you the steps to do it yourself. You can also [connect Claude or Codex to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) on the Pro plan.
 
-## Try it next
+You can ask it for a whole model too. We'd love to see this used for school and university projects: describe the scale model you have in mind, such as a garage, a greenhouse or a railway crossing, and the assistant builds a 3D World around your circuit. You can show how it works in class before you cut the first piece of cardboard, and you'll already have the wiring and the code when you do.
 
-- Change `CLEAR` from 600 to 0 and see what the sign does.
-- Add a fourth space. `SPACES`, `SPACE_TRIG` and `SPACE_ECHO` are the only places in the sketch that know how many there are, and the World shows the three it was made for.
-- Give each space its own LED, so that a driver sees from the barrier which one is free.
+A nice change to make by hand is to set `CLEAR` to 0 and watch the display. Another one is an LED for each space, so that drivers can see from the entrance which one is free.
+
+## If you build it for real
+
+- If the Arduino restarts when the arm moves, the servo is taking too much current. Give it its own 5 V supply and join the two grounds.
+- If the LCD lights up but shows nothing, check its address. Many I2C modules use 0x27 and others 0x3F.
+- Real cars are curved and send part of the sound somewhere else, so the readings will be worse than in the simulation. Test each sensor in its place before you reach for the glue.

@@ -13,27 +13,31 @@ tags:
   - simulation
   - arduino
 ogImage: "/blog/blog-shots/projects/otto-biped-3d/hero.webp"
-description: "Otto is a small printed robot that walks with four servos. This article explains the four sine waves behind its walk, how it backs away from an obstacle, and how to run the ESP32 sketch in a 3D World before you build the robot."
+description: "Otto is a small printed robot that walks with four servos and legs that don't bend. We explain the sine waves behind its walk, how it avoids obstacles and how to run its ESP32 sketch in 3D before you build one."
 ---
 
 <video src="/blog/blog-shots/projects/otto-biped-3d/stack.mp4" poster="/blog/blog-shots/projects/otto-biped-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, the 3D World: a small white biped with blue feet walks across a tiled floor, rolling from one foot to the other. Below, the same moment on the circuit: an ESP32, four servos whose horns swing, the battery pack with its 5 V converter and an HC-SR04" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Otto cannot bend its legs. It has a box for a head, two stiff legs and four hobby servos, and it still walks across the room, stops in front of a box, backs away and turns. The whole walk is four sine waves, one for each servo. Shift two of them by half a turn and the same robot walks backwards.
+Otto is a small 3D-printed robot with a big square head, and it's many people's first walking robot. When we set out to make it walk in Velxio, we liked how little it has to work with: four hobby servos and two legs that don't bend anywhere. You would expect a robot like that to shuffle on the spot. It walks across the room, stops in front of a box, backs up and turns.
 
-In the video, the lower half is a circuit in Velxio: an ESP32, four servos and an HC-SR04. The upper half is the **3D World** of that circuit. The sketch on the simulated ESP32 writes four servo angles, and the World works out from those angles which foot carries the weight and where the body ends up. The sketch would run unchanged on the printed robot.
+Before we put it in our gallery, we let it wander around a simulated room for twenty minutes to see if it would trip. It covered about 50 meters and never fell. The walk behind that is four sine waves, one for each servo, and this article explains how they fit together.
 
-The example is in Velxio's gallery: [open the Otto biped](https://velxio.dev/example/esp32-otto-biped-3d?utm_source=blog&utm_campaign=otto-3d) to see the circuit, the sketch and the World together. You do not need an account to run it.
+Velxio is a web app that simulates electronics: you wire a circuit, write the sketch and run it in the browser. In the video, the lower half is Otto's circuit, with an ESP32, the four servos and an HC-SR04 distance sensor. The upper half is its **3D World**, where the robot moves according to the angles that the sketch writes to those servos.
+
+We created the 3D Worlds to bring Velxio closer to the physical side of electronics. Simulating a circuit is useful, but a circuit usually ends up inside something: a robot, a machine, a model for school. We wanted you to be able to build that part too, with a robot of your own design, an open one like Otto, or one you can buy in a shop. If you print an Otto and wire it the same way, you can flash the same sketch.
+
+You can [open the Otto project](https://velxio.dev/example/esp32-otto-biped-3d?utm_source=blog&utm_campaign=otto-3d) and follow along. It runs without an account.
 
 ## Table of contents
 
-## Run it
+## Watch it walk
 
-1. Open the example from the link above.
-2. On the toolbar at the top, press **Run**, the green triangle. Velxio compiles the sketch for the ESP32. The first compile can take a minute or more.
-3. The World opens beside the circuit. Otto stands still for a second and a half, then starts to walk.
-4. In the World's own panel, at the top right, press **Balance** to show or hide the centre of mass and the area the robot stands on. Drag **Take apart** to pull the robot open and see where each servo sits while it keeps moving.
+1. Open the project and press **Run**, the green triangle on the toolbar at the top. The first compile for the ESP32 can take a minute or more, so give it a moment.
+2. The World opens next to the circuit. Otto stands still for a second and a half and then sets off.
+3. In the panel at the top right of the World, press **Balance**. It draws Otto's center of mass and the area it is standing on, which makes the next section much easier to follow.
+4. Drag **Take apart** while it walks. The robot opens up and you can see where each servo sits.
 
-## The parts
+These are the connections:
 
 | Part | ESP32 pin | What it does |
 |---|---|---|
@@ -43,27 +47,27 @@ The example is in Velxio's gallery: [open the Otto biped](https://velxio.dev/exa
 | Right foot servo | 19 | Rolls the right foot |
 | HC-SR04 | TRIG 18, ECHO 17 | The eyes: the distance ahead |
 
-The servos take their power from a pack of two lithium-ion cells through a 5 V step-down converter, and so does the board, through VIN. All the grounds are joined. Four servos that start together ask for more current than a board's 5 V pin should give.
+The servos get their power from two lithium-ion cells through a 5 V converter, and the board takes the same 5 V through VIN, with all the grounds joined. Don't try to feed four servos from the board's 5 V pin. When they start together, they ask for more current than it should give.
 
-## One step at a time
+## Walking without knees
 
-A robot without knees cannot lift a foot by bending its leg. Otto does it by leaning:
+The trick is to lean. If you stand up, keep your legs straight and rock from side to side, you'll feel one foot get light each time. Otto does the same thing in three moves:
 
-1. **Both feet roll the same way.** The weight goes onto the edge of one foot, and the other foot leaves the floor.
-2. **Both legs turn.** The body swings round over the loaded foot and carries the light foot forward.
-3. **The feet roll the other way,** the legs turn back, and the other foot gets its turn.
+1. Both feet roll to the same side. The weight goes to the edge of one foot and the other one comes off the floor.
+2. Both legs turn, so the body swings around the foot that is on the ground and carries the light one forward.
+3. The feet roll to the other side, the legs turn back, and it's the other foot's turn.
 
-Rolling and turning overlap, so each servo can follow a smooth wave. For every servo, the sketch computes this:
+In practice the rolling and the turning overlap, so a smooth wave works better than separate steps. For each servo, the sketch computes this:
 
 ```text
 angle = 90 + offset + swing * sin(phase + lag)
 ```
 
-The legs swing 30 degrees to each side and the feet 20. The feet also have an offset of 4 degrees, which holds the outer edge of each foot a little down. One full wave lasts a second and contains a step with each foot. In the World it carries Otto about 5 cm forward.
+The legs swing 30 degrees to each side and the feet 20. The feet also get a fixed offset of 4 degrees that keeps their outer edge slightly down. A full wave takes one second, has one step with each foot in it, and moves Otto about 4 cm.
 
-## The quarter turn that decides the direction
+## Walking backwards is a sign change
 
-The most interesting number is `lag`. The feet follow the same sine as the legs, a quarter of a turn behind. Put them a quarter of a turn **ahead** and the same robot, with the same swings, walks backwards:
+Our favorite number in the sketch is `lag`. The feet follow the same sine as the legs, but a quarter of a turn behind. If you put them a quarter of a turn ahead and leave everything else alone, Otto walks backwards:
 
 ```cpp
 const Move MOVE[MOVES] = {
@@ -73,9 +77,9 @@ const Move MOVE[MOVES] = {
 };
 ```
 
-Each row holds the swings, the offsets and the lags, in the order left leg, right leg, left foot, right foot. Turning left is the forward walk with a smaller swing on the right leg: 10 degrees where the left one has 30.
+Each row has the swings, the offsets and the lags, always in the order left leg, right leg, left foot, right foot. The left turn is the forward walk with a lazier right leg, which swings 10 degrees instead of 30.
 
-One function plays any of the three. Every 30 ms it gives each servo the angle its wave has at that moment:
+The same function plays all three moves. Every 30 ms it asks each wave where it is and sends that angle to the servo:
 
 ```cpp
 for (unsigned long at = 0; at < length; at += SAMPLE_MS) {
@@ -87,11 +91,11 @@ for (unsigned long at = 0; at < length; at += SAMPLE_MS) {
 }
 ```
 
-The numbers of the walk and the turn are the ones the [Otto DIY library](https://github.com/OttoDIY/OttoDIYLib) documents. The code is written for this example, so you can read all of it in one file.
+We took the numbers for the walk and the turn from the documentation of the [Otto DIY library](https://github.com/OttoDIY/OttoDIYLib), which has been tuned by a lot of people on real robots. The code itself is new and fits in one file, so you can read it from top to bottom.
 
-## Looking where it goes
+## Not walking into things
 
-Before each wave, Otto measures the distance ahead. At 15 cm or less it walks back for two waves, turns left for three, and goes on.
+Otto checks the distance ahead before every wave. When something is 15 cm away or closer, it takes two waves back and three to the left, and then carries on:
 
 ```cpp
 void loop() {
@@ -105,47 +109,39 @@ void loop() {
 }
 ```
 
-`lookCm()` returns 400 when no echo comes back. A plain zero would read as an obstacle touching the robot, and Otto would back away from an empty room.
+There is one detail in `lookCm()` that is easy to get wrong. When no echo comes back, it returns 400. If it returned zero, Otto would think that something was touching its face and would back away from an empty room.
 
 <video src="/blog/blog-shots/projects/otto-biped-3d/walk.mp4" poster="/blog/blog-shots/projects/otto-biped-3d/walk-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The World's follow camera in front of the biped: it shuffles over the tiles, one and a half times as fast as it really walks, its blue feet rolling from edge to edge" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-This second clip plays at one and a half times real speed.
+This clip is sped up one and a half times.
 
-## Two details to copy
+## Two things to borrow for your own servos
 
-**Ask for a finer servo pulse.** The ESP32Servo library counts the pulse on a 10-bit timer unless you tell it otherwise, and one count is then about two degrees of servo. That is coarse for a foot that rolls by twenty. The sketch calls `setTimerWidth(16)` after `attach()`, which brings a count down to 0.03 degrees.
+The first one is the resolution. By default, the ESP32Servo library measures the pulse with a 10-bit timer, and each count is worth about two degrees. You'd notice that in a foot that only rolls twenty. The sketch calls `setTimerWidth(16)` after `attach()`, which takes it down to 0.03 degrees.
 
-**Leave room for trim.** On a printed robot, a servo horn never sits exactly in the middle. The sketch has a `TRIM` array for the few degrees each servo is off. Set it with the robot standing, before you try to walk.
+The second one is the trim. When you screw a horn onto a servo, it never ends up exactly in the middle. The `TRIM` array holds those few degrees of error for each servo. Set it with the robot standing still, before you let it walk.
 
-## Ask the Velxio assistant for your own version
+## Teach it to dance
 
-You can change this robot without writing the code yourself. The assistant in Velxio reads your circuit and your sketch, changes them and runs the result.
-
-1. Open the project and press **Run** once, so you have a version that works.
-2. Open the assistant's panel in the editor and pick **Auto** in the message box.
-3. Write what you want, as you would tell a friend. For example:
+We also wanted to see Otto do something sillier than avoiding boxes, so we asked the Velxio assistant. It's an AI agent that works on your open project: it reads the circuit and the sketch, makes the change and runs it to check. This is exactly what we typed:
 
 ```text
 Teach Otto to dance: when something is 15 cm ahead, instead of backing away,
 it rolls its feet from side to side four times and then turns left.
 ```
 
-It edits the sketch, compiles it and starts the simulation, and you watch the new move in the World.
-
 ![Velxio after the request: Otto in the 3D World, its circuit, the serial monitor printing "four rolls of the feet, then left", and the assistant with its notes for the real board](/blog/blog-shots/projects/otto-biped-3d/assistant.webp)
 
-The picture shows the answer to this request. The assistant changed the sketch, ran it and watched Otto reach the box before it said that it was done.
+It took a few minutes. The assistant rewrote that part of the sketch, waited for Otto to reach a box and checked that it rolled its feet, stayed on them and turned left.
 
-Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+To try it with your own idea, open the assistant's panel in the editor, pick **Auto** in the message box and describe the move. **Auto** is part of the Maker plan and above. With a free account you can use **Ask**, to have the code explained, or **Plan**, to get the steps and make the change yourself. If you already use Claude or Codex, you can [connect them to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) on the Pro plan.
 
-## Try it next
+The assistant can also build the 3D World itself. If you have a circuit with servos or motors and a robot in mind, ask for the World in the same way and work on it from there.
 
-- Change the sign of the two lags in the `FORWARD` row, press **Run** again and watch the direction.
-- Raise the swing of the feet from 20 in steps of 5, with **Balance** on, and watch how close the centre of mass comes to the edge of the foot.
-- Add a fourth row to `MOVE` for a turn to the right. The `LEFT` row shows which number to change.
+If you'd rather change the code by hand, start with the sign of the two lags in the `FORWARD` row and see which way Otto goes. Then raise the swing of the feet from 20, five degrees at a time, with **Balance** on. You'll see the center of mass get closer and closer to the edge of the foot.
 
-## From the World to your desk
+## If you build a real one
 
-The World finds the pose of the body from the servo angles: which foot is down, whether the centre of mass is over it, and whether the robot falls. Real servos lag behind their commands, soles slip on a smooth table, and a battery under the head moves the balance. Expect to tune `swing`, `PERIOD_MS` and `TRIM` on the real robot. The HC-SR04 also needs its 5 V echo divided down to 3.3 V before it reaches the ESP32.
+The simulated Otto has an easy life. Its servos arrive on time, its feet don't slide on a polished table, and nobody has put the battery in crooked. Expect to spend some time adjusting `swing`, `PERIOD_MS` and `TRIM` on the printed robot. You'll also need two resistors to bring the 5 V echo of the HC-SR04 down to 3.3 V for the ESP32.
 
-The robot is based on [Otto DIY](https://www.ottodiy.com), CC BY-SA 4.0, modified: it was drawn again from its dimensions for this World, and the drawing shown here is shared under the [same licence](https://creativecommons.org/licenses/by-sa/4.0/).
+The robot is based on [Otto DIY](https://www.ottodiy.com), CC BY-SA 4.0. We drew it again from its dimensions for this World, and our drawing is shared under the [same license](https://creativecommons.org/licenses/by-sa/4.0/).

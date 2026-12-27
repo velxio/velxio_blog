@@ -12,28 +12,30 @@ tags:
   - tutorial
   - arduino
 ogImage: "/blog/blog-shots/projects/water-tank-3d/hero.webp"
-description: "This project keeps a water tank between two levels with an ESP32, an ultrasonic sensor and a small pump. The article explains the two limits, the alarm that protects the pump when no water comes, and the transistor circuit. You can open the tap and dry the well in a 3D World."
+description: "A water tank that fills itself with an ESP32 and stops the pump when the well runs dry, with no extra sensor. We explain how it notices, the two levels that let the motor rest, and how to test it all with water in 3D."
 ---
 
 <video src="/blog/blog-shots/projects/water-tank-3d/stack.mp4" poster="/blog/blog-shots/projects/water-tank-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, a clear water tank on a wooden box in 3D: a pump in the well fills it through a hose, a tap empties it, and the well runs dry. Below, the circuit: an ESP32, the pump motor behind a 2N2222 transistor, an HC-SR04, three LEDs, a button and a buzzer" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-The pump is running, the well is dry, and nobody is at home. A simple automatic tank has no answer for this moment, and it is the one that burns the pump. A tank that fills itself needs a sensor, a pump and an `if`. A tank you can leave alone for a week also has to notice a dry well, a loose hose and a broken wire.
+A pump that has run out of water keeps going as if nothing had happened. It heats up, and if nobody is around to unplug it, you end up buying a new one.
 
-This project notices all three. An ESP32 measures the water with an HC-SR04, fills the tank between two limits, and stops with an alarm when the pump runs and the level does not rise. Its **3D World** holds the water: 0.7 litres in a clear tank, a well with a pump in it, and a tap.
+A simple automatic tank doesn't help with that. It measures the water, switches the pump on when the level is low and off when it's high, and that's the easy half. We wanted ours to notice when the pump is running and no water is coming, and to do it without buying another sensor.
 
-[Open the water tank project](https://velxio.dev/example/esp32-water-tank-3d?utm_source=blog&utm_campaign=water-tank-3d) to run it in the browser. You do not need an account, or a towel.
+The project runs in Velxio, a web app that simulates electronics in the browser. In the video you can see its circuit below, with an ESP32, an HC-SR04 distance sensor and a small pump. Above it is its **3D World**, a model with 0.7 liters of water in a clear tank, a well and a tap. You can open the tap and dry out the well whenever you want.
+
+[Open the water tank](https://velxio.dev/example/esp32-water-tank-3d?utm_source=blog&utm_campaign=water-tank-3d) to try it. You don't need an account, or a towel.
 
 ## Table of contents
 
-## Run it
+## Dry out the well
 
-1. Open the project from the link above.
-2. On the toolbar at the top, press **Run**, the green triangle. The first compile for the ESP32 can take a minute or more.
-3. The tank starts at 37 %, under the lower limit, so the pump starts by itself. It stops at 90 %, and the blue LED is on.
-4. Press **Open the tap** in the World, or click the tap. The water goes down, and the pump starts again below 40 %.
-5. Press **Dry the well** while the pump runs. After a few seconds the pump stops, the red LED blinks and the buzzer sounds. Press the button in the circuit, or **Press the button** in the World, once there is water again.
+1. Open the project and press **Run**, the green triangle on the toolbar at the top. The first compile for the ESP32 can take a minute or more.
+2. The tank starts at 37 %, which is low, so the pump starts by itself. It stops at 90 % and the blue LED comes on.
+3. Press **Open the tap** in the World. The level drops, and below 40 % the pump starts again.
+4. While the pump is running, press **Dry the well**. For a few seconds nothing seems to happen. Then the pump stops, the red LED blinks and the buzzer goes off.
+5. Once there's water again, press the button in the circuit, or **Press the button** in the World, to start over.
 
-## The parts
+These are the parts and their pins:
 
 | Part | ESP32 pin | Notes |
 |---|---|---|
@@ -44,32 +46,34 @@ This project notices all three. An ESP32 measures the water with an HC-SR04, fil
 | Buzzer | 27 | A piezo one |
 | Pushbutton | 23, to GND | Starts again after an alarm |
 
-Buy the HC-SR04 version that works from 3 to 5 V. The older one needs 5 V, and then its ECHO needs two resistors to bring the signal down to 3.3 V.
+If you're buying the sensor, look for the HC-SR04 that works from 3 to 5 V. The older version needs 5 V, and you'd have to add two resistors to bring its ECHO down to 3.3 V for the ESP32.
 
-## From distance to percent
+## Measuring water with sound
 
-The sensor sits over the tank and measures the distance down to the water. It is 13 cm from the floor of the tank, and the tank is full with 10 cm of water:
+The sensor hangs over the tank and looks down. It sits 13 cm above the floor of the tank, and we call it full with 10 cm of water:
 
 ```cpp
 return constrain(lround((SENSOR_TO_FLOOR - cm) * 100 / FULL_CM), 0, 110);
 ```
 
-The 3 cm that stay free are needed: an HC-SR04 cannot measure anything nearer than 2 cm.
+Those 3 cm of air at the top have a reason. An HC-SR04 can't measure anything closer than 2 cm, so you never want the water to reach it.
 
-## Two limits
+## Give the pump a rest
 
-With a single limit at 80 %, the pump would start at 79, stop at 80, and start again with the first ripple. Every start is hard on a motor. The sketch uses two limits instead, which is called hysteresis:
+Say you want the tank at 80 %. With a single limit, the pump starts at 79, stops at 80, and starts again with the next ripple. Motors don't like that at all.
+
+The usual answer is to use two limits, which is known as hysteresis:
 
 ```cpp
 const int START_FILL = 40;                 // %: under this the pump starts
 const int STOP_FILL = 90;                  // %: over this it stops
 ```
 
-Between 40 and 90 % nothing changes. A pump that is filling goes on, and a pump that rests keeps resting.
+Below 40 % the pump starts, and it keeps going until 90. Anywhere in between, it carries on with whatever it was doing.
 
-## The question that protects the pump
+## Noticing that no water comes
 
-A small pump is cooled and lubricated by the water it moves. Running dry ruins it. A flow sensor would notice, but the project already has a way to know: when the pump runs, the water has to rise.
+You could add a flow sensor. But there's already something in the project that can tell you: if the pump is running, the level has to go up. So the sketch checks exactly that.
 
 ```cpp
 void checkThatItRises() {
@@ -83,35 +87,35 @@ void checkThatItRises() {
 }
 ```
 
-Every 4 seconds of pumping, the level must be at least 3 % higher. If it is not, the sketch stops the pump and waits for a person to press the button. It does not try again by itself, because it cannot know whether the well has filled up or the hose is on the floor.
+After every 4 seconds of pumping, the level must be at least 3 % higher than before. If it isn't, the pump stops and waits for a person to press the button. It won't try again on its own, because the ESP32 can't tell whether the well has filled up or the hose is lying on the kitchen floor.
 
-One check covers several faults. A dry well, a loose hose, a dead motor and a broken transistor all look the same from here: the pump should be running, and no water comes.
+What we like about this check is how much it covers. An empty well, a loose hose, a burnt motor and a dead transistor all end the same way, with a pump that should be running and a level that doesn't move.
 
 <video src="/blog/blog-shots/projects/water-tank-3d/scene.mp4" poster="/blog/blog-shots/projects/water-tank-3d/scene-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The water tank close up: the pump fills it, the tap opens and the water runs back into the well, then the well is dry and the red LED blinks" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-## A silent sensor is not an empty tank
+## The loose wire that floods the kitchen
 
-The most expensive mistake in this project hides in `pulseIn()`. When no echo comes back, it returns 0. Depending on how you turn that into centimetres, a loose wire can look like an empty tank, and the pump floods the floor.
+There's a trap in `pulseIn()`, the function that times the echo. When no echo comes back, it returns 0. Depending on how you do the math after that, a disconnected sensor can look like an empty tank, and then the pump runs until somebody steps in the water.
 
-This sketch treats a missing echo as no answer at all. The same goes for any distance longer than the tank is deep, since nothing in the tank can be further away than its floor:
+This sketch treats a missing echo as "I don't know". It does the same with a distance longer than the tank is deep, because nothing in there can be farther away than the floor:
 
 ```cpp
 if (us == 0 || cm > SENSOR_TO_FLOOR + 2) return -1;
 ```
 
-One lost echo is normal, so the sketch keeps the last good level. Five in a row are an alarm.
+One lost echo is normal, so it keeps the last good level. After five in a row it sounds the alarm.
 
-## The transistor and the diode
+## The transistor and its diode
 
-A pin of the ESP32 gives a few milliamps, and a pump needs far more. The pin only switches the 2N2222, through 470 ohm at its base, and the transistor carries the current of the motor from VIN to GND.
+An ESP32 pin gives a few milliamps, and a pump wants a lot more. That's why the pin only drives the base of a 2N2222, through a 470 ohm resistor, and the transistor switches the motor.
 
-The diode is for the moment the pump stops. The winding of the motor keeps pushing current and the voltage at the transistor jumps. The 1N4007 gives that current a way round. Its band goes to the positive side.
+The diode is there for the moment the motor stops. Its winding keeps pushing current for an instant, and without a way out, that current ends up hurting the transistor. The 1N4007 gives it a path. Mount it with the band toward the positive side.
 
-Look up which leg is which on your transistor. A P2N2222A has its emitter and collector the other way round from a common 2N2222A in the same package.
+Have a look at the datasheet of your transistor before you solder it. The P2N2222A and the common 2N2222A come in the same package, with the emitter and the collector swapped.
 
-## Break it on purpose
+## Break it before the real one does
 
-Stop the simulation, delete one wire on the canvas and press **Run**.
+Stop the simulation, delete one of these wires on the canvas and press **Run** again:
 
 | Take out | What happens |
 |---|---|
@@ -119,36 +123,28 @@ Stop the simulation, delete one wire on the canvas and press **Run**.
 | The supply wire of the pump | The same alarm, from another fault |
 | The ECHO wire of the sensor, pin 19 | The alarm sounds, and the pump does not run blind |
 
-## Before you build it
+## Add a screen
 
-- The pump in the World brings 9 % of the tank each second, about twice as fast as a small real one. With a larger tank or a slower pump, raise `MUST_RISE_IN` until a normal fill never sets off the alarm.
-- Waves and foam scatter the sound. Place the sensor away from the hose.
-- Keep the board and every connection above the highest level the water can reach.
-- If the board restarts when the pump starts, give the pump its own 5 V supply and join the two grounds.
-
-## Ask the Velxio assistant for your own version
-
-The assistant in Velxio reads the circuit and the sketch of this project and can change both, wires included.
-
-1. Open the project and press **Run** once, so you have a version that works.
-2. Open the assistant's panel in the editor and pick **Auto** in the message box.
-3. Write what you want, as you would tell a friend. For example:
+A blinking LED tells you that something is wrong, but not much more. We asked the Velxio assistant, an AI agent that works on your open project, for a small display:
 
 ```text
 Add an OLED screen on SDA 21 and SCL 22 that shows the water level in percent,
 a bar, and the word ALARM when the pump has stopped by itself.
 ```
 
-It adds the display, wires it, changes the sketch and runs it, and you can dry the well to test the new screen.
-
 ![Velxio after the request: the water tank in the 3D World with a small OLED screen beside the board, the circuit, and the assistant with the lines that the real board should print](/blog/blog-shots/projects/water-tank-3d/assistant.webp)
 
-The picture shows the answer to this request. The new screen is on the canvas and on the table of the World too, and the assistant made the pump stop to see the word ALARM on it.
+It added the OLED to the circuit, wired it, wrote the code for it and then let the pump run dry to make sure that the word ALARM really showed up. The screen also appeared on the table of the 3D model, next to the board, which we hadn't asked for.
 
-Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+To ask for your own changes, open the assistant's panel in the editor and pick **Auto** in the message box. **Auto** is part of the Maker plan and above. A free account has **Ask**, which explains the project, and **Plan**, which gives you the steps to do it by hand. If you work with Claude or Codex, the Pro plan lets you [connect them to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects).
 
-## Try it next
+If you need a model for a class, a science fair or a university assignment, this one is a good base. The assistant can build 3D Worlds as well, so you can ask for a second tank, or for a different installation around your own circuit.
 
-- Open the tap and dry the well at the same time, and see that the pump stays off when the tank runs dry.
-- Set `STOP_FILL` to 41, one above the lower limit, and count how often the pump starts with the tap open.
-- The ESP32 has Wi-Fi. Publish the level and the alarm over MQTT, so the alarm reaches you when you are not beside the tank.
+Something to try on your own: set `STOP_FILL` to 41, open the tap and count how many times the pump starts in a minute. You'll see why the two limits are so far apart. And since the ESP32 has Wi-Fi, a good next step is to send the alarm to your phone over MQTT.
+
+## If you build it for real
+
+- Our pump is about twice as fast as a small real one, and it adds 9 % of the tank every second. With a slower pump or a bigger tank, raise `MUST_RISE_IN` until a normal fill doesn't set off the alarm.
+- Keep the sensor away from the hose. Waves and foam scatter the sound.
+- Put the board and all the connections higher than the water can ever reach.
+- If the ESP32 restarts when the pump starts, give the pump its own 5 V supply and join the two grounds.

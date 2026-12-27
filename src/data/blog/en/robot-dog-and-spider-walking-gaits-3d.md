@@ -12,54 +12,55 @@ tags:
   - simulation
   - arduino
 ogImage: "/blog/blog-shots/projects/walking-robots-3d/hero.webp"
-description: "Two four-legged robots walk on an ESP32: a spider with eight servos and a dog with twelve. This article explains the rule they share, the simple table of angles that moves the spider and the inverse kinematics that moves the dog. Both run in a 3D World that shows their balance."
+description: "A spider robot with eight servos and a robot dog with twelve, both on an ESP32. We explain how they keep their balance while they walk, what happened when we tried to make them fall, and how to repeat it in a 3D simulation."
 ---
 
-<video src="/blog/blog-shots/projects/walking-robots-3d/compare.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/compare-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="510" aria-label="Two copies of the same white spider robot walk side by side. The left one goes on steadily; the right one, with one angle changed, falls behind, and the dot that marks its centre of mass turns yellow at the edge of its feet" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/walking-robots-3d/compare.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/compare-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="510" aria-label="Two copies of the same white spider robot walk side by side. The left one goes on steadily; the right one, with one angle changed, falls behind, and the dot that marks its center of mass turns yellow at the edge of its feet" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Both spiders in this video run the same sketch, except for one number: the angle `MID`, which is 114 on the left and 130 on the right. The one on the right rocks, drags its feet and falls behind. After 17 simulated seconds it has covered 27 cm, and the other one 41.
+These two spiders run the same sketch, and only one number is different. The servo angle called `MID` is 114 in the one on the left and 130 in the one on the right. That's enough to ruin its walk: it rocks back at every step, drags its feet and gets left behind. After 17 seconds, the first one has walked 41 cm and the other one 27.
 
-The reason is the one that keeps a table up: it stands on any three legs, as long as its weight is over those three. This article shows how to walk with that rule, with two robots that run in Velxio, each on a simulated ESP32 with a **3D World** beside the circuit:
+We made this clip after a small embarrassment. Our plan for this article was to take a robot dog, change one value in its walk and film it falling over. We tried with several values, and the dog refused to fall. The spider was the one that gave us the video. More on that below, because the reason is interesting.
+
+Both robots are projects in Velxio, a web app that simulates electronics in the browser. Each one has an ESP32 and its servos in the circuit, and a **3D World** next to it where the robot moves according to the angles that the sketch writes:
 
 | Robot | Servos | How the sketch thinks | Open it |
 |---|---|---|---|
 | Spider | 8, two in each leg | In servo angles, from a short list | [Open the spider robot](https://velxio.dev/example/esp32-quadruped-spider-3d?utm_source=blog&utm_campaign=walking-3d) |
 | Dog | 12, three in each leg | In foot positions, with inverse kinematics | [Open the robot dog](https://velxio.dev/example/esp32-quadruped-dog-3d?utm_source=blog&utm_campaign=walking-3d) |
 
-Both links open the circuit, the sketch and the World together, and you can run them without an account.
+You can run both without an account. They come from an idea we've been working on for a while: once your circuit works in Velxio, you should be able to put it in a body and see what it does in the physical world. It can be a robot that you design, like the spider, or one that already exists. The gallery also has several [robots you can buy](https://velxio.dev/robot-simulator?utm_source=blog&utm_campaign=walking-3d), so you can write the code before the box arrives.
 
 ## Table of contents
 
-## Run them
+## Get them walking
 
-1. Open one of the two robots from the table.
-2. On the toolbar at the top, press **Run**, the green triangle. The first compile for the ESP32 can take a minute or more.
-3. In the World's panel, at the top right, turn **Balance** on. It draws the centre of mass and the area between the feet that are on the ground.
-4. Drag **Take apart** to open the robot and see which servo moves what. If it ever falls, **Stand up** puts it back at the start.
+1. Open one of the robots from the table and press **Run**, the green triangle on the toolbar at the top. The first compile for the ESP32 can take a minute or more.
+2. In the panel at the top right of the World, turn on **Balance**. You'll see a dot for the center of mass and lines between the feet that are on the ground. Keep it on, since the rest of the article is about that dot.
+3. Drag **Take apart** to open the robot and see which servo moves what.
 
-## The rule they share
+## Three feet on the floor
 
-Both robots use a creeping gait, the slow walk of a cat. Three feet are always on the ground, and the centre of mass stays inside the triangle they form.
+Push a chair until it stands on three legs. It stays up as long as the weight is somewhere over those three. That's all there is to the way these robots walk, which is called a creeping gait and looks a lot like a cat stalking something.
 
-If you lift a foot while the weight is over it, the robot falls onto that foot. So a creep always has two parts that take turns:
+If you lift a foot that is carrying the weight, the robot drops onto it. So the walk goes back and forth between two moves:
 
-- **Shift:** all four feet stay down, and the body moves.
-- **Step:** one foot goes up, forward and down, and the body waits.
+- **Shift:** the four feet stay on the ground and the body moves over three of them.
+- **Step:** the free foot goes up, forward and down, while the body waits.
 
-This gait is slow, and at every moment you could freeze the robot and it would stay up. Running gaits give that up in return for speed.
+It's slow, but you could stop it at any moment and the robot would stay up. A dog that trots or runs can't do that.
 
-## The spider: a list of angles
+## The spider and its five angles
 
 <video src="/blog/blog-shots/projects/walking-robots-3d/spider.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/spider-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The spider robot crawls over a tiled floor, one leg in the air at a time, and turns left when its ultrasonic sensor sees an orange box" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-Each leg of the spider has two servos. The hip swings the leg over the ground, and the servo at the knee lifts the foot. The hip only ever stands in three places, 90, 114 and 135 degrees, and the foot is either down or up:
+Each leg of the spider has two servos. One swings the leg over the ground and the other one lifts the foot. The nice thing about it is that the first servo only uses three positions, and the second one only two:
 
 ```cpp
 const int DIAG = 90, MID = 114, SIDE = 135;
 const int DOWN = 111, UP = 136;
 ```
 
-With those five numbers, one cycle of the walk fits in six lines:
+And with those five numbers you can write the whole walk in six lines:
 
 ```cpp
 void walk() {
@@ -72,19 +73,19 @@ void walk() {
 }
 ```
 
-`FL`, `FR`, `RL` and `RR` are the front left, front right, rear left and rear right legs. `stepLeg()` lifts one foot, swings its leg and puts it down. `push()` moves the four hips together with every foot on the ground, and that is what carries the body forward: about 4 cm in each cycle.
+`FL`, `FR`, `RL` and `RR` are the front left, front right, rear left and rear right legs. `stepLeg()` lifts a foot, swings the leg and puts it down again. `push()` moves the four hips at once with all the feet on the ground, and that's when the spider really moves forward, about 4 cm per cycle.
 
-Between two cycles the spider looks ahead with an HC-SR04. At 20 cm or less it turns left by a quarter turn, with the right legs walking forward and the left legs backward.
+Between cycles it looks ahead with an HC-SR04. If there's something at 20 cm or less, it turns left: the right legs walk forward and the left ones backward.
 
-This way of writing a gait is easy to read and to tune by hand. Its limit is that the feet move on arcs around the hips, so they scrub a little on the floor.
+This is a good way to write your first gait, because you can read it and adjust it by hand. The price is that the feet move in arcs around the hips, so they always scrub the floor a little.
 
-## The dog: a place for each foot
+## The dog thinks about its feet
 
 <video src="/blog/blog-shots/projects/walking-robots-3d/dog-stack.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/dog-stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, the 3D World: a white and orange robot dog lifts one foot at a time and leans its body over the other three. Below, the circuit: an ESP32 and the twelve servos of its legs, turning in step with the robot" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
-The dog has three servos in each leg: hip, thigh and knee. Picking twelve angles by hand for every moment of a walk is slow work. Its sketch decides something simpler, where each foot should be, and works out the angles from that. This is inverse kinematics.
+The dog has three servos per leg, twelve in total. Choosing twelve angles by hand for every moment of the walk would take forever. Its sketch does it the other way around: it decides where each foot has to be, and then works out the angles that put it there. That's called inverse kinematics, and it sounds worse than it is.
 
-The thigh and the lower leg are both 50 mm long. With the line from the hip to the foot, they make a triangle, and once you know its three sides, you know its angles. The law of cosines gives the knee, and the thigh then points the leg at the foot:
+The thigh and the lower leg measure 50 mm each. Draw a line from the hip to the foot and you have a triangle with three known sides. The law of cosines gives you the angle of the knee, and then you turn the thigh until the leg points at the foot:
 
 ```cpp
 float c = (px * px + h * h - THIGH_LEN * THIGH_LEN - SHANK_LEN * SHANK_LEN) / (2 * THIGH_LEN * SHANK_LEN);
@@ -93,9 +94,9 @@ float knee = -acosf(c);
 float thigh = atan2f(-px, h) - atan2f(SHANK_LEN * sinf(knee), THIGH_LEN + SHANK_LEN * cosf(knee));
 ```
 
-`px` is how far the foot is ahead of the hip, and `h` how far below it. The `constrain()` matters: a foot that is asked to go further than the leg can reach would give `acosf()` a number above 1, and its answer would not be a number.
+`px` is how far the foot is ahead of the hip and `h` is how far below. Don't remove the `constrain()`. If you ask for a point that the leg can't reach, `acosf()` gets a number above 1 and returns something that isn't a number, and a servo doesn't know what to do with that.
 
-Now the walk can be written in millimetres:
+Once that part works, the walk is written in millimeters:
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -104,52 +105,42 @@ Now the walk can be written in millimetres:
 | `LIFT` | 15 mm | How high a foot goes |
 | `HALF_MS` | 800 ms | One lean and the steps of the two legs on one side |
 
-That makes about 3 cm per second. The dog walks a square with sides of 45 cm and turns on the spot at each corner. A turn is the same walk with the feet placed on a circle around the body.
+With these values the dog walks at about 3 cm per second. It goes around a square of 45 cm and turns on the spot at each corner. The turn is the same walk, with the feet placed on a circle around the body.
 
-## Take its balance away
+## The dog that wouldn't fall
 
-This is how to repeat the experiment from the start of the article. Open the spider, change `MID` from 114 to 130 in the sketch, turn **Balance** on and press **Run**.
+Back to our failed experiment. `SWAY` is how far the dog leans to the side before it lifts a foot, and it's 13 mm. We expected it to fall with 3, so we tried 3, then 0, and then a negative number, which makes it lean to the wrong side. It kept walking.
 
-`MID` decides how far the hips push the body before the next foot lifts. At 130 they push too little, and the weight is still over the foot that is about to go up. The dot of the centre of mass turns yellow: it has reached the edge of the triangle. The robot rocks back onto that foot, and the others scrub over the floor, about three times as far as in the good walk.
+What changed was the margin, the distance between the center of mass and the edge of the triangle. At its tightest, it went from 16 mm to 10, then to 8 and then to 5. The dog keeps its legs wide apart, and that was enough to save it in a simulation with perfect servos and a flat floor. On your table, with servos that give way a little, those millimeters are the ones you'll miss.
 
-On the dog, the number to watch is `SWAY`. Lower it from 13 to 3 and the dog still walks, but the centre of mass passes much closer to the edge. In the World that is enough. On a real robot, with soft servos and an uneven floor, that lost margin is what makes it fall.
+The spider has less to spare. You can repeat what we did in the first video: open it, change `MID` from 114 to 130, turn on **Balance** and press **Run**. With 130, the hips don't push the body far enough before the next foot goes up. The dot turns yellow when it reaches the edge of the triangle, the robot rocks back onto that foot, and the others slide over the floor about three times as much as in the good walk.
 
-In both cases the program runs perfectly, and nothing on the serial monitor looks wrong. You need to see the body to find the mistake.
+What we take from this is to keep an eye on the body. The program runs without errors in all of these cases, and the serial monitor looks fine.
 
-## From the World to your desk
+## Say hello first
 
-- **Feed the servos separately.** In both circuits, a pack of two lithium-ion cells goes through a 5 V converter to the servos. For the twelve servos of the dog, choose a converter good for 5 A or more, with 1000 µF across its output.
-- **Measure your own legs.** `THIGH_LEN`, `SHANK_LEN`, `HIP_X` and `LEG_OUT` have to match the robot you built, or the feet will not go where the sketch thinks.
-- **Mind the mirrored servos.** The servos on the left and right legs of the dog are mounted as mirror images. The `SIGN` table in the sketch turns each one the right way.
-- **Start with the robot held in the air.** A wrong sign shows there, before the robot pushes against the table.
-
-The World works out the balance from the angles of the servos. A real servo is late, gets hot and gives way under load, so begin with a slower walk and speed it up from there.
-
-## Ask the Velxio assistant for your own version
-
-Gaits are a good job for an assistant, because you can describe the movement and look at the result. The one in Velxio reads the sketch, changes it and runs it.
-
-1. Open the spider and press **Run** once, so you have a version that works.
-2. Open the assistant's panel in the editor and pick **Auto** in the message box.
-3. Write what you want, as you would tell a friend. For example:
+Then we wanted the spider to be a bit more polite, so we asked the Velxio assistant. It's an AI agent that reads the sketch of your open project, changes it and runs it:
 
 ```text
 Make the spider say hello before it starts to walk: lift the front right leg,
 wave it from side to side three times, put it down and then walk as before.
 ```
 
-It works on the sketch and starts the simulation again. If the robot loses its balance, tell the assistant what you see.
-
 ![Velxio after the request: the spider walking in the 3D World with its balance triangle drawn, the circuit with its servos, and the assistant with the two lines that the real board should print](/blog/blog-shots/projects/walking-robots-3d/assistant.webp)
 
-The picture shows the answer to this request, once the spider has waved and walked away. The assistant wrote the greeting, ran it and checked that the robot started to walk after it.
+It was done in a minute and a half. The spider lifts its front right leg, waves three times and starts to walk. We had also asked it to teach the dog to sit, which is much harder, and we stopped it after nine minutes while it was still working on the pose. If you have a big change in mind, ask for it in small steps.
 
-Auto comes with the Maker plan and above. On the free plan, **Ask** explains the circuit and the code, and **Plan** tells you the steps to make the change yourself. If you already work with Claude or Codex, the Pro plan lets you [connect it to Velxio](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) and ask it there.
+It can also build the 3D World for a robot of your own, starting from your circuit, which is handy for a school or university project when there's only one real robot for the whole class.
 
-## Try it next
+You'll find it in the assistant's panel in the editor. Pick **Auto** in the message box and describe the move. **Auto** comes with the Maker plan and above. On a free account you can use **Ask** to have the code explained and **Plan** to get the steps. With the Pro plan, you can also [connect Claude or Codex](https://velxio.dev/mcp/?utm_source=blog&utm_campaign=3d-projects) to your project.
 
-- Raise `LIFT` on the dog to 25 and see whether the walk is still steady.
-- Give the spider a turn to the right, by swapping the legs in `turnLeft()`.
-- If you want to begin with fewer servos, [Otto walks with four](/blog/posts/otto-biped-robot-3d/).
+## If you build one
 
-The dog is modelled on the Quadruped Robot 9G by lethic, published on Hackster.io under the Apache 2.0 licence. The spider's body, both gaits and both sketches were made for these examples.
+- Power the servos separately. Both circuits use two lithium-ion cells and a 5 V converter. For the twelve servos of the dog, get a converter that can give 5 A or more, and put 1000 µF across its output.
+- Measure your own legs. `THIGH_LEN`, `SHANK_LEN`, `HIP_X` and `LEG_OUT` have to match your robot, or the feet will end up somewhere else.
+- Hold the robot in the air the first time you switch it on. The servos on the left and right legs are mounted as mirror images, and if one sign in the `SIGN` table is wrong, you'll want to find out before it pushes against the table.
+- Start slower than in the simulation. Real servos arrive late, heat up and give way under load.
+
+If twelve servos sound like too many for a first robot, [Otto walks with four](/blog/posts/otto-biped-robot-3d/).
+
+The dog is modeled on the Quadruped Robot 9G by lethic, published on Hackster.io under the Apache 2.0 license. We made the spider's body, both gaits and both sketches for these examples.
