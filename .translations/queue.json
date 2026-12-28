@@ -5690,12 +5690,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/esp32-drone-flight-controller-3d.md",
       "targetFile": "src/data/blog/ja/esp32-drone-flight-controller-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.405Z",
       "nextAttemptAt": "2026-12-27T21:45:04.405Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:45:20.561Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "esp32-drone-flight-controller-3d",
@@ -5703,12 +5704,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/esp32-drone-flight-controller-3d.md",
       "targetFile": "src/data/blog/ru/esp32-drone-flight-controller-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.405Z",
       "nextAttemptAt": "2026-12-27T21:45:04.405Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:45:36.272Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5716,12 +5718,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/es/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:45:50.568Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5729,12 +5732,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/pt-br/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:46:05.452Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5742,12 +5746,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/it/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:46:21.229Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5755,12 +5760,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/fr/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-28T21:46:36.204Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
