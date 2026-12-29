@@ -16,7 +16,7 @@ ogImage: "/blog/blog-shots/projects/esp32-drone-3d/hero.webp"
 description: "フライトコントローラ全体が1つのESP32スケッチに収まったクアッドコプターが、シミュレーションされた部屋の中を飛びます。どうやってバランスを取るのか、制御ループがどう連携するのか、そして苦戦する様子を見たいときにどのゲインを変えればよいのかを解説します。"
 ---
 
-<video src="/blog/blog-shots/projects/esp32-drone-3d/stack.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="1つのシミュレーションを2つの視点で見たもの。上は3D World：小さなクアッドコプターがパッドから離陸し、木の床の部屋の壁に沿って飛ぶ。下は回路：ESP32、トランジスタとダイオードを備えた4つのモーター、MPU-6050、3つの超音波センサーがあり、シリアルモニターが高さ、ロール、ピッチを表示している" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/esp32-drone-3d/code.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/code-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="720" aria-label="1つのシミュレーションを2つの視点で見たもの。上は3D World：小さなクアッドコプターがパッドから離陸し、木の床の部屋の壁に沿って飛ぶ。下は回路：ESP32、トランジスタとダイオードを備えた4つのモーター、MPU-6050、3つの超音波センサーがあり、シリアルモニターが高さ、ロール、ピッチを表示している" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 小さなドローンをチューニングしたことがある人なら、あのルーティンはよく知っているはずだ。数値を変えて、バッテリーを充電して、離陸して、何かにぶつかって、別のプロペラを探しに行く。そして、少し小さい数値でもう一度やり直す。
 

@@ -51,7 +51,7 @@ It's slow, but you could stop it at any moment and the robot would stay up. A do
 
 ## The spider and its five angles
 
-<video src="/blog/blog-shots/projects/walking-robots-3d/spider.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/spider-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="540" aria-label="The spider robot crawls over a tiled floor, one leg in the air at a time, and turns left when its ultrasonic sensor sees an orange box" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/walking-robots-3d/spider-code.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/spider-code-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="720" aria-label="One simulation seen three ways. On the left, the spider's sketch in the editor, stopping at the three hip angles and at walk(), the six lines of one step. Top right, the spider robot crawls over a tiled floor, one leg in the air at a time. Under it, the circuit: an ESP32 and the eight servos, turning in step with the robot" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 Each leg of the spider has two servos. One swings the leg over the ground and the other one lifts the foot. The nice thing about it is that the first servo only uses three positions, and the second one only two:
 
@@ -81,7 +81,7 @@ This is a good way to write your first gait, because you can read it and adjust 
 
 ## The dog thinks about its feet
 
-<video src="/blog/blog-shots/projects/walking-robots-3d/dog-stack.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/dog-stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="One simulation seen twice. Above, the 3D World: a white and orange robot dog lifts one foot at a time and leans its body over the other three. Below, the circuit: an ESP32 and the twelve servos of its legs, turning in step with the robot" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/walking-robots-3d/dog-code.mp4" poster="/blog/blog-shots/projects/walking-robots-3d/dog-code-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="720" aria-label="One simulation seen three ways. On the left, the dog's sketch in the editor, stopping at the inverse kinematics of a leg and at SWAY, the lean of the body. Top right, the 3D World: a white and orange robot dog lifts one foot at a time and leans over the other three. Under it, the circuit: an ESP32 and the twelve servos of its legs" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 The dog has three servos per leg, twelve in total. Choosing twelve angles by hand for every moment of the walk would take forever. Its sketch does it the other way around: it decides where each foot has to be, and then works out the angles that put it there. That's called inverse kinematics, and it sounds worse than it is.
 

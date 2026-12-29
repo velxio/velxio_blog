@@ -16,7 +16,7 @@ ogImage: "/blog/blog-shots/projects/esp32-drone-3d/hero.webp"
 description: "一架四轴飞行器，整台飞行控制器装在一个 ESP32 草图里，在模拟房间里飞行。我们讲解它如何找到平衡、各个控制回路如何协同工作，以及想让它出问题时该改哪些增益。"
 ---
 
-<video src="/blog/blog-shots/projects/esp32-drone-3d/stack.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/stack-poster.webp" autoplay loop muted playsinline preload="metadata" width="960" height="900" aria-label="同一个仿真看两遍。上方是 3D World：一架小型四轴飞行器从停机坪起飞，沿着木地板房间的墙壁飞行。下方是电路：一块 ESP32、四个带晶体管和二极管的电机、一个 MPU-6050 和三个超声波传感器，串口监视器打印高度、横滚角和俯仰角" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
+<video src="/blog/blog-shots/projects/esp32-drone-3d/code.mp4" poster="/blog/blog-shots/projects/esp32-drone-3d/code-poster.webp" autoplay loop muted playsinline preload="metadata" width="1280" height="720" aria-label="同一个仿真看两遍。上方是 3D World：一架小型四轴飞行器从停机坪起飞，沿着木地板房间的墙壁飞行。下方是电路：一块 ESP32、四个带晶体管和二极管的电机、一个 MPU-6050 和三个超声波传感器，串口监视器打印高度、横滚角和俯仰角" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #0d1016;"></video>
 
 调过小型无人机的人都知道这套流程。你改一个数字，充好电，起飞，撞上什么东西，然后去找另一副螺旋桨。接着再改一个稍微小一点的数字，重来一遍。
 
