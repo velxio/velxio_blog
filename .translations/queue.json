@@ -5774,12 +5774,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/zh-cn/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:45:13.014Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5787,12 +5788,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/de/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:45:26.309Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5800,12 +5802,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/ja/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:45:39.562Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "otto-biped-robot-3d",
@@ -5813,12 +5816,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/otto-biped-robot-3d.md",
       "targetFile": "src/data/blog/ru/otto-biped-robot-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.425Z",
       "nextAttemptAt": "2026-12-27T21:45:04.425Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:45:52.477Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5826,12 +5830,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/es/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:46:05.146Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5839,12 +5844,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/pt-br/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-29T21:46:17.989Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
