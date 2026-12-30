@@ -5858,12 +5858,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/it/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:45:20.088Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5871,12 +5872,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/fr/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:45:36.550Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5884,12 +5886,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/zh-cn/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:45:50.809Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5897,12 +5900,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/de/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:46:08.293Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5910,12 +5914,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/ja/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:46:28.824Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "robot-dog-and-spider-walking-gaits-3d",
@@ -5923,12 +5928,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/robot-dog-and-spider-walking-gaits-3d.md",
       "targetFile": "src/data/blog/ru/robot-dog-and-spider-walking-gaits-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.427Z",
       "nextAttemptAt": "2026-12-27T21:45:04.427Z",
-      "completedAt": null
+      "completedAt": "2026-12-30T21:46:44.046Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
