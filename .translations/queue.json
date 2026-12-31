@@ -5942,12 +5942,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/es/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:45:14.386Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -5955,12 +5956,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/pt-br/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:45:27.906Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -5968,12 +5970,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/it/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:45:43.574Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -5981,12 +5984,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/fr/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:45:57.890Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -5994,12 +5998,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/zh-cn/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:46:11.204Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -6007,12 +6012,13 @@
       "targetLocale": "de",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/de/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2026-12-31T21:46:26.945Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
