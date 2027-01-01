@@ -6026,12 +6026,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/ja/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:45:19.274Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "smart-parking-arduino-3d",
@@ -6039,12 +6040,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/data/blog/en/smart-parking-arduino-3d.md",
       "targetFile": "src/data/blog/ru/smart-parking-arduino-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.429Z",
       "nextAttemptAt": "2026-12-27T21:45:04.429Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:45:33.385Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "water-tank-level-control-esp32-3d",
@@ -6052,12 +6054,13 @@
       "targetLocale": "es",
       "sourceFile": "src/data/blog/en/water-tank-level-control-esp32-3d.md",
       "targetFile": "src/data/blog/es/water-tank-level-control-esp32-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.432Z",
       "nextAttemptAt": "2026-12-27T21:45:04.432Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:45:46.957Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "water-tank-level-control-esp32-3d",
@@ -6065,12 +6068,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/data/blog/en/water-tank-level-control-esp32-3d.md",
       "targetFile": "src/data/blog/pt-br/water-tank-level-control-esp32-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.432Z",
       "nextAttemptAt": "2026-12-27T21:45:04.432Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:46:00.857Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "water-tank-level-control-esp32-3d",
@@ -6078,12 +6082,13 @@
       "targetLocale": "it",
       "sourceFile": "src/data/blog/en/water-tank-level-control-esp32-3d.md",
       "targetFile": "src/data/blog/it/water-tank-level-control-esp32-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.432Z",
       "nextAttemptAt": "2026-12-27T21:45:04.432Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:46:17.632Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "water-tank-level-control-esp32-3d",
@@ -6091,12 +6096,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/data/blog/en/water-tank-level-control-esp32-3d.md",
       "targetFile": "src/data/blog/fr/water-tank-level-control-esp32-3d.md",
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-27T21:45:04.432Z",
       "nextAttemptAt": "2026-12-27T21:45:04.432Z",
-      "completedAt": null
+      "completedAt": "2027-01-01T21:46:32.940Z",
+      "providerUsed": "deepseek"
     },
     {
       "translationKey": "water-tank-level-control-esp32-3d",
